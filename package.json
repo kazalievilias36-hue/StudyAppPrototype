@@ -1,0 +1,11 @@
+{
+  "name": "jerbi-study-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.mjs"
+  },
+  "engines": {
+    "node": ">=22 <27"
+  }
+}

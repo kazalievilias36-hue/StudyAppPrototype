@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>Jerbi — Learn • Explore • Grow</title>
+  <style>
+    @keyframes owl-alive{0%,100%{transform:translateY(0) rotate(-.7deg) scale(1)}50%{transform:translateY(-4px) rotate(.7deg) scale(1.012)}}
+    @keyframes owl-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+    .intro-owl{animation:owl-breathe 4.2s ease-in-out infinite;transform-origin:50% 78%;transition:filter .2s ease}
+    .intro-owl-button:hover .intro-owl{filter:drop-shadow(0 18px 20px #3b3d7040) brightness(1.025)}
+    .hero .mascot img{animation:owl-alive 4.8s ease-in-out infinite;transform-origin:50% 90%}
+    .mascot-small img,.tutor-fab img,.profile-avatar img,.shop-preview-owl{animation:owl-breathe 5s ease-in-out infinite;transform-origin:50% 75%}
+    .speech-bubble{transition:opacity .25s ease,transform .25s ease}
+    @media(prefers-reduced-motion:reduce){.intro-owl,.hero .mascot img,.mascot-small img,.tutor-fab img,.profile-avatar img,.shop-preview-owl{animation:none}}
+  </style>
+  <style>
+    :root{--ink:#252643;--muted:#73758c;--purple:#626de0;--purple-dark:#4e59c8;--pale:#f7f7fc;--line:#ececf4;--white:#fff;--mint:#e6f7ef;--yellow:#fff4d9;--shadow:0 12px 35px #2b2d5810}
+    *{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #a9afff;outline-offset:3px}.shell{max-width:1120px;margin:auto;min-height:100vh;padding:24px 28px 36px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px}.brand-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:#e9eaff;font-size:23px}.profile{border:0;background:white;border-radius:50%;width:42px;height:42px;font-size:19px;box-shadow:var(--shadow)}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px}.side{display:flex;flex-direction:column;gap:7px}.nav-btn{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:transparent;padding:13px 14px;border-radius:13px;color:#696b82}.nav-btn.active{background:#e9eaff;color:var(--purple-dark);font-weight:700}.nav-btn span:first-child{font-size:19px;width:24px;text-align:center}.side-note{margin-top:auto;border-radius:18px;padding:16px;background:#fff;box-shadow:var(--shadow);font-size:13px;color:var(--muted)}.side-note strong{display:block;color:var(--ink);margin-bottom:5px}.content{min-width:0}.page{display:none}.page.active{display:block}.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:205px;padding:29px 34px;border-radius:25px;background:linear-gradient(115deg,#626de0,#939af4);color:white;box-shadow:0 14px 30px #626de02b}.hero h1{font-size:clamp(25px,4vw,34px);line-height:1.15;margin:0 0 10px;letter-spacing:-.8px}.hero p{margin:0;max-width:410px;color:#f0f1ff}.hero .mascot{font-size:88px;line-height:1;filter:drop-shadow(0 9px 8px #343c833b);margin-right:14px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;opacity:.8;margin-bottom:12px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.3px}.text-btn{border:0;background:transparent;color:var(--purple-dark);font-weight:700;padding:8px}.progress-card,.feature,.material,.practice-card,.profile-card{background:#fff;border:1px solid #f0f0f6;border-radius:19px;box-shadow:var(--shadow)}.progress-card{padding:17px 19px}.progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.level{display:flex;align-items:center;gap:9px;font-weight:700}.level-icon{display:grid;place-items:center;background:var(--yellow);width:34px;height:34px;border-radius:11px}.xp{color:var(--muted);font-size:13px}.bar{height:9px;background:#eeeefa;border-radius:99px;margin-top:13px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#6974e4,#9a9ff3);border-radius:99px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.feature{padding:18px 16px;text-align:left;border:1px solid #f0f0f6;transition:transform .16s,box-shadow .16s}.feature:hover,.material:hover,.practice-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px #2b2d5816}.feature-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#eeeeff;font-size:22px;margin-bottom:12px}.feature strong,.feature small{display:block}.feature small{color:var(--muted);margin-top:3px}.feature{color:var(--ink)}.feature .arrow{float:right;color:#a1a2b5}.hint{margin-top:17px;padding:14px 17px;border-radius:16px;background:var(--mint);color:#397454;display:flex;gap:11px;align-items:center}.hint b{color:#275b40}.subheading{color:var(--muted);margin:-5px 0 20px}.material-list,.practice-list{display:grid;gap:12px}.material,.practice-card{display:flex;align-items:center;gap:15px;padding:17px}.doc-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:15px;background:#eef0ff;font-size:23px}.material-copy{flex:1;min-width:0}.material-copy strong{display:block}.material-copy small{color:var(--muted)}.tag{font-size:12px;font-weight:700;background:var(--mint);color:#43825d;padding:6px 10px;border-radius:99px}.add-button{border:0;background:var(--purple);color:white;border-radius:13px;padding:12px 16px;font-weight:700}.practice-card{cursor:pointer}.practice-copy{flex:1}.practice-copy strong{display:block}.practice-copy small{color:var(--muted)}.practice-card .doc-icon{background:#fff4d9}.profile-card{padding:23px;display:flex;align-items:center;gap:17px}.profile-avatar{display:grid;place-items:center;width:70px;height:70px;background:#eeeeff;border-radius:22px;font-size:39px}.profile-card h3{margin:0 0 5px}.profile-card p{margin:0;color:var(--muted)}.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.stat{background:white;border-radius:16px;padding:17px;box-shadow:var(--shadow)}.stat strong{font-size:21px;display:block}.stat small{color:var(--muted)}.bottom-nav{display:none}.tutor-fab{position:fixed;right:max(25px,calc((100vw - 1120px)/2 + 25px));bottom:25px;border:0;border-radius:99px;padding:13px 19px;background:#252643;color:#fff;font-weight:700;box-shadow:0 10px 28px #2526433a;display:flex;align-items:center;gap:9px}.tutor-fab span{font-size:19px}.overlay{position:fixed;inset:0;background:#17182d77;display:none;align-items:flex-end;justify-content:flex-end;padding:24px;z-index:5}.overlay.open{display:flex}.tutor-panel{width:min(420px,100%);height:min(620px,90vh);background:#fff;border-radius:24px;box-shadow:0 24px 70px #0003;display:flex;flex-direction:column;overflow:hidden}.tutor-head{padding:17px 19px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line)}.tutor-head .mascot-small{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:#eeeeff;font-size:24px}.tutor-head div:nth-child(2){flex:1}.tutor-head small{display:block;color:var(--muted)}.close{border:0;background:#f4f4f8;width:36px;height:36px;border-radius:50%;font-size:19px}.chat{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;background:#fcfcff}.bubble{max-width:85%;padding:12px 14px;border-radius:17px;background:#eeeefe;align-self:flex-start}.bubble.user{background:var(--purple);color:white;align-self:flex-end}.suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 17px 14px}.suggestion{border:1px solid #e4e5f1;border-radius:99px;background:#fff;padding:7px 10px;font-size:12px}.chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}.chat-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font:inherit}.send{border:0;border-radius:13px;background:var(--purple);color:white;width:45px;font-size:19px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#252643;color:#fff;border-radius:12px;padding:12px 16px;transition:.2s;z-index:10;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){.shell{padding:17px 16px 94px}.topbar{margin-bottom:18px}.layout{display:block}.side{display:none}.hero{min-height:177px;padding:23px 22px;border-radius:22px}.hero .mascot{font-size:67px;margin-right:0}.hero p{font-size:14px;max-width:275px}.grid{grid-template-columns:1fr}.feature{display:flex;align-items:center;gap:13px;padding:13px 15px}.feature-icon{margin:0;flex:0 0 42px}.feature small{margin-top:1px}.feature .arrow{margin-left:auto}.section-head{margin-top:23px}.hint{font-size:13px}.bottom-nav{position:fixed;z-index:3;left:10px;right:10px;bottom:9px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #eeeef5;border-radius:18px;box-shadow:0 8px 30px #2b2d5817}.bottom-nav .nav-btn{flex-direction:column;gap:2px;padding:7px 3px;border-radius:12px;font-size:10px;color:#77788d}.bottom-nav .nav-btn span:first-child{width:auto;font-size:18px}.bottom-nav .nav-btn.active{color:var(--purple-dark);background:#eeeeff}.tutor-fab{right:17px;bottom:86px;padding:11px 15px}.overlay{padding:0;align-items:flex-end}.tutor-panel{height:min(78vh,650px);width:100%;border-radius:24px 24px 0 0}.subheading{font-size:14px}.tag{font-size:11px}}
+    @media(min-width:761px) and (max-width:960px){.layout{grid-template-columns:175px minmax(0,1fr);gap:18px}.grid{grid-template-columns:1fr}.feature{display:flex;align-items:center;gap:13px;padding:13px 15px}.feature-icon{margin:0}.feature .arrow{margin-left:auto}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <style>
+    .svg-library{position:absolute;width:0;height:0;overflow:hidden}.intro-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 35%,#fff 0,#f0f1ff 55%,#e4e6ff 100%);transition:opacity .38s ease,visibility .38s ease}.intro-screen.closed{opacity:0;visibility:hidden;pointer-events:none}.intro-card{width:min(480px,100%);text-align:center}.speech-bubble{position:relative;width:max-content;max-width:min(390px,92vw);margin:0 auto 3px;padding:17px 22px;border:1px solid #e7e8f3;border-radius:23px;background:#fff;box-shadow:0 12px 32px #33365d12;color:#30314b;font-size:clamp(17px,4vw,21px);font-weight:700;line-height:1.35}.speech-bubble:after{content:"";position:absolute;left:50%;bottom:-11px;width:20px;height:20px;background:#fff;border-right:1px solid #e7e8f3;border-bottom:1px solid #e7e8f3;transform:translateX(-50%) rotate(45deg)}.intro-owl-button{position:relative;display:block;width:245px;height:270px;margin:0 auto;padding:0;border:0;background:transparent;animation:owl-bob 2.7s ease-in-out infinite;cursor:pointer}.intro-owl{width:100%;height:100%;filter:drop-shadow(0 16px 16px #3b3d7022)}.owl-sparkle{position:absolute;right:7px;top:35px;color:#e2a641;font-size:29px}.intro-card h1{font-size:clamp(25px,6vw,32px);line-height:1.2;letter-spacing:-.6px;margin:8px 0 9px}.intro-card p{color:var(--muted);margin:0 auto 21px;max-width:340px}.intro-start{min-width:210px;padding:14px 22px;font-size:16px}.intro-hint{display:block;margin-top:13px;color:var(--muted);font-size:12px}.mascot{position:relative}.mascot svg{width:132px;height:148px;filter:drop-shadow(0 9px 8px #343c833b)}.mascot i{position:absolute;right:0;bottom:12px;font-style:normal;font-size:28px}.profile-avatar svg{width:50px;height:56px}.shop-preview-owl{width:49px;height:54px;flex:0 0 49px}
+    @keyframes owl-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+    .privacy-note{margin:-5px 0 15px;padding:11px 14px;border-radius:13px;background:#eef7f1;color:#477356;font-size:13px}
+    .task-panel{height:min(590px,86vh)}.task-body{overflow:auto;padding:24px;flex:1}.task-instruction{color:var(--muted);margin:0 0 12px}.task-sentence{font-size:20px;line-height:1.55;font-weight:700;background:#f4f4ff;border-radius:18px;padding:19px;margin:0 0 18px}.task-choices{display:grid;gap:10px}.task-choice{background:white;border:1px solid var(--line);border-radius:13px;text-align:left;padding:12px 14px}.task-choice:hover:not(:disabled){border-color:#aeb3f4;background:#fafaff}.task-choice:disabled{cursor:default}.task-choice.correct{background:#e7f7ee;border-color:#9bd4b0;color:#27653e;font-weight:700}.task-feedback{min-height:28px;margin-top:14px;font-weight:600}.task-feedback.good{color:#2c7848}.task-feedback.try-again{color:#9a6723}.task-next{margin-top:14px;width:100%}.generated-task{cursor:pointer}.generated-task:focus-visible{outline:3px solid #a9afff;outline-offset:3px}.flash-answer{border-radius:15px;padding:15px;background:#e7f7ee;color:#27653e;font-weight:700;margin:12px 0}.flash-ratings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.flash-ratings button{border:1px solid var(--line);border-radius:12px;background:white;padding:12px 10px;font-weight:700}.flash-ratings button:first-child{background:#e7f7ee;border-color:#b7dfc5;color:#27653e}.shop-subtitle{margin:5px 0 0;font-size:14px}.shop-preview{display:flex;align-items:center;gap:13px;padding:15px 18px;background:linear-gradient(110deg,#eff0ff,#fff);border-radius:18px;margin-bottom:16px}.shop-preview-owl{font-size:38px}.shop-preview>span:nth-child(2){flex:1}.shop-preview strong,.shop-preview small{display:block}.shop-preview small{color:var(--muted);margin-top:2px}.shop-preview-badge{font-size:24px}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.outfit-card{padding:16px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.outfit-art{height:104px;display:grid;place-items:center;position:relative;background:#f1f1ff;border-radius:14px;font-size:53px;margin-bottom:12px}.outfit-art i{position:absolute;right:24%;top:18%;font-size:24px;font-style:normal}.outfit-card strong,.outfit-card small{display:block}.outfit-card small{color:var(--muted);min-height:36px;margin-top:4px}.outfit-card button{margin-top:11px;width:100%;border:0;border-radius:11px;background:var(--purple);color:white;padding:10px 8px;font-weight:700}.outfit-card button.locked{background:#f0f0f5;color:#73758c}.outfit-card button.equipped{background:#e7f7ee;color:#27653e}
+    @media(max-width:760px){.task-panel{height:min(78vh,650px);width:100%;border-radius:24px 24px 0 0}.task-body{padding:19px}.task-sentence{font-size:18px}.shop-grid{grid-template-columns:1fr}.outfit-art{height:90px}.intro-owl-button{width:175px;height:185px}}
+    @media(prefers-reduced-motion:reduce){.intro-owl-button{animation:none}.intro-screen{transition:none}}
+  </style>
+  <style>
+    .mascot{position:relative}.mascot i{position:absolute;right:0;bottom:12px;font-style:normal;font-size:28px}.outfit-art svg{width:70px;height:77px}.mascot-small svg{width:36px;height:40px}.tutor-fab svg{width:26px;height:29px;vertical-align:middle}
+    .speech-bubble{margin-bottom:3px}.intro-owl-button{margin-top:0}.shop-link{padding-left:0}.brand-icon{overflow:hidden;padding:2px}.brand-icon img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:10px}.tutor-fab{padding:9px 17px 9px 10px}.tutor-fab img{width:37px;height:37px;object-fit:cover;object-position:center;border-radius:50%;vertical-align:middle}
+  </style>
+  <style>
+    [hidden]{display:none!important}.intro-owl{object-fit:contain;border-radius:42px;background:#f7eeeb}.mascot img{width:132px;height:148px;object-fit:cover;object-position:center;border-radius:22px;filter:drop-shadow(0 9px 8px #343c833b)}.profile-avatar img{width:70px;height:70px;object-fit:cover;object-position:center;border-radius:22px}.shop-preview-owl{object-fit:cover;object-position:center;border-radius:13px}.outfit-art img{width:70px;height:77px;object-fit:cover;object-position:center;border-radius:11px}.mascot-small img{width:42px;height:42px;object-fit:cover;object-position:center;border-radius:14px}.tutor-fab img{width:35px;height:35px;object-fit:cover;object-position:center;border-radius:50%;vertical-align:middle}
+    .ai-material-action{display:grid;gap:10px;padding:15px;margin:-3px 0 18px;background:#fff;border:1px solid #e5e6f2;border-radius:16px;box-shadow:var(--shadow)}.ai-material-action strong,.ai-material-action small{display:block}.ai-material-action small{color:var(--muted);margin-top:4px}.ai-material-action .add-button{white-space:normal}.chat-context{padding:10px 16px;background:#fff9e9;border-bottom:1px solid var(--line);font-size:12px;color:#655a3d}.chat-context label{display:flex;align-items:flex-start;gap:8px}.chat-context input{margin-top:2px;accent-color:var(--purple)}
+  </style>
+  <style>
+    :root{--ink:#422d3e;--muted:#806f7b;--purple:#76577b;--purple-dark:#563e5c;--pale:#fbf5ef;--line:#eee4e8;--mint:#edf4ea;--yellow:#fff0d5;--shadow:0 12px 35px #50394a12}
+    .intro-screen{background:radial-gradient(circle at 50% 35%,#fffaf6 0,#f9eee7 60%,#f2e3de 100%)}
+    .hero{background:linear-gradient(115deg,#523a50,#896c86);box-shadow:0 14px 30px #523a502b}
+    .brand-logo{display:block;width:170px;max-height:64px;object-fit:contain;object-position:left center}
+    .intro-owl{background:transparent;border-radius:0;object-fit:contain}
+    .three-avatar{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
+    .three-avatar canvas{display:block;width:100%;height:100%}
+    .intro-owl-button.three-loaded .intro-owl,.mascot.three-loaded>img,.mascot-small.three-loaded>img{opacity:0}
+    .intro-owl-button.three-loaded .three-avatar,.mascot.three-loaded>.three-avatar,.mascot-small.three-loaded>.three-avatar{opacity:1}
+    .hero .mascot{width:180px;height:190px;flex:0 0 180px;position:relative}
+    .hero .mascot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .hero .mascot>.three-avatar{inset:0}
+    .tutor-head .mascot-small{position:relative;overflow:hidden}
+    .intro-owl-button .three-avatar{inset:0}
+    @media(max-width:760px){.brand-logo{width:145px;max-height:55px}.hero .mascot{width:132px;height:150px;flex-basis:132px}}
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" class="svg-library" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="owlFeathers" cx="42%" cy="28%" r="76%"><stop stop-color="#fff"/><stop offset=".72" stop-color="#f7f8fc"/><stop offset="1" stop-color="#dfe3ef"/></radialGradient>
+      <linearGradient id="owlCardigan" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8290f2"/><stop offset="1" stop-color="#4e5ec8"/></linearGradient>
+      <radialGradient id="owlIris" cx="35%" cy="30%"><stop stop-color="#ffd77a"/><stop offset="1" stop-color="#bd7025"/></radialGradient>
+    </defs>
+    <symbol id="whiteOwl" viewBox="0 0 200 220">
+      <path d="M43 178q-17 20-16 31 19 2 38-13m89-18q18 20 19 31-19 2-38-13" fill="#e5e8f2"/>
+      <ellipse cx="100" cy="120" rx="75" ry="85" fill="url(#owlFeathers)" stroke="#d8dce8" stroke-width="4"/>
+      <path d="M40 63 31 20 72 44M160 63l9-43-41 23" fill="url(#owlFeathers)" stroke="#d8dce8" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M39 47 36 32l18 15m110 0 3-15-18 15" fill="none" stroke="#e5a2aa" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="65" cy="89" rx="34" ry="38" fill="#f3f4fa"/><ellipse cx="135" cy="89" rx="34" ry="38" fill="#f3f4fa"/>
+      <circle cx="70" cy="91" r="19" fill="#fff" stroke="#7b7c91" stroke-width="4"/><circle cx="130" cy="91" r="19" fill="#fff" stroke="#7b7c91" stroke-width="4"/>
+      <circle cx="72" cy="93" r="11" fill="url(#owlIris)"/><circle cx="128" cy="93" r="11" fill="url(#owlIris)"/><circle cx="74" cy="93" r="5" fill="#292b40"/><circle cx="126" cy="93" r="5" fill="#292b40"/>
+      <circle cx="77" cy="88" r="3" fill="#fff"/><circle cx="129" cy="88" r="3" fill="#fff"/>
+      <circle cx="70" cy="91" r="22" fill="none" stroke="#625c60" stroke-width="4"/><circle cx="130" cy="91" r="22" fill="none" stroke="#625c60" stroke-width="4"/><path d="M92 88q8-5 16 0m-60 0-10-3m120 3 10-3" fill="none" stroke="#625c60" stroke-width="4" stroke-linecap="round"/>
+      <path d="M55 126q9 8 18 0m54 0q9 8 18 0M81 61l4 6m32-6-4 6M47 108l7 2m92-2-7 2" fill="none" stroke="#e7e9f1" stroke-width="3" stroke-linecap="round"/>
+      <path d="M94 109 106 109 100 121Z" fill="#e99b3b"/>
+      <path d="M54 145 Q100 126 146 145 L160 194 Q100 220 40 194Z" fill="url(#owlCardigan)"/>
+      <path d="M99 143v62M56 160q-13 15-11 34M144 160q13 15 11 34" fill="none" stroke="#a9b2ff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="91" cy="164" r="3" fill="#fff"/><circle cx="91" cy="178" r="3" fill="#fff"/><circle cx="91" cy="192" r="3" fill="#fff"/>
+      <path d="M77 205q23 10 46 0" fill="none" stroke="#e99b3b" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+  <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <div class="speech-bubble" id="introTitle">Привет! Я Джерби, твой мышонок-наставник. Начнём учиться?</div>
+      <button class="intro-owl-button" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы начать обучение"><img class="intro-owl" id="introCharacter" src="assets/jerbi-teacher.jpg" alt="Джерби — мышонок-наставник"><div class="three-avatar" id="introMouse3d" aria-hidden="true"></div></button>
+    </div>
+  </section>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><img class="brand-logo" src="assets/jerbi-logo.jpg" alt="Jerbi — Learn • Explore • Grow"></div>
+      <button class="profile" aria-label="Открыть профиль" data-page="profile">👤</button>
+    </header>
+    <div class="layout">
+      <nav class="side" aria-label="Основная навигация">
+        <button class="nav-btn active" data-page="home"><span>⌂</span>Главная</button>
+        <button class="nav-btn" data-page="materials"><span>▤</span>Материалы</button>
+        <button class="nav-btn" data-page="practice"><span>✦</span>Практика</button>
+        <button class="nav-btn" data-page="profile"><span>◎</span>Профиль</button>
+        <div class="side-note"><strong>Маленький шаг — тоже прогресс 🌱</strong>Занимайся в своём темпе. Джерби рядом, если понадобится помощь.</div>
+      </nav>
+      <main class="content">
+        <section class="page active" id="home">
+          <div class="hero"><div><div class="eyebrow">Jerbi · Learn · Explore · Grow</div><h1>Привет! Я Джерби.</h1><p>Продолжи занятие или добавь новый материал — я помогу разобраться.</p></div><div class="mascot" id="homeMouse3d" aria-label="Джерби — 3D мышонок-наставник"><img src="assets/jerbi-teacher.jpg" alt="Джерби в фиолетовой накидке"><div class="three-avatar" aria-hidden="true"></div><i id="mascotAccessory">✨</i></div></div>
+          <div class="section-head"><h2>Твой прогресс</h2><button class="text-btn" data-page="profile">Подробнее →</button></div>
+          <div class="progress-card"><div class="progress-top"><div class="level"><span class="level-icon">⭐</span><span id="currentLevel">Уровень 1</span></div><span class="xp" id="xpLabel">120 / 300 XP</span></div><div class="bar"><i id="xpBar"></i></div></div>
+          <div class="section-head"><h2>Моё обучение</h2></div>
+          <div class="grid">
+            <button class="feature" data-page="materials"><span class="feature-icon">📖</span><span><strong>Мои материалы</strong><small>Конспекты и документы</small></span><span class="arrow">›</span></button>
+            <button class="feature" data-page="practice"><span class="feature-icon">🧩</span><span><strong>Практика</strong><small>Тесты и карточки</small></span><span class="arrow">›</span></button>
+            <button class="feature" data-action="add"><span class="feature-icon">➕</span><span><strong>Добавить материал</strong><small>Файл или заметка</small></span><span class="arrow">›</span></button>
+          </div>
+          <div class="hint"><span>💡</span><span><b>Совет наставника:</b> повторение понемногу помогает запоминать надолго.</span></div>
+        </section>
+        <section class="page" id="materials">
+          <div class="section-head"><h2>Мои материалы</h2><button class="add-button" data-action="add">＋ Добавить файл</button></div>
+          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл. Прототип прочитает его и составит короткое задание прямо в браузере.</p>
+          <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
+          <div class="privacy-note">🔒 Файл читается на устройстве. Если нажать кнопку ниже, извлечённый текст отправится на сервер и в Groq для создания AI-задания; исходный файл не отправляется.</div>
+          <div class="ai-material-action" id="aiMaterialAction" hidden>
+            <div><strong id="aiFileName">AI-задание по материалу</strong><small>Для AI используется до 20&nbsp;000 символов текста.</small></div>
+            <button class="add-button" id="generateAiQuiz">Отправить текст в Groq и создать задание</button>
+          </div>
+          <div class="material-list" id="materialList">
+            <article class="material"><div class="doc-icon">📄</div><div class="material-copy"><strong>Знакомство с приложением</strong><small>Демо-конспект · 5 минут</small></div><span class="tag">Готово</span></article>
+            <article class="material"><div class="doc-icon">📝</div><div class="material-copy"><strong>Как учиться регулярно</strong><small>Заметка · 3 минуты</small></div><span class="tag">Готово</span></article>
+            <article class="material"><div class="doc-icon">📘</div><div class="material-copy"><strong>Новый материал</strong><small>Пока здесь пример карточки</small></div><span class="tag">Пример</span></article>
+          </div>
+        </section>
+        <section class="page" id="practice">
+          <div class="section-head"><h2>Практика</h2></div><p class="subheading">Короткие задания помогают проверить, что уже запомнилось.</p>
+          <p id="generatedTaskNote" class="subheading">Загрузи свой файл в разделе «Материалы» — здесь появится задание по его тексту.</p>
+          <div class="practice-list" id="practiceList">
+            <article class="practice-card" data-action="quiz" data-quiz="review" tabindex="0" role="button"><div class="doc-icon">🧠</div><div class="practice-copy"><strong>Повторение дня</strong><small>5 вопросов · около 3 минут</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="flashcards" tabindex="0" role="button"><div class="doc-icon">🗂️</div><div class="practice-copy"><strong>Карточки памяти</strong><small>Открой ответ и отметь, вспомнил ли ты его</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="mini" tabindex="0" role="button"><div class="doc-icon">🎯</div><div class="practice-copy"><strong>Мини-тест</strong><small>3 вопроса · результат в конце</small></div><span>→</span></article>
+          </div>
+        </section>
+        <section class="page" id="profile">
+          <div class="section-head"><h2>Мой профиль</h2></div><p class="subheading">Твои первые учебные достижения.</p>
+          <div class="profile-card"><div class="profile-avatar"><img src="assets/jerbi-book.jpg" alt="Джерби читает книгу"></div><div><h3>Ученик</h3><p>Начинаем большой путь маленькими шагами</p><button class="text-btn shop-link" data-page="shop">🎨 Гардероб Джерби →</button></div></div>
+          <div class="stat-row"><div class="stat"><strong id="profileLevel">1</strong><small>уровень</small></div><div class="stat"><strong id="profileXp">120 XP</strong><small>получено опыта</small></div><div class="stat"><strong>2</strong><small>материала</small></div><div class="stat"><strong>0 дней</strong><small>серия занятий</small></div></div>
+        </section>
+        <section class="page" id="shop">
+          <div class="section-head"><div><h2>Магазин образов</h2><p class="subheading shop-subtitle">Наряды Джерби открываются за уровни и достижения.</p></div><button class="text-btn" data-page="profile">← В профиль</button></div>
+          <div class="shop-preview"><img class="shop-preview-owl" src="assets/jerbi-book.jpg" alt=""><span><strong>Образ Джерби</strong><small id="equippedName">Фиолетовая накидка</small></span><span class="shop-preview-badge" id="equippedBadge">✨</span></div>
+          <div class="shop-grid" id="shopItems"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Навигация по разделам">
+    <button class="nav-btn active" data-page="home"><span>⌂</span>Главная</button><button class="nav-btn" data-page="materials"><span>▤</span>Материалы</button><button class="nav-btn" data-page="practice"><span>✦</span>Практика</button><button class="nav-btn" data-page="profile"><span>◎</span>Профиль</button>
+  </nav>
+  <button class="tutor-fab" id="openTutor"><img src="assets/jerbi-book.jpg" alt=""> Джерби</button>
+  <div class="overlay" id="taskOverlay" role="dialog" aria-modal="true" aria-labelledby="taskTitle">
+    <section class="tutor-panel task-panel">
+      <header class="tutor-head"><div class="mascot-small">📝</div><div><strong id="taskTitle">Задание по файлу</strong><small id="taskProgress">Вопрос 1</small></div><button class="close" id="closeTask" aria-label="Закрыть">×</button></header>
+      <div class="task-body" id="taskBody"></div>
+    </section>
+  </div>
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="tutorTitle">
+    <section class="tutor-panel">
+      <header class="tutor-head"><div class="mascot-small"><img src="assets/jerbi-book.jpg" alt=""><div class="three-avatar" id="tutorMouse3d" aria-hidden="true"></div></div><div><strong id="tutorTitle">Джерби</strong><small id="aiConnection">Проверяю сервер…</small></div><button class="close" id="closeTutor" aria-label="Закрыть">×</button></header>
+      <div class="chat-context" id="chatContext" hidden><label><input id="useMaterialContext" type="checkbox"> Добавить последний учебный файл к вопросу (его текст отправится в Groq)</label></div>
+      <div class="chat" id="chat"><div class="bubble">Привет! Я Джерби, твой мышонок-наставник. Что будем изучать сегодня? 🙂</div><div class="bubble">Можешь спросить меня о теме или попросить объяснить её проще.</div></div>
+      <div class="suggestions"><button class="suggestion">Объясни тему проще</button><button class="suggestion">Помоги составить план</button></div>
+      <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Напиши сообщение…" aria-label="Сообщение"><button class="send" aria-label="Отправить">➤</button></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js"></script>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
+  </script>
+  <script>
+    const pages=[...document.querySelectorAll('.page')];
+    const navButtons=[...document.querySelectorAll('[data-page]')];
+    const toast=document.querySelector('#toast');let toastTimer;
+    const chatHistory=[];let currentMaterialText='';let currentMaterialName='';
+    function showPage(name){pages.forEach(page=>page.classList.toggle('active',page.id===name));navButtons.forEach(button=>button.classList.toggle('active',button.dataset.page===name));if(name==='shop')renderShop();window.scrollTo({top:0,behavior:'smooth'});}
+    function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
+    const demoProgress={level:1,xp:120,achievements:new Set()};
+    let equippedOutfitId='cardigan';
+    const outfits=[
+      {id:'cardigan',name:'Синий кардиган',badge:'🧥',requirement:'Стартовый образ',starter:true},
+      {id:'scholar',name:'Шапочка отличника',badge:'🎓',requirement:'Откроется на 2 уровне',level:2},
+      {id:'explorer',name:'Плащ исследователя',badge:'🧭',requirement:'Пройди мини-тест на 3 из 3',achievement:'perfectMini'},
+      {id:'stargazer',name:'Звёздный образ',badge:'🌟',requirement:'Откроется на 3 уровне',level:3}
+    ];
+    function isOutfitUnlocked(outfit){return outfit.starter||demoProgress.level>=(outfit.level||Infinity)||Boolean(outfit.achievement&&demoProgress.achievements.has(outfit.achievement));}
+    function renderShop(){
+      const list=document.querySelector('#shopItems');if(!list)return;list.replaceChildren();
+      const current=outfits.find(item=>item.id===equippedOutfitId)||outfits[0];
+      document.querySelector('#equippedName').textContent=current.name;document.querySelector('#equippedBadge').textContent=current.badge;document.querySelector('#mascotAccessory').textContent=current.badge;
+      outfits.forEach(outfit=>{
+        const unlocked=isOutfitUnlocked(outfit);const card=document.createElement('article');card.className='outfit-card';
+        const art=document.createElement('div');art.className='outfit-art';const owlImage=document.createElement('img');owlImage.src='assets/jerbi-teacher.jpg';owlImage.alt='Джерби в фиолетовой накидке';art.append(owlImage);
+        const badge=document.createElement('i');badge.textContent=outfit.badge;art.append(badge);
+        const name=document.createElement('strong');name.textContent=outfit.name;
+        const detail=document.createElement('small');detail.textContent=unlocked?(outfit.starter?'Твой первый образ':outfit.achievement?'Достижение открыто!':'Открыто за уровень'):outfit.requirement;
+        const action=document.createElement('button');
+        if(!unlocked){action.className='locked';action.textContent='Пока закрыто';action.addEventListener('click',()=>showToast(outfit.requirement));}
+        else if(equippedOutfitId===outfit.id){action.className='equipped';action.textContent='Надето';}
+        else{action.textContent='Надеть';action.addEventListener('click',()=>{equippedOutfitId=outfit.id;renderShop();showToast(`На сове теперь образ «${outfit.name}».`);});}
+        card.append(art,name,detail,action);list.append(card);
+      });
+    }
+    function updateProgress(points){
+      demoProgress.xp+=points;while(demoProgress.xp>=300){demoProgress.xp-=300;demoProgress.level++;showToast(`Новый уровень — ${demoProgress.level}!`);}
+      document.querySelector('#currentLevel').textContent=`Уровень ${demoProgress.level}`;document.querySelector('#xpLabel').textContent=`${demoProgress.xp} / 300 XP`;document.querySelector('#xpBar').style.width=`${Math.round(demoProgress.xp/3)}%`;
+      document.querySelector('#profileLevel').textContent=demoProgress.level;document.querySelector('#profileXp').textContent=`${demoProgress.xp} XP`;renderShop();
+    }
+    navButtons.forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
+    const fileInput=document.querySelector('#fileInput');
+    document.querySelectorAll('[data-action="add"]').forEach(button=>button.addEventListener('click',()=>fileInput.click()));
+    document.querySelectorAll('[data-action="quiz"]').forEach(card=>{
+      card.addEventListener('click',()=>startPresetActivity(card.dataset.quiz));
+      card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();startPresetActivity(card.dataset.quiz);}});
+    });
+    let activeTask=null;
+    const demoQuestions={
+      review:[
+        {instruction:'Выбери правильный ответ:',prompt:'Какая звезда находится в центре Солнечной системы?',answer:'Солнце',choices:['Солнце','Сириус','Полярная звезда']},
+        {instruction:'Выбери правильный ответ:',prompt:'Сколько планет входит в Солнечную систему?',answer:'Восемь',choices:['Восемь','Девять','Двенадцать']},
+        {instruction:'Выбери правильный ответ:',prompt:'На какой планете мы живём?',answer:'Земля',choices:['Земля','Марс','Венера']},
+        {instruction:'Выбери правильный ответ:',prompt:'Какая планета самая большая?',answer:'Юпитер',choices:['Юпитер','Меркурий','Земля']},
+        {instruction:'Выбери правильный ответ:',prompt:'Что помогает Земле удерживать тепло и воздух вокруг себя?',answer:'Атмосфера',choices:['Атмосфера','Кольца','Орбита']}
+      ],
+      mini:[
+        {instruction:'Мини-тест · выбери один ответ:',prompt:'Какая планета известна Большим красным пятном?',answer:'Юпитер',choices:['Юпитер','Сатурн','Нептун']},
+        {instruction:'Мини-тест · выбери один ответ:',prompt:'Какая планета третья от Солнца?',answer:'Земля',choices:['Земля','Марс','Меркурий']},
+        {instruction:'Мини-тест · выбери один ответ:',prompt:'Какая группа планет находится во внешней части системы?',answer:'Газовые и ледяные гиганты',choices:['Газовые и ледяные гиганты','Только каменные','Карликовые планеты']}
+      ]
+    };
+    const flashcards=[
+      {front:'Сколько планет в Солнечной системе?',back:'Восемь планет.'},
+      {front:'Как называется звезда в центре нашей системы?',back:'Солнце.'},
+      {front:'Какая планета самая большая?',back:'Юпитер.'},
+      {front:'Какая планета третья от Солнца?',back:'Земля.'}
+    ];
+    function startPresetActivity(kind){
+      if(kind==='flashcards'){startFlashcards();return;}
+      const name=kind==='mini'?'Мини-тест':'Повторение дня';
+      startTask(name,demoQuestions[kind]||demoQuestions.review,'preset');
+    }
+    function startFlashcards(){
+      activeTask={name:'Карточки памяти',cards:flashcards,index:0,known:0,source:'flashcards'};
+      document.querySelector('#taskTitle').textContent=activeTask.name;document.querySelector('#taskOverlay').classList.add('open');renderFlashcard();
+    }
+    function renderFlashcard(){
+      const card=activeTask.cards[activeTask.index];const body=document.querySelector('#taskBody');body.replaceChildren();
+      document.querySelector('#taskProgress').textContent=`Карточка ${activeTask.index+1} из ${activeTask.cards.length}`;
+      const instruction=document.createElement('p');instruction.className='task-instruction';instruction.textContent='Вспомни ответ, затем нажми «Показать ответ».';
+      const front=document.createElement('div');front.className='task-sentence';front.textContent=card.front;
+      const reveal=document.createElement('button');reveal.className='add-button task-next';reveal.textContent='Показать ответ';
+      body.append(instruction,front,reveal);
+      reveal.addEventListener('click',()=>{
+        reveal.remove();const back=document.createElement('div');back.className='flash-answer';back.textContent=card.back;
+        const ratings=document.createElement('div');ratings.className='flash-ratings';
+        const knew=document.createElement('button');knew.textContent='Вспомнил';const repeat=document.createElement('button');repeat.textContent='Повторить';
+        knew.addEventListener('click',()=>rateFlashcard(true));repeat.addEventListener('click',()=>rateFlashcard(false));ratings.append(knew,repeat);body.append(back,ratings);
+      });
+    }
+    function rateFlashcard(knew){if(knew)activeTask.known++;activeTask.index++;if(activeTask.index<activeTask.cards.length)renderFlashcard();else showFlashcardResult();}
+    function showFlashcardResult(){
+      const body=document.querySelector('#taskBody');body.replaceChildren();const title=document.createElement('h2');title.textContent='Карточки закончились!';
+      const score=document.createElement('p');score.className='task-sentence';score.textContent=`«Вспомнил» отмечено: ${activeTask.known} из ${activeTask.cards.length}`;
+      const info=document.createElement('p');info.textContent='Карточки можно пройти ещё раз и повторить те, которые пока не запомнились.';
+      const again=document.createElement('button');again.className='add-button task-next';again.textContent='Пройти ещё раз';again.addEventListener('click',startFlashcards);
+      const close=document.createElement('button');close.className='text-btn task-next';close.textContent='Закрыть';close.addEventListener('click',()=>document.querySelector('#taskOverlay').classList.remove('open'));
+      body.append(title,score,info,again,close);
+    }
+    const fileSizeLimit=15*1024*1024;
+    async function readPdf(file){
+      const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs';
+      const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+      const pages=[];
+      for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+        const page=await pdf.getPage(pageNo);
+        const content=await page.getTextContent();
+        pages.push(content.items.map(item=>item.str).join(' '));
+      }
+      return pages.join('\n');
+    }
+    async function readDocx(file){
+      if(!window.mammoth)throw new Error('Не удалось загрузить средство чтения Word. Проверь подключение к интернету и попробуй ещё раз.');
+      const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+      return result.value;
+    }
+    function makeQuestions(text){
+      const sentences=text.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>=35);
+      const candidates=sentences.length?sentences:text.split(/[\n.!?]+/).map(s=>s.trim()).filter(s=>s.length>=20);
+      const stop=new Set(['который','которая','которые','которое','потому','поэтому','также','может','можно','будет','является','например','следует','сначала','каждый','каждая','состоит','являются','имеется','данный','данная','данные','между','когда','чтобы','через','всегда','только','этого','этими','такие','такая','такой']);
+      const allWords=[...text.matchAll(/[\p{L}][\p{L}\p{N}-]{5,}/gu)].map(match=>match[0]).filter(word=>!stop.has(word.toLocaleLowerCase('ru')));
+      return candidates.slice(0,5).map(sentence=>{
+        const words=[...sentence.matchAll(/[\p{L}][\p{L}\p{N}-]{5,}/gu)].map(match=>match[0]).filter(word=>!stop.has(word.toLocaleLowerCase('ru')));
+        const answer=words.sort((a,b)=>b.length-a.length)[0];
+        if(!answer)return null;
+        const cloze=sentence.replace(new RegExp(answer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____');
+        const distractors=[...new Set(allWords.filter(word=>word.toLocaleLowerCase('ru')!==answer.toLocaleLowerCase('ru')))].sort(()=>Math.random()-.5).slice(0,3);
+        for(const fallback of ['понятие','пример','материал'])if(distractors.length<2&&fallback!==answer&&!distractors.includes(fallback))distractors.push(fallback);
+        return {prompt:cloze,answer:answer,choices:[answer,...distractors]};
+      }).filter(Boolean);
+    }
+    function addMaterialCard(file,text,questionCount){
+      const card=document.createElement('article');card.className='material';
+      const icon=document.createElement('div');icon.className='doc-icon';icon.textContent=file.name.toLowerCase().endsWith('.pdf')?'📕':file.name.toLowerCase().endsWith('.docx')?'📘':'📄';
+      const copy=document.createElement('div');copy.className='material-copy';
+      const title=document.createElement('strong');title.textContent=file.name;
+      const detail=document.createElement('small');detail.textContent=`Прочитан в браузере · ${text.trim().split(/\s+/).filter(Boolean).length} слов`;
+      copy.append(title,detail);const tag=document.createElement('span');tag.className='tag';tag.textContent='Задание готово';card.append(icon,copy,tag);document.querySelector('#materialList').prepend(card);
+      const note=document.querySelector('#generatedTaskNote');note.textContent=`По файлу «${file.name}» подготовлено ${questionCount} вопросов с пропусками. Это автоматический черновик — проверь формулировки.`;
+      const task=document.createElement('article');task.className='practice-card generated-task';task.tabIndex=0;task.setAttribute('role','button');
+      const taskIcon=document.createElement('div');taskIcon.className='doc-icon';taskIcon.textContent='📝';
+      const taskCopy=document.createElement('div');taskCopy.className='practice-copy';const taskName=document.createElement('strong');taskName.textContent=`Задание: ${file.name}`;const taskMeta=document.createElement('small');taskMeta.textContent=`${questionCount} вопросов · создано из загруженного текста`;taskCopy.append(taskName,taskMeta);const arrow=document.createElement('span');arrow.textContent='→';task.append(taskIcon,taskCopy,arrow);
+      task.addEventListener('click',()=>startTask(file.name,makeQuestions(text)));
+      task.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();startTask(file.name,makeQuestions(text));}});
+      document.querySelector('#practiceList').prepend(task);
+      return task;
+    }
+    function startTask(name,questions,source='file'){
+      if(!questions.length){showToast('Не удалось найти в файле достаточно текста для задания. Проверь, что PDF не состоит только из сканов.');return;}
+      activeTask={name,questions,index:0,score:0,answered:false,source};document.querySelector('#taskTitle').textContent=name;document.querySelector('#taskOverlay').classList.add('open');renderQuestion();
+    }
+    function renderQuestion(){
+      const task=activeTask;const question=task.questions[task.index];const body=document.querySelector('#taskBody');body.replaceChildren();task.answered=false;
+      document.querySelector('#taskProgress').textContent=`Вопрос ${task.index+1} из ${task.questions.length}`;
+      const instruction=document.createElement('p');instruction.className='task-instruction';instruction.textContent=question.instruction||(task.source==='file'?'Вставь пропущенное слово из материала:':'Выбери правильный ответ:');
+      const sentence=document.createElement('div');sentence.className='task-sentence';sentence.textContent=question.prompt;
+      const options=[...question.choices];
+      options.sort(()=>Math.random()-.5);
+      const choices=document.createElement('div');choices.className='task-choices';
+      options.forEach(option=>{const button=document.createElement('button');button.className='task-choice';button.textContent=option;button.addEventListener('click',()=>answerQuestion(button,option===question.answer));choices.append(button);});
+      const feedback=document.createElement('div');feedback.className='task-feedback';feedback.id='taskFeedback';
+      body.append(instruction,sentence,choices,feedback);
+    }
+    function answerQuestion(button,isCorrect){
+      if(activeTask.answered)return;activeTask.answered=true;if(isCorrect)activeTask.score++;
+      document.querySelectorAll('.task-choice').forEach(choice=>{choice.disabled=true;if(choice.textContent===activeTask.questions[activeTask.index].answer)choice.classList.add('correct');});
+      const currentQuestion=activeTask.questions[activeTask.index];
+      const feedback=document.querySelector('#taskFeedback');
+      if(currentQuestion.explanation)feedback.textContent=`${isCorrect?'Верно!':'Не совсем.'} ${currentQuestion.explanation}`;
+      else feedback.textContent=isCorrect?(activeTask.source==='file'?'Верно! Это слово взято из твоего файла.':'Верно! Хороший ответ.'):(activeTask.source==='file'?'Почти! Правильное слово показано зелёным.':'Не совсем. Правильный вариант показан зелёным.');
+      feedback.className=`task-feedback ${isCorrect?'good':'try-again'}`;
+      const next=document.createElement('button');next.className='add-button task-next';next.textContent=activeTask.index===activeTask.questions.length-1?'Посмотреть результат':'Следующий вопрос';next.addEventListener('click',()=>{if(activeTask.index<activeTask.questions.length-1){activeTask.index++;renderQuestion();}else showTaskResult();});feedback.append(next);
+    }
+    function showTaskResult(){
+      if(activeTask.source!=='flashcards'){
+        updateProgress(activeTask.score*10);
+        if(activeTask.name==='Мини-тест'&&activeTask.score===activeTask.questions.length){demoProgress.achievements.add('perfectMini');showToast('Достижение получено: «Первый идеальный тест»! Новый образ ждёт в магазине.');renderShop();}
+      }
+      const body=document.querySelector('#taskBody');body.replaceChildren();const title=document.createElement('h2');title.textContent='Задание завершено!';const score=document.createElement('p');score.className='task-sentence';score.textContent=`Правильных ответов: ${activeTask.score} из ${activeTask.questions.length}`;const info=document.createElement('p');
+      if(activeTask.source==='ai')info.textContent=`Вопросы составлены Groq по файлу. За правильные ответы получено ${activeTask.score*10} XP; проверь, что формулировки подходят.`;
+      else if(activeTask.source==='file')info.textContent=`Набор создан автоматически из файла. За правильные ответы получено ${activeTask.score*10} XP; формулировки стоит проверить.`;
+      else if(activeTask.name==='Мини-тест'&&activeTask.score===activeTask.questions.length)info.textContent='Достижение «Первый идеальный тест» открыто! Новый образ Джерби уже доступен в магазине.';
+      else info.textContent='За правильные ответы начислено 10 XP за каждый. Пройди мини-тест на 3 из 3, чтобы открыть новый образ Джерби.';
+      const close=document.createElement('button');close.className='add-button task-next';close.textContent='Готово';close.addEventListener('click',()=>document.querySelector('#taskOverlay').classList.remove('open'));body.append(title,score,info,close);
+    }
+    function addAiQuizCard(name,questions){
+      const task=document.createElement('article');task.className='practice-card generated-task';task.tabIndex=0;task.setAttribute('role','button');
+      const icon=document.createElement('div');icon.className='doc-icon';icon.textContent='✨';
+      const copy=document.createElement('div');copy.className='practice-copy';const title=document.createElement('strong');title.textContent=`AI-задание: ${name}`;const detail=document.createElement('small');detail.textContent=`${questions.length} вопросов · составлено по файлу`;copy.append(title,detail);
+      const arrow=document.createElement('span');arrow.textContent='→';task.append(icon,copy,arrow);
+      const open=()=>startTask(`AI-задание: ${name}`,questions,'ai');task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+      document.querySelector('#practiceList').prepend(task);return task;
+    }
+    async function generateAiQuiz(){
+      if(!currentMaterialText){showToast('Сначала добавь учебный файл.');return;}
+      const button=document.querySelector('#generateAiQuiz');button.disabled=true;button.textContent='Отправляю текст и готовлю вопросы…';
+      try{
+        const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000)})});
+        const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось подготовить задание.');
+        const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation}));
+        addAiQuizCard(currentMaterialName,questions);showPage('practice');startTask(`AI-задание: ${currentMaterialName}`,questions,'ai');
+      }catch(error){showToast(error.message||'Не удалось связаться с AI-сервером.');}
+      finally{button.disabled=false;button.textContent='Отправить текст в Groq и создать задание';}
+    }
+    document.querySelector('#generateAiQuiz').addEventListener('click',generateAiQuiz);
+    fileInput.addEventListener('change',async()=>{
+      const file=fileInput.files?.[0];fileInput.value='';if(!file)return;
+      if(file.size>fileSizeLimit){showToast('Файл слишком большой для демо. Выбери файл меньше 15 МБ.');return;}
+      const extension=file.name.split('.').pop().toLowerCase();
+      if(!['pdf','docx','txt','md'].includes(extension)){showToast('Пока поддерживаются PDF, DOCX, TXT и MD.');return;}
+      if(location.protocol==='file:'&&['pdf','docx'].includes(extension)){showToast('Для PDF и Word открой прототип по веб-ссылке. Сейчас можешь проверить пример TXT.');return;}
+      showToast('Читаю файл…');
+      try{
+        let text;if(extension==='pdf')text=await readPdf(file);else if(extension==='docx')text=await readDocx(file);else text=await file.text();
+        text=text.replace(/\u0000/g,' ').trim();if(!text)throw new Error('В файле не найден текст. Если это сканированный PDF, сначала потребуется распознавание текста (OCR).');
+        const questions=makeQuestions(text);if(!questions.length)throw new Error('В файле мало связного текста для задания. Попробуй документ с несколькими полными предложениями.');
+        currentMaterialText=text;currentMaterialName=file.name;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
+        addMaterialCard(file,text,questions.length);showPage('practice');startTask(file.name,questions);
+      }catch(error){showToast(error.message||'Не удалось прочитать этот файл. Проверь формат и попробуй другой документ.');}
+    });
+    document.querySelector('#closeTask').addEventListener('click',()=>document.querySelector('#taskOverlay').classList.remove('open'));
+    document.querySelector('#taskOverlay').addEventListener('click',event=>{if(event.target.id==='taskOverlay')event.currentTarget.classList.remove('open')});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){overlay.classList.remove('open');document.querySelector('#taskOverlay').classList.remove('open');}});
+    const overlay=document.querySelector('#overlay');
+    document.querySelector('#openTutor').addEventListener('click',()=>{overlay.classList.add('open');document.querySelector('#chatInput').focus()});
+    document.querySelector('#closeTutor').addEventListener('click',()=>overlay.classList.remove('open'));
+    overlay.addEventListener('click',event=>{if(event.target===overlay)overlay.classList.remove('open')});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')overlay.classList.remove('open')});
+    async function updateAiStatus(){
+      const status=document.querySelector('#aiConnection');if(location.protocol==='file:'){status.textContent='Открой start-local.bat, чтобы подключиться';return;}
+      try{const response=await fetch('/api/health');const data=await response.json();status.textContent=data.configured?`Groq подключён · ${data.model}`:'Сервер готов · добавь ключ Groq';}
+      catch{status.textContent='Сервер не запущен';}
+    }
+    async function sendMessage(text){
+      const clean=text.trim();if(!clean)return;
+      const chat=document.querySelector('#chat');const userBubble=document.createElement('div');userBubble.className='bubble user';userBubble.textContent=clean;chat.append(userBubble);
+      const pending=document.createElement('div');pending.className='bubble';pending.textContent='Думаю…';chat.append(pending);chat.scrollTop=chat.scrollHeight;
+      const input=document.querySelector('#chatInput');const sendButton=document.querySelector('#chatForm button');input.disabled=true;sendButton.disabled=true;
+      const includeMaterial=document.querySelector('#useMaterialContext').checked&&currentMaterialText;
+      try{
+        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:clean,history:chatHistory.slice(-10),material_text:includeMaterial?currentMaterialText:''})});
+        const data=await response.json();if(!response.ok)throw new Error(data.error||'Наставник не смог ответить.');
+        pending.textContent=data.text;chatHistory.push({role:'user',content:clean},{role:'assistant',content:data.text});
+      }catch(error){pending.textContent=error.message||'Не удалось связаться с сервером. Запусти backend/start-local.bat и открой адрес сервера.';}
+      finally{input.disabled=false;sendButton.disabled=false;input.focus();chat.scrollTop=chat.scrollHeight;}
+    }
+    document.querySelector('#chatForm').addEventListener('submit',event=>{event.preventDefault();const input=document.querySelector('#chatInput');const message=input.value;input.value='';sendMessage(message)});
+    document.querySelectorAll('.suggestion').forEach(button=>button.addEventListener('click',()=>sendMessage(button.textContent)));
+    function enterApp(){document.querySelector('#introScreen').classList.add('closed');}
+    document.querySelector('#enterFromOwl').addEventListener('click',enterApp);
+    const owlGreetings=[
+      {text:'Привет! Я Джерби, твой мышонок-наставник. Начнём учиться?',image:'assets/jerbi-teacher.jpg'},
+      {text:'Рад тебя видеть! Что сегодня будем изучать?',image:'assets/jerbi-happy.jpg'},
+      {text:'Хм, какую тему исследуем сегодня?',image:'assets/jerbi-thinking.jpg'},
+      {text:'Откроем книгу и узнаем что-нибудь новое?',image:'assets/jerbi-reading.jpg'}
+    ];
+    let greetingIndex=0;
+    window.setInterval(()=>{const intro=document.querySelector('#introScreen');const bubble=document.querySelector('#introTitle');const character=document.querySelector('#introCharacter');if(!intro.classList.contains('closed')){bubble.style.opacity='0';bubble.style.transform='translateY(3px)';character.style.opacity='0.45';window.setTimeout(()=>{greetingIndex=(greetingIndex+1)%owlGreetings.length;bubble.textContent=owlGreetings[greetingIndex].text;character.src=owlGreetings[greetingIndex].image;bubble.style.opacity='1';bubble.style.transform='translateY(0)';character.style.opacity='1';},260);}},6500);
+    updateAiStatus();
+    updateProgress(0);
+    renderShop();
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    function createJerbi(container, loadedElement) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
+      camera.position.set(0, 1.18, 4.45);
+      camera.lookAt(0, 1.15, 0);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xfff1e8, 0x604b64, 2.1));
+      const keyLight = new THREE.DirectionalLight(0xffe0bf, 3.0);
+      keyLight.position.set(-3, 5, 5);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0xc8b5ff, 1.1);
+      fillLight.position.set(3, 2, -2);
+      scene.add(fillLight);
+
+      const fur = new THREE.MeshStandardMaterial({ color: 0xf2c6a7, roughness: 0.78 });
+      const cream = new THREE.MeshStandardMaterial({ color: 0xffe8d2, roughness: 0.82 });
+      const innerEar = new THREE.MeshStandardMaterial({ color: 0xe99b91, roughness: 0.8 });
+      const darkFur = new THREE.MeshStandardMaterial({ color: 0x563b4f, roughness: 0.72 });
+      const capeMat = new THREE.MeshStandardMaterial({ color: 0x49334d, roughness: 0.68, side: THREE.DoubleSide });
+      const gold = new THREE.MeshStandardMaterial({ color: 0xf4bd62, metalness: 0.28, roughness: 0.42 });
+      const eyeWhite = new THREE.MeshStandardMaterial({ color: 0xfffdf9, roughness: 0.22 });
+      const eyeDark = new THREE.MeshStandardMaterial({ color: 0x30232f, roughness: 0.25 });
+
+      const root = new THREE.Group();
+      scene.add(root);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), fur);
+      body.position.y = 0.78;
+      body.scale.set(0.43, 0.61, 0.36);
+      root.add(body);
+
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), cream);
+      belly.position.set(0, 0.76, 0.275);
+      belly.scale.set(0.31, 0.48, 0.12);
+      root.add(belly);
+
+      const tailGroup = new THREE.Group();
+      tailGroup.position.set(0, 0.55, -0.18);
+      const tailCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0, 0), new THREE.Vector3(-0.45, -0.12, -0.03),
+        new THREE.Vector3(-0.78, 0.04, 0), new THREE.Vector3(-0.66, 0.35, 0.02),
+        new THREE.Vector3(-0.36, 0.44, 0.02), new THREE.Vector3(-0.23, 0.25, 0.03)
+      ]);
+      tailGroup.add(new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 32, 0.075, 10, false), fur));
+      root.add(tailGroup);
+
+      const cape = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.46, 0.76, 32, 1, true), capeMat);
+      cape.position.set(0, 0.92, 0.01);
+      root.add(cape);
+      const capeHem = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.018, 8, 40), gold);
+      capeHem.rotation.x = Math.PI / 2;
+      capeHem.position.y = 0.54;
+      root.add(capeHem);
+      const clasp = new THREE.Mesh(new THREE.SphereGeometry(0.095, 20, 16), gold);
+      clasp.position.set(0, 1.28, 0.34);
+      clasp.scale.z = 0.55;
+      root.add(clasp);
+
+      const arms = [];
+      for (const side of [-1, 1]) {
+        const arm = new THREE.Group();
+        arm.position.set(side * 0.38, 1.02, 0.24);
+        const sleeve = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), capeMat);
+        sleeve.position.set(side * 0.04, -0.12, 0);
+        sleeve.scale.set(0.17, 0.3, 0.16);
+        arm.add(sleeve);
+        const paw = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), cream);
+        paw.position.set(side * 0.08, -0.35, 0.04);
+        paw.scale.set(0.13, 0.13, 0.12);
+        arm.add(paw);
+        root.add(arm);
+        arms.push(arm);
+      }
+
+      for (const side of [-1, 1]) {
+        const foot = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), cream);
+        foot.position.set(side * 0.2, 0.16, 0.11);
+        foot.scale.set(0.2, 0.13, 0.27);
+        root.add(foot);
+      }
+
+      const head = new THREE.Group();
+      head.position.set(0, 1.58, 0);
+      root.add(head);
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 32), fur);
+      headMesh.scale.set(0.62, 0.58, 0.51);
+      head.add(headMesh);
+
+      const earGroups = [];
+      for (const side of [-1, 1]) {
+        const ear = new THREE.Group();
+        ear.position.set(side * 0.45, 0.36, -0.01);
+        ear.rotation.z = side * -0.22;
+        const outer = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), fur);
+        outer.scale.set(0.31, 0.47, 0.16);
+        ear.add(outer);
+        const inner = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), innerEar);
+        inner.position.z = 0.11;
+        inner.scale.set(0.2, 0.34, 0.055);
+        ear.add(inner);
+        head.add(ear);
+        earGroups.push(ear);
+      }
+
+      const blinkEyes = [];
+      for (const side of [-1, 1]) {
+        const eye = new THREE.Group();
+        eye.position.set(side * 0.23, 0.02, 0.455);
+        const white = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 20), eyeWhite);
+        white.scale.set(0.145, 0.18, 0.075);
+        eye.add(white);
+        const iris = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 20), darkFur);
+        iris.position.set(side * -0.012, -0.005, 0.062);
+        iris.scale.set(0.105, 0.13, 0.05);
+        eye.add(iris);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), eyeDark);
+        pupil.position.set(side * -0.012, -0.005, 0.101);
+        pupil.scale.set(0.068, 0.09, 0.035);
+        eye.add(pupil);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.027, 12, 10), eyeWhite);
+        glint.position.set(-0.035, 0.045, 0.135);
+        eye.add(glint);
+        head.add(eye);
+        blinkEyes.push(eye);
+        const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.027, 0.12, 4, 8), darkFur);
+        brow.position.set(side * 0.23, 0.235, 0.45);
+        brow.rotation.z = side * 0.45;
+        head.add(brow);
+      }
+
+      for (const side of [-1, 1]) {
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), cream);
+        cheek.position.set(side * 0.115, -0.205, 0.49);
+        cheek.scale.set(0.16, 0.105, 0.12);
+        head.add(cheek);
+      }
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), darkFur);
+      nose.position.set(0, -0.15, 0.605);
+      nose.scale.set(0.055, 0.04, 0.045);
+      head.add(nose);
+      const smile = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.08, -0.29, 0.58), new THREE.Vector3(0, -0.33, 0.6),
+        new THREE.Vector3(0.08, -0.29, 0.58)
+      ]);
+      head.add(new THREE.Mesh(new THREE.TubeGeometry(smile, 12, 0.012, 6, false), eyeDark));
+
+      for (const side of [-1, 1]) {
+        const footToe = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 10), fur);
+        footToe.position.set(side * 0.2 + 0.08, 0.17, 0.34);
+        root.add(footToe);
+      }
+
+      let desiredLookX = 0;
+      let desiredLookY = 0;
+      container.addEventListener('pointermove', event => {
+        const rect = container.getBoundingClientRect();
+        desiredLookX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.36;
+        desiredLookY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.16;
+      });
+      container.addEventListener('pointerleave', () => { desiredLookX = 0; desiredLookY = 0; });
+
+      const resize = new ResizeObserver(() => {
+        const width = Math.max(1, container.clientWidth);
+        const height = Math.max(1, container.clientHeight);
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      });
+      resize.observe(container);
+      const clock = new THREE.Clock();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let blinkAt = 2.2 + Math.random() * 2.2;
+      let blinkStart = -1;
+      let ready = false;
+      function animate() {
+        requestAnimationFrame(animate);
+        const time = clock.getElapsedTime();
+        root.position.y = reduceMotion ? 0 : Math.sin(time * 1.7) * 0.035;
+        root.rotation.z = reduceMotion ? 0 : Math.sin(time * 0.75) * 0.018;
+        head.rotation.y += ((reduceMotion ? 0 : desiredLookX + Math.sin(time * 0.55) * 0.025) - head.rotation.y) * 0.035;
+        head.rotation.x += ((reduceMotion ? 0 : desiredLookY) - head.rotation.x) * 0.035;
+        earGroups[0].rotation.z = -0.22 + (reduceMotion ? 0 : Math.sin(time * 1.3) * 0.025);
+        earGroups[1].rotation.z = 0.22 + (reduceMotion ? 0 : Math.sin(time * 1.3 + 0.5) * 0.025);
+        tailGroup.rotation.z = reduceMotion ? 0 : Math.sin(time * 2) * 0.09;
+        arms[1].rotation.z = reduceMotion ? 0 : 0.08 + Math.sin(time * 1.5) * 0.045;
+        if (!reduceMotion && time >= blinkAt && blinkStart < 0) blinkStart = time;
+        if (blinkStart >= 0) {
+          const amount = Math.min(1, (time - blinkStart) / 0.12);
+          const blinkScale = amount < 0.5 ? 1 - amount * 1.84 : 0.08 + (amount - 0.5) * 1.84;
+          blinkEyes.forEach(eye => { eye.scale.y = Math.max(0.08, blinkScale); });
+          if (amount >= 1) {
+            blinkEyes.forEach(eye => { eye.scale.y = 1; });
+            blinkStart = -1;
+            blinkAt = time + 2.4 + Math.random() * 2.8;
+          }
+        }
+        renderer.render(scene, camera);
+        if (!ready && container.clientWidth > 0 && container.clientHeight > 0) {
+          ready = true;
+          loadedElement.classList.add('three-loaded');
+        }
+      }
+      animate();
+    }
+
+    try {
+      createJerbi(document.querySelector('#introMouse3d'), document.querySelector('#enterFromOwl'));
+      createJerbi(document.querySelector('#homeMouse3d .three-avatar'), document.querySelector('#homeMouse3d'));
+      createJerbi(document.querySelector('#tutorMouse3d'), document.querySelector('.tutor-head .mascot-small'));
+    } catch (error) {
+      console.warn('3D mascot unavailable; showing the illustration instead.');
+    }
+  </script>
+</body>
+</html>
