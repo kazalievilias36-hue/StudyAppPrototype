@@ -115,7 +115,7 @@
       </nav>
       <main class="content">
         <section class="page active" id="home">
-          <div class="hero"><div><div class="eyebrow">Jerbi · Learn · Explore · Grow</div><h1>Привет! Я Джерби.</h1><p>Продолжи занятие или добавь новый материал — я помогу разобраться.</p></div><div class="mascot" id="homeMouse3d" aria-label="Джерби — 3D мышонок-наставник"><img src="assets/jerbi-teacher.jpg" alt="Джерби в фиолетовой накидке"><div class="three-avatar" aria-hidden="true"></div><i id="mascotAccessory">✨</i></div></div>
+          <div class="hero"><div><div class="eyebrow">Jerbi · Learn · Explore · Grow</div><h1>Привет! Я Джерби.</h1><p>Продолжи занятие или добавь новый материал — я помогу разобраться.</p></div><div class="mascot" id="homeMouse3d" aria-label="Главный аватар Джерби"><img src="assets/jerbi-teacher.jpg" alt="Джерби в фиолетовой накидке"><i id="mascotAccessory">✨</i></div></div>
           <div class="section-head"><h2>Твой прогресс</h2><button class="text-btn" data-page="profile">Подробнее →</button></div>
           <div class="progress-card"><div class="progress-top"><div class="level"><span class="level-icon">⭐</span><span id="currentLevel">Уровень 1</span></div><span class="xp" id="xpLabel">0 / 300 XP</span></div><div class="bar"><i id="xpBar"></i></div></div>
           <div class="section-head"><h2>Моё обучение</h2></div>
@@ -709,7 +709,6 @@
 
     try {
       createJerbi(document.querySelector('#introMouse3d'), document.querySelector('#enterFromOwl'));
-      createJerbi(document.querySelector('#homeMouse3d .three-avatar'), document.querySelector('#homeMouse3d'));
       createJerbi(document.querySelector('#tutorMouse3d'), document.querySelector('.tutor-head .mascot-small'));
     } catch (error) {
       console.warn('3D mascot unavailable; showing the illustration instead.');
