@@ -55,6 +55,16 @@
     .intro-owl-button .three-avatar{inset:0}
     @media(max-width:760px){.brand-logo{width:145px;max-height:55px}.hero .mascot{width:132px;height:150px;flex-basis:132px}}
   </style>
+  <style>
+    #xpBar{width:0}
+    .delete-item{flex:0 0 38px;width:38px;height:38px;margin-left:auto;display:grid;place-items:center;border:1px solid #f0dadd;border-radius:11px;background:#fff8f8;color:#98535b;font-size:17px}
+    .delete-item:hover{background:#ffeded}
+    .shop-avatar{position:relative;flex:0 0 62px;width:62px;height:62px}
+    .shop-preview-owl{width:62px;height:62px}
+    .shop-preview-badge{position:absolute;right:-5px;bottom:-4px;width:36px;height:36px;display:grid;place-items:center;border:2px solid #76577b;border-radius:50%;background:#fff;font-size:23px;box-shadow:0 4px 10px #50394a24}
+    .mascot i{left:42%;right:auto;bottom:8px;width:56px;height:56px;display:grid;place-items:center;border:2px solid #76577b;border-radius:50%;background:#fff;font-size:36px;box-shadow:0 5px 12px #50394a30}
+    .outfit-art i{right:calc(50% - 25px);top:50%;width:50px;height:50px;display:grid;place-items:center;transform:translateY(-50%);border:2px solid #76577b;border-radius:50%;background:#fff;font-size:31px;box-shadow:0 4px 12px #50394a25}
+  </style>
 </head>
 <body>
   <svg aria-hidden="true" class="svg-library" xmlns="http://www.w3.org/2000/svg">
@@ -104,7 +114,7 @@
         <section class="page active" id="home">
           <div class="hero"><div><div class="eyebrow">Jerbi · Learn · Explore · Grow</div><h1>Привет! Я Джерби.</h1><p>Продолжи занятие или добавь новый материал — я помогу разобраться.</p></div><div class="mascot" id="homeMouse3d" aria-label="Джерби — 3D мышонок-наставник"><img src="assets/jerbi-teacher.jpg" alt="Джерби в фиолетовой накидке"><div class="three-avatar" aria-hidden="true"></div><i id="mascotAccessory">✨</i></div></div>
           <div class="section-head"><h2>Твой прогресс</h2><button class="text-btn" data-page="profile">Подробнее →</button></div>
-          <div class="progress-card"><div class="progress-top"><div class="level"><span class="level-icon">⭐</span><span id="currentLevel">Уровень 1</span></div><span class="xp" id="xpLabel">120 / 300 XP</span></div><div class="bar"><i id="xpBar"></i></div></div>
+          <div class="progress-card"><div class="progress-top"><div class="level"><span class="level-icon">⭐</span><span id="currentLevel">Уровень 1</span></div><span class="xp" id="xpLabel">0 / 300 XP</span></div><div class="bar"><i id="xpBar"></i></div></div>
           <div class="section-head"><h2>Моё обучение</h2></div>
           <div class="grid">
             <button class="feature" data-page="materials"><span class="feature-icon">📖</span><span><strong>Мои материалы</strong><small>Конспекты и документы</small></span><span class="arrow">›</span></button>
@@ -115,36 +125,36 @@
         </section>
         <section class="page" id="materials">
           <div class="section-head"><h2>Мои материалы</h2><button class="add-button" data-action="add">＋ Добавить файл</button></div>
-          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл. Прототип прочитает его и составит короткое задание прямо в браузере.</p>
+          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл. После чтения Groq автоматически составит мини‑тест из 10 вопросов.</p>
           <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
-          <div class="privacy-note">🔒 Файл читается на устройстве. Если нажать кнопку ниже, извлечённый текст отправится на сервер и в Groq для создания AI-задания; исходный файл не отправляется.</div>
+          <div class="privacy-note">🔒 Файл читается на устройстве, затем его текст автоматически отправляется на сервер и в Groq для создания теста; сам файл не отправляется. Используй только материалы, которыми можно делиться с AI.</div>
           <div class="ai-material-action" id="aiMaterialAction" hidden>
-            <div><strong id="aiFileName">AI-задание по материалу</strong><small>Для AI используется до 20&nbsp;000 символов текста.</small></div>
-            <button class="add-button" id="generateAiQuiz">Отправить текст в Groq и создать задание</button>
+            <div><strong id="aiFileName">AI-задание по материалу</strong><small>Groq использует до 20&nbsp;000 символов текста и создаёт 10 вопросов.</small></div>
+            <button class="add-button" id="generateAiQuiz">Повторить создание теста</button>
           </div>
           <div class="material-list" id="materialList">
-            <article class="material"><div class="doc-icon">📄</div><div class="material-copy"><strong>Знакомство с приложением</strong><small>Демо-конспект · 5 минут</small></div><span class="tag">Готово</span></article>
-            <article class="material"><div class="doc-icon">📝</div><div class="material-copy"><strong>Как учиться регулярно</strong><small>Заметка · 3 минуты</small></div><span class="tag">Готово</span></article>
-            <article class="material"><div class="doc-icon">📘</div><div class="material-copy"><strong>Новый материал</strong><small>Пока здесь пример карточки</small></div><span class="tag">Пример</span></article>
+            <article class="material" data-delete-id="material-intro"><div class="doc-icon">📄</div><div class="material-copy"><strong>Знакомство с приложением</strong><small>Демо-конспект · 5 минут</small></div><span class="tag">Готово</span></article>
+            <article class="material" data-delete-id="material-regular"><div class="doc-icon">📝</div><div class="material-copy"><strong>Как учиться регулярно</strong><small>Заметка · 3 минуты</small></div><span class="tag">Готово</span></article>
+            <article class="material" data-delete-id="material-example"><div class="doc-icon">📘</div><div class="material-copy"><strong>Новый материал</strong><small>Пока здесь пример карточки</small></div><span class="tag">Пример</span></article>
           </div>
         </section>
         <section class="page" id="practice">
           <div class="section-head"><h2>Практика</h2></div><p class="subheading">Короткие задания помогают проверить, что уже запомнилось.</p>
           <p id="generatedTaskNote" class="subheading">Загрузи свой файл в разделе «Материалы» — здесь появится задание по его тексту.</p>
           <div class="practice-list" id="practiceList">
-            <article class="practice-card" data-action="quiz" data-quiz="review" tabindex="0" role="button"><div class="doc-icon">🧠</div><div class="practice-copy"><strong>Повторение дня</strong><small>5 вопросов · около 3 минут</small></div><span>→</span></article>
-            <article class="practice-card" data-action="quiz" data-quiz="flashcards" tabindex="0" role="button"><div class="doc-icon">🗂️</div><div class="practice-copy"><strong>Карточки памяти</strong><small>Открой ответ и отметь, вспомнил ли ты его</small></div><span>→</span></article>
-            <article class="practice-card" data-action="quiz" data-quiz="mini" tabindex="0" role="button"><div class="doc-icon">🎯</div><div class="practice-copy"><strong>Мини-тест</strong><small>3 вопроса · результат в конце</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="review" data-delete-id="practice-review" tabindex="0" role="button"><div class="doc-icon">🧠</div><div class="practice-copy"><strong>Повторение дня</strong><small>5 вопросов · около 3 минут · Солнечная система</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="flashcards" data-delete-id="practice-flashcards" tabindex="0" role="button"><div class="doc-icon">🗂️</div><div class="practice-copy"><strong>Карточки памяти</strong><small>Открой ответ и отметь, вспомнил ли ты его</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="mini" data-delete-id="practice-mini" tabindex="0" role="button"><div class="doc-icon">🎯</div><div class="practice-copy"><strong>Мини-тест</strong><small>3 вопроса · результат в конце</small></div><span>→</span></article>
           </div>
         </section>
         <section class="page" id="profile">
           <div class="section-head"><h2>Мой профиль</h2></div><p class="subheading">Твои первые учебные достижения.</p>
           <div class="profile-card"><div class="profile-avatar"><img src="assets/jerbi-book.jpg" alt="Джерби читает книгу"></div><div><h3>Ученик</h3><p>Начинаем большой путь маленькими шагами</p><button class="text-btn shop-link" data-page="shop">🎨 Гардероб Джерби →</button></div></div>
-          <div class="stat-row"><div class="stat"><strong id="profileLevel">1</strong><small>уровень</small></div><div class="stat"><strong id="profileXp">120 XP</strong><small>получено опыта</small></div><div class="stat"><strong>2</strong><small>материала</small></div><div class="stat"><strong>0 дней</strong><small>серия занятий</small></div></div>
+          <div class="stat-row"><div class="stat"><strong id="profileLevel">1</strong><small>уровень</small></div><div class="stat"><strong id="profileXp">0 XP</strong><small>получено опыта</small></div><div class="stat"><strong>2</strong><small>материала</small></div><div class="stat"><strong>0 дней</strong><small>серия занятий</small></div></div>
         </section>
         <section class="page" id="shop">
           <div class="section-head"><div><h2>Магазин образов</h2><p class="subheading shop-subtitle">Наряды Джерби открываются за уровни и достижения.</p></div><button class="text-btn" data-page="profile">← В профиль</button></div>
-          <div class="shop-preview"><img class="shop-preview-owl" src="assets/jerbi-book.jpg" alt=""><span><strong>Образ Джерби</strong><small id="equippedName">Фиолетовая накидка</small></span><span class="shop-preview-badge" id="equippedBadge">✨</span></div>
+          <div class="shop-preview"><div class="shop-avatar"><img class="shop-preview-owl" src="assets/jerbi-book.jpg" alt="Джерби"><span class="shop-preview-badge" id="equippedBadge">🧥</span></div><span><strong>Образ Джерби</strong><small id="equippedName">Синий кардиган</small></span></div>
           <div class="shop-grid" id="shopItems"></div>
         </section>
       </main>
@@ -178,22 +188,47 @@
     const pages=[...document.querySelectorAll('.page')];
     const navButtons=[...document.querySelectorAll('[data-page]')];
     const toast=document.querySelector('#toast');let toastTimer;
-    const chatHistory=[];let currentMaterialText='';let currentMaterialName='';
+    const chatHistory=[];let currentMaterialText='';let currentMaterialName='';let currentMaterialGroupId='';let currentMaterialCard=null;
     function showPage(name){pages.forEach(page=>page.classList.toggle('active',page.id===name));navButtons.forEach(button=>button.classList.toggle('active',button.dataset.page===name));if(name==='shop')renderShop();window.scrollTo({top:0,behavior:'smooth'});}
     function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
-    const demoProgress={level:1,xp:120,achievements:new Set()};
+    const deletedLessonsKey='jerbi-deleted-lessons-v1';
+    let deletedLessonIds=new Set();
+    try{const savedDeleted=JSON.parse(localStorage.getItem(deletedLessonsKey)||'[]');if(Array.isArray(savedDeleted))deletedLessonIds=new Set(savedDeleted.filter(id=>typeof id==='string'));}catch{}
+    function saveDeletedLessonIds(){try{localStorage.setItem(deletedLessonsKey,JSON.stringify([...deletedLessonIds]));}catch{}}
+    function removeLessonGroup(groupId){document.querySelectorAll('[data-lesson-group]').forEach(item=>{if(item.dataset.lessonGroup===groupId)item.remove();});if(groupId===currentMaterialGroupId){currentMaterialText='';currentMaterialName='';currentMaterialGroupId='';currentMaterialCard=null;document.querySelector('#aiMaterialAction').hidden=true;document.querySelector('#chatContext').hidden=true;}}
+    function addDeleteButton(card,{deleteId=null,groupId=null}={}){
+      if(deleteId&&deletedLessonIds.has(deleteId)){card.remove();return;}
+      if(groupId)card.dataset.lessonGroup=groupId;
+      const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='delete-item';deleteButton.textContent='🗑️';deleteButton.setAttribute('aria-label','Удалить урок');deleteButton.title='Удалить урок';
+      deleteButton.addEventListener('click',event=>{
+        event.preventDefault();event.stopPropagation();
+        const lessonName=card.querySelector('strong')?.textContent||'этот урок';
+        if(!window.confirm(`Удалить «${lessonName}»?`))return;
+        if(deleteId){deletedLessonIds.add(deleteId);saveDeletedLessonIds();}
+        if(groupId)removeLessonGroup(groupId);else card.remove();
+        showToast('Урок удалён.');
+      });
+      card.append(deleteButton);
+    }
+    document.querySelectorAll('[data-delete-id]').forEach(card=>addDeleteButton(card,{deleteId:card.dataset.deleteId,groupId:card.dataset.deleteId}));
+    const demoProgress={level:1,xp:0,achievements:new Set()};
     let equippedOutfitId='cardigan';
+    try{const savedOutfit=localStorage.getItem('jerbi-equipped-outfit');if(['cardigan','scholar','explorer','stargazer'].includes(savedOutfit))equippedOutfitId=savedOutfit;}catch{}
     const outfits=[
       {id:'cardigan',name:'Синий кардиган',badge:'🧥',requirement:'Стартовый образ',starter:true},
       {id:'scholar',name:'Шапочка отличника',badge:'🎓',requirement:'Откроется на 2 уровне',level:2},
       {id:'explorer',name:'Плащ исследователя',badge:'🧭',requirement:'Пройди мини-тест на 3 из 3',achievement:'perfectMini'},
       {id:'stargazer',name:'Звёздный образ',badge:'🌟',requirement:'Откроется на 3 уровне',level:3}
     ];
+    const initialOutfit=outfits.find(item=>item.id===equippedOutfitId)||outfits[0];
+    const initialAccessory=document.querySelector('#mascotAccessory');if(initialAccessory)initialAccessory.textContent=initialOutfit.badge;
     function isOutfitUnlocked(outfit){return outfit.starter||demoProgress.level>=(outfit.level||Infinity)||Boolean(outfit.achievement&&demoProgress.achievements.has(outfit.achievement));}
     function renderShop(){
       const list=document.querySelector('#shopItems');if(!list)return;list.replaceChildren();
       const current=outfits.find(item=>item.id===equippedOutfitId)||outfits[0];
-      document.querySelector('#equippedName').textContent=current.name;document.querySelector('#equippedBadge').textContent=current.badge;document.querySelector('#mascotAccessory').textContent=current.badge;
+      const equippedName=document.querySelector('#equippedName');if(equippedName)equippedName.textContent=current.name;
+      const equippedBadge=document.querySelector('#equippedBadge');if(equippedBadge)equippedBadge.textContent=current.badge;
+      const mascotAccessory=document.querySelector('#mascotAccessory');if(mascotAccessory)mascotAccessory.textContent=current.badge;
       outfits.forEach(outfit=>{
         const unlocked=isOutfitUnlocked(outfit);const card=document.createElement('article');card.className='outfit-card';
         const art=document.createElement('div');art.className='outfit-art';const owlImage=document.createElement('img');owlImage.src='assets/jerbi-teacher.jpg';owlImage.alt='Джерби в фиолетовой накидке';art.append(owlImage);
@@ -203,7 +238,7 @@
         const action=document.createElement('button');
         if(!unlocked){action.className='locked';action.textContent='Пока закрыто';action.addEventListener('click',()=>showToast(outfit.requirement));}
         else if(equippedOutfitId===outfit.id){action.className='equipped';action.textContent='Надето';}
-        else{action.textContent='Надеть';action.addEventListener('click',()=>{equippedOutfitId=outfit.id;renderShop();showToast(`На сове теперь образ «${outfit.name}».`);});}
+        else{action.textContent='Надеть';action.addEventListener('click',()=>{equippedOutfitId=outfit.id;try{localStorage.setItem('jerbi-equipped-outfit',outfit.id);}catch{}renderShop();showToast(`На Джерби теперь надет образ «${outfit.name}».`);});}
         card.append(art,name,detail,action);list.append(card);
       });
     }
@@ -217,7 +252,7 @@
     document.querySelectorAll('[data-action="add"]').forEach(button=>button.addEventListener('click',()=>fileInput.click()));
     document.querySelectorAll('[data-action="quiz"]').forEach(card=>{
       card.addEventListener('click',()=>startPresetActivity(card.dataset.quiz));
-      card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();startPresetActivity(card.dataset.quiz);}});
+      card.addEventListener('keydown',event=>{if(event.target.closest('.delete-item'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();startPresetActivity(card.dataset.quiz);}});
     });
     let activeTask=null;
     const demoQuestions={
@@ -305,21 +340,14 @@
         return {prompt:cloze,answer:answer,choices:[answer,...distractors]};
       }).filter(Boolean);
     }
-    function addMaterialCard(file,text,questionCount){
+    function addMaterialCard(file,text,groupId){
       const card=document.createElement('article');card.className='material';
       const icon=document.createElement('div');icon.className='doc-icon';icon.textContent=file.name.toLowerCase().endsWith('.pdf')?'📕':file.name.toLowerCase().endsWith('.docx')?'📘':'📄';
       const copy=document.createElement('div');copy.className='material-copy';
       const title=document.createElement('strong');title.textContent=file.name;
       const detail=document.createElement('small');detail.textContent=`Прочитан в браузере · ${text.trim().split(/\s+/).filter(Boolean).length} слов`;
-      copy.append(title,detail);const tag=document.createElement('span');tag.className='tag';tag.textContent='Задание готово';card.append(icon,copy,tag);document.querySelector('#materialList').prepend(card);
-      const note=document.querySelector('#generatedTaskNote');note.textContent=`По файлу «${file.name}» подготовлено ${questionCount} вопросов с пропусками. Это автоматический черновик — проверь формулировки.`;
-      const task=document.createElement('article');task.className='practice-card generated-task';task.tabIndex=0;task.setAttribute('role','button');
-      const taskIcon=document.createElement('div');taskIcon.className='doc-icon';taskIcon.textContent='📝';
-      const taskCopy=document.createElement('div');taskCopy.className='practice-copy';const taskName=document.createElement('strong');taskName.textContent=`Задание: ${file.name}`;const taskMeta=document.createElement('small');taskMeta.textContent=`${questionCount} вопросов · создано из загруженного текста`;taskCopy.append(taskName,taskMeta);const arrow=document.createElement('span');arrow.textContent='→';task.append(taskIcon,taskCopy,arrow);
-      task.addEventListener('click',()=>startTask(file.name,makeQuestions(text)));
-      task.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();startTask(file.name,makeQuestions(text));}});
-      document.querySelector('#practiceList').prepend(task);
-      return task;
+      copy.append(title,detail);const tag=document.createElement('span');tag.className='tag';tag.textContent='Готовлю тест…';card.append(icon,copy,tag);card.dataset.lessonGroup=groupId;document.querySelector('#materialList').prepend(card);addDeleteButton(card,{groupId});
+      return card;
     }
     function startTask(name,questions,source='file'){
       if(!questions.length){showToast('Не удалось найти в файле достаточно текста для задания. Проверь, что PDF не состоит только из сканов.');return;}
@@ -359,26 +387,28 @@
       else info.textContent='За правильные ответы начислено 10 XP за каждый. Пройди мини-тест на 3 из 3, чтобы открыть новый образ Джерби.';
       const close=document.createElement('button');close.className='add-button task-next';close.textContent='Готово';close.addEventListener('click',()=>document.querySelector('#taskOverlay').classList.remove('open'));body.append(title,score,info,close);
     }
-    function addAiQuizCard(name,questions){
+    function addAiQuizCard(name,questions,groupId){
       const task=document.createElement('article');task.className='practice-card generated-task';task.tabIndex=0;task.setAttribute('role','button');
+      task.dataset.lessonGroup=groupId;
       const icon=document.createElement('div');icon.className='doc-icon';icon.textContent='✨';
       const copy=document.createElement('div');copy.className='practice-copy';const title=document.createElement('strong');title.textContent=`AI-задание: ${name}`;const detail=document.createElement('small');detail.textContent=`${questions.length} вопросов · составлено по файлу`;copy.append(title,detail);
       const arrow=document.createElement('span');arrow.textContent='→';task.append(icon,copy,arrow);
-      const open=()=>startTask(`AI-задание: ${name}`,questions,'ai');task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
-      document.querySelector('#practiceList').prepend(task);return task;
+      const open=()=>startTask(`AI-задание: ${name}`,questions,'ai');task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.target.closest('.delete-item'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+      document.querySelector('#practiceList').prepend(task);addDeleteButton(task,{groupId});return task;
     }
-    async function generateAiQuiz(){
+    async function generateAiQuiz(materialCard=currentMaterialCard,groupId=currentMaterialGroupId){
       if(!currentMaterialText){showToast('Сначала добавь учебный файл.');return;}
-      const button=document.querySelector('#generateAiQuiz');button.disabled=true;button.textContent='Отправляю текст и готовлю вопросы…';
+      const button=document.querySelector('#generateAiQuiz');button.disabled=true;button.textContent='Groq читает файл и готовит тест…';document.querySelector('#generatedTaskNote').textContent=`Groq готовит 10 вопросов по файлу «${currentMaterialName}»…`;
       try{
         const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000)})});
         const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось подготовить задание.');
         const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation}));
-        addAiQuizCard(currentMaterialName,questions);showPage('practice');startTask(`AI-задание: ${currentMaterialName}`,questions,'ai');
-      }catch(error){showToast(error.message||'Не удалось связаться с AI-сервером.');}
-      finally{button.disabled=false;button.textContent='Отправить текст в Groq и создать задание';}
+        addAiQuizCard(currentMaterialName,questions,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Тест готов · ${questions.length} вопросов`;}
+        document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${questions.length} вопросов.`;showPage('practice');startTask(`Мини-тест: ${currentMaterialName}`,questions,'ai');
+      }catch(error){if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent='Тест не создан';}document.querySelector('#generatedTaskNote').textContent=error.message||'Не удалось связаться с Groq. Вернись в «Материалы» и нажми «Повторить создание теста».';showPage('materials');showToast(error.message||'Не удалось связаться с AI-сервером.');}
+      finally{button.disabled=false;button.textContent='Повторить создание теста';}
     }
-    document.querySelector('#generateAiQuiz').addEventListener('click',generateAiQuiz);
+    document.querySelector('#generateAiQuiz').addEventListener('click',()=>generateAiQuiz());
     fileInput.addEventListener('change',async()=>{
       const file=fileInput.files?.[0];fileInput.value='';if(!file)return;
       if(file.size>fileSizeLimit){showToast('Файл слишком большой для демо. Выбери файл меньше 15 МБ.');return;}
@@ -389,9 +419,8 @@
       try{
         let text;if(extension==='pdf')text=await readPdf(file);else if(extension==='docx')text=await readDocx(file);else text=await file.text();
         text=text.replace(/\u0000/g,' ').trim();if(!text)throw new Error('В файле не найден текст. Если это сканированный PDF, сначала потребуется распознавание текста (OCR).');
-        const questions=makeQuestions(text);if(!questions.length)throw new Error('В файле мало связного текста для задания. Попробуй документ с несколькими полными предложениями.');
-        currentMaterialText=text;currentMaterialName=file.name;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
-        addMaterialCard(file,text,questions.length);showPage('practice');startTask(file.name,questions);
+        currentMaterialText=text;currentMaterialName=file.name;currentMaterialGroupId=`upload-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
+        currentMaterialCard=addMaterialCard(file,text,currentMaterialGroupId);showPage('practice');await generateAiQuiz(currentMaterialCard,currentMaterialGroupId);
       }catch(error){showToast(error.message||'Не удалось прочитать этот файл. Проверь формат и попробуй другой документ.');}
     });
     document.querySelector('#closeTask').addEventListener('click',()=>document.querySelector('#taskOverlay').classList.remove('open'));
