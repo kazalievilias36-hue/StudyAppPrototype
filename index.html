@@ -97,7 +97,7 @@
   <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
     <div class="intro-card">
       <div class="speech-bubble" id="introTitle">Привет! Я Джерби, твой мышонок-наставник. Начнём учиться?</div>
-      <button class="intro-owl-button" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы начать обучение"><img class="intro-owl" id="introCharacter" src="assets/jerbi-teacher.jpg" alt="Джерби — мышонок-наставник"><div class="three-avatar" id="introMouse3d" aria-hidden="true"></div></button>
+      <button class="intro-owl-button" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы начать обучение"><img class="intro-owl" id="introCharacter" src="assets/jerbi-teacher.jpg" alt="Джерби — мышонок-наставник"></button>
     </div>
   </section>
   <div class="shell">
@@ -708,7 +708,6 @@
     }
 
     try {
-      createJerbi(document.querySelector('#introMouse3d'), document.querySelector('#enterFromOwl'));
       createJerbi(document.querySelector('#tutorMouse3d'), document.querySelector('.tutor-head .mascot-small'));
     } catch (error) {
       console.warn('3D mascot unavailable; showing the illustration instead.');
