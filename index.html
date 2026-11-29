@@ -64,6 +64,9 @@
     .shop-preview-badge{position:absolute;right:-5px;bottom:-4px;width:36px;height:36px;display:grid;place-items:center;border:2px solid #76577b;border-radius:50%;background:#fff;font-size:23px;box-shadow:0 4px 10px #50394a24}
     .mascot i{left:42%;right:auto;bottom:8px;width:56px;height:56px;display:grid;place-items:center;border:2px solid #76577b;border-radius:50%;background:#fff;font-size:36px;box-shadow:0 5px 12px #50394a30}
     .outfit-art i{right:calc(50% - 25px);top:50%;width:50px;height:50px;display:grid;place-items:center;transform:translateY(-50%);border:2px solid #76577b;border-radius:50%;background:#fff;font-size:31px;box-shadow:0 4px 12px #50394a25}
+    .study-format-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .study-format-choices button{min-height:52px;white-space:normal}
+    @media(max-width:520px){.study-format-choices{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -125,12 +128,16 @@
         </section>
         <section class="page" id="materials">
           <div class="section-head"><h2>Мои материалы</h2><button class="add-button" data-action="add">＋ Добавить файл</button></div>
-          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл. После чтения Groq автоматически составит мини‑тест из 10 вопросов.</p>
+          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл, затем выбери карточную игру или мини‑тест для запоминания.</p>
           <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
-          <div class="privacy-note">🔒 Файл читается на устройстве, затем его текст автоматически отправляется на сервер и в Groq для создания теста; сам файл не отправляется. Используй только материалы, которыми можно делиться с AI.</div>
+          <div class="privacy-note">🔒 Файл читается на устройстве. После выбора карточек или теста извлечённый текст отправится на сервер и в Groq; сам файл не отправляется. Используй только материалы, которыми можно делиться с AI.</div>
           <div class="ai-material-action" id="aiMaterialAction" hidden>
-            <div><strong id="aiFileName">AI-задание по материалу</strong><small>Groq использует до 20&nbsp;000 символов текста и создаёт 10 вопросов.</small></div>
-            <button class="add-button" id="generateAiQuiz">Повторить создание теста</button>
+            <div><strong id="aiFileName">Задание по материалу</strong><small>Groq использует до 20&nbsp;000 символов текста. Выбери формат: до 10 карточек или тест из 8–10 вопросов.</small></div>
+            <div class="study-format-choices" id="studyFormatChoices">
+              <button class="add-button" type="button" data-study-format="flashcards">🗂️ Карточная игра</button>
+              <button class="add-button" type="button" data-study-format="quiz">📝 Мини‑тест</button>
+            </div>
+            <button class="add-button" id="retryStudySet" type="button" hidden>Повторить создание задания</button>
           </div>
           <div class="material-list" id="materialList">
             <article class="material" data-delete-id="material-intro"><div class="doc-icon">📄</div><div class="material-copy"><strong>Знакомство с приложением</strong><small>Демо-конспект · 5 минут</small></div><span class="tag">Готово</span></article>
@@ -281,7 +288,10 @@
       startTask(name,demoQuestions[kind]||demoQuestions.review,'preset');
     }
     function startFlashcards(){
-      activeTask={name:'Карточки памяти',cards:flashcards,index:0,known:0,source:'flashcards'};
+      startFlashcardSet('Карточки памяти',flashcards);
+    }
+    function startFlashcardSet(name,cards){
+      activeTask={name,cards,index:0,known:0,source:'flashcards'};
       document.querySelector('#taskTitle').textContent=activeTask.name;document.querySelector('#taskOverlay').classList.add('open');renderFlashcard();
     }
     function renderFlashcard(){
@@ -346,7 +356,7 @@
       const copy=document.createElement('div');copy.className='material-copy';
       const title=document.createElement('strong');title.textContent=file.name;
       const detail=document.createElement('small');detail.textContent=`Прочитан в браузере · ${text.trim().split(/\s+/).filter(Boolean).length} слов`;
-      copy.append(title,detail);const tag=document.createElement('span');tag.className='tag';tag.textContent='Готовлю тест…';card.append(icon,copy,tag);card.dataset.lessonGroup=groupId;document.querySelector('#materialList').prepend(card);addDeleteButton(card,{groupId});
+      copy.append(title,detail);const tag=document.createElement('span');tag.className='tag';tag.textContent='Выбери формат';card.append(icon,copy,tag);card.dataset.lessonGroup=groupId;document.querySelector('#materialList').prepend(card);addDeleteButton(card,{groupId});
       return card;
     }
     function startTask(name,questions,source='file'){
@@ -396,19 +406,36 @@
       const open=()=>startTask(`AI-задание: ${name}`,questions,'ai');task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.target.closest('.delete-item'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
       document.querySelector('#practiceList').prepend(task);addDeleteButton(task,{groupId});return task;
     }
-    async function generateAiQuiz(materialCard=currentMaterialCard,groupId=currentMaterialGroupId){
-      if(!currentMaterialText){showToast('Сначала добавь учебный файл.');return;}
-      const button=document.querySelector('#generateAiQuiz');button.disabled=true;button.textContent='Groq читает файл и готовит тест…';document.querySelector('#generatedTaskNote').textContent=`Groq готовит 10 вопросов по файлу «${currentMaterialName}»…`;
-      try{
-        const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000)})});
-        const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось подготовить задание.');
-        const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation}));
-        addAiQuizCard(currentMaterialName,questions,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Тест готов · ${questions.length} вопросов`;}
-        document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${questions.length} вопросов.`;showPage('practice');startTask(`Мини-тест: ${currentMaterialName}`,questions,'ai');
-      }catch(error){if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent='Тест не создан';}document.querySelector('#generatedTaskNote').textContent=error.message||'Не удалось связаться с Groq. Вернись в «Материалы» и нажми «Повторить создание теста».';showPage('materials');showToast(error.message||'Не удалось связаться с AI-сервером.');}
-      finally{button.disabled=false;button.textContent='Повторить создание теста';}
+    function addAiFlashcardCard(name,cards,groupId){
+      const task=document.createElement('article');task.className='practice-card generated-task';task.tabIndex=0;task.setAttribute('role','button');task.dataset.lessonGroup=groupId;
+      const icon=document.createElement('div');icon.className='doc-icon';icon.textContent='🗂️';
+      const copy=document.createElement('div');copy.className='practice-copy';const title=document.createElement('strong');title.textContent=`Карточная игра: ${name}`;const detail=document.createElement('small');detail.textContent=`${cards.length} карточек · составлено Groq по файлу`;copy.append(title,detail);
+      const arrow=document.createElement('span');arrow.textContent='→';task.append(icon,copy,arrow);
+      const open=()=>startFlashcardSet(`Карточная игра: ${name}`,cards);task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.target.closest('.delete-item'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+      document.querySelector('#practiceList').prepend(task);addDeleteButton(task,{groupId});return task;
     }
-    document.querySelector('#generateAiQuiz').addEventListener('click',()=>generateAiQuiz());
+    let currentStudyFormat='quiz';
+    async function generateAiStudySet(format=currentStudyFormat,materialCard=currentMaterialCard,groupId=currentMaterialGroupId){
+      if(!currentMaterialText){showToast('Сначала добавь учебный файл.');return;}
+      currentStudyFormat=format;const choices=document.querySelectorAll('[data-study-format]');choices.forEach(button=>button.disabled=true);
+      const retryButton=document.querySelector('#retryStudySet');retryButton.disabled=true;retryButton.hidden=true;
+      const formatLabel=format==='flashcards'?'до 10 карточек':'8–10 вопросов';document.querySelector('#generatedTaskNote').textContent=`Groq читает файл и готовит ${formatLabel} по «${currentMaterialName}»…`;
+      try{
+        const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000),format})});
+        const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось подготовить задание.');
+        if(format==='flashcards'){
+          const cards=data.flashcards;addAiFlashcardCard(currentMaterialName,cards,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Карточки готовы · ${cards.length}`;}
+          document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${cards.length} карточек.`;showPage('practice');startFlashcardSet(`Карточная игра: ${currentMaterialName}`,cards);
+        }else{
+          const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation}));
+          addAiQuizCard(currentMaterialName,questions,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Тест готов · ${questions.length} вопросов`;}
+          document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${questions.length} вопросов.`;showPage('practice');startTask(`Мини-тест: ${currentMaterialName}`,questions,'ai');
+        }
+      }catch(error){if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent='Не удалось создать';}document.querySelector('#generatedTaskNote').textContent=error.message||'Не удалось связаться с Groq. Вернись в «Материалы» и нажми «Повторить создание задания».';retryButton.textContent=`Повторить: ${format==='flashcards'?'карточки':'тест'}`;retryButton.hidden=false;showPage('materials');showToast(error.message||'Не удалось связаться с AI-сервером.');}
+      finally{choices.forEach(button=>button.disabled=false);retryButton.disabled=false;}
+    }
+    document.querySelectorAll('[data-study-format]').forEach(button=>button.addEventListener('click',()=>generateAiStudySet(button.dataset.studyFormat)));
+    document.querySelector('#retryStudySet').addEventListener('click',()=>generateAiStudySet());
     fileInput.addEventListener('change',async()=>{
       const file=fileInput.files?.[0];fileInput.value='';if(!file)return;
       if(file.size>fileSizeLimit){showToast('Файл слишком большой для демо. Выбери файл меньше 15 МБ.');return;}
@@ -419,8 +446,8 @@
       try{
         let text;if(extension==='pdf')text=await readPdf(file);else if(extension==='docx')text=await readDocx(file);else text=await file.text();
         text=text.replace(/\u0000/g,' ').trim();if(!text)throw new Error('В файле не найден текст. Если это сканированный PDF, сначала потребуется распознавание текста (OCR).');
-        currentMaterialText=text;currentMaterialName=file.name;currentMaterialGroupId=`upload-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
-        currentMaterialCard=addMaterialCard(file,text,currentMaterialGroupId);showPage('practice');await generateAiQuiz(currentMaterialCard,currentMaterialGroupId);
+        currentMaterialText=text;currentMaterialName=file.name;currentMaterialGroupId=`upload-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#retryStudySet').hidden=true;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
+        currentMaterialCard=addMaterialCard(file,text,currentMaterialGroupId);showPage('materials');showToast('Файл прочитан. Выбери карточки или тест.');
       }catch(error){showToast(error.message||'Не удалось прочитать этот файл. Проверь формат и попробуй другой документ.');}
     });
     document.querySelector('#closeTask').addEventListener('click',()=>document.querySelector('#taskOverlay').classList.remove('open'));
