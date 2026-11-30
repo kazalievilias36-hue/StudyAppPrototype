@@ -44,7 +44,7 @@
     .intro-screen{background:radial-gradient(circle at 50% 35%,#fffaf6 0,#f9eee7 60%,#f2e3de 100%)}
     .hero{background:linear-gradient(115deg,#523a50,#896c86);box-shadow:0 14px 30px #523a502b}
     .brand-logo{display:block;width:170px;max-height:64px;object-fit:contain;object-position:left center}
-    .intro-owl{background:transparent;border-radius:0;object-fit:contain}
+    .intro-owl{position:absolute;inset:0;width:100%;height:100%;background:transparent;border-radius:0;object-fit:contain}
     .three-avatar{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
     .three-avatar canvas{display:block;width:100%;height:100%}
     .intro-owl-button.three-loaded .intro-owl,.mascot.three-loaded>img,.mascot-small.three-loaded>img{opacity:0}
@@ -169,7 +169,7 @@
     <details class="intro-card" id="introCard">
       <summary class="intro-welcome-summary" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы продолжить">
         <div class="speech-bubble" id="introTitle">Привет! Я Джерби. Нажми на меня, и начнём учиться!</div>
-        <div class="intro-owl-button" aria-hidden="true"><div class="three-avatar" id="introMouse3d"></div></div>
+        <div class="intro-owl-button" aria-hidden="true"><img class="intro-owl" src="assets/jerbi-thinking.jpg" alt=""><div class="three-avatar" id="introMouse3d"></div></div>
       </summary>
       <div class="intro-options" id="introOptions">
         <p>Как хочешь сохранять свой прогресс?</p>
