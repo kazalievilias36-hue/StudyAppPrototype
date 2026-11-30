@@ -65,9 +65,7 @@
     .shop-preview-badge{position:absolute;right:-5px;bottom:-4px;width:36px;height:36px;display:grid;place-items:center;border:2px solid #76577b;border-radius:50%;background:#fff;font-size:23px;box-shadow:0 4px 10px #50394a24}
     .mascot i{left:42%;right:auto;bottom:8px;width:56px;height:56px;display:grid;place-items:center;border:2px solid #76577b;border-radius:50%;background:#fff;font-size:36px;box-shadow:0 5px 12px #50394a30}
     .outfit-art i{right:calc(50% - 25px);top:50%;width:50px;height:50px;display:grid;place-items:center;transform:translateY(-50%);border:2px solid #76577b;border-radius:50%;background:#fff;font-size:31px;box-shadow:0 4px 12px #50394a25}
-    .study-format-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    .study-format-choices button{min-height:52px;white-space:normal}
-    @media(max-width:520px){.study-format-choices{grid-template-columns:1fr}}
+    .study-game-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}.study-game-choice{min-height:48px;padding:10px;border:1px solid #e5e2f0;border-radius:13px;background:#fff;color:var(--ink);font-weight:700;text-align:left}.study-game-choice:hover{border-color:#b8a9ee;background:#faf8ff}.study-summary{margin-top:17px;padding:17px;border:1px solid #e9e3f6;border-radius:17px;background:linear-gradient(140deg,#faf8ff,#fff)}.study-summary h3{margin:0 0 8px}.study-summary h3:not(:first-child){margin-top:18px}.study-summary p{margin:0;color:#50516c;line-height:1.6}.study-summary ul{margin:10px 0 0;padding-left:20px;color:#50516c}.study-summary li+li{margin-top:6px}.study-pack-card{flex-wrap:wrap}.pack-game-choices{flex:1 0 100%;margin-left:63px}@media(max-width:760px){.pack-game-choices{margin-left:0}}
     .study-settings,.material-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .study-settings label,.account-card label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
     .study-settings select,.material-tools input,.account-card input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit}
@@ -165,20 +163,18 @@
         </section>
         <section class="page" id="materials">
           <div class="section-head"><h2>Мои материалы</h2><button class="add-button" data-action="add">＋ Добавить файл</button></div>
-          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл, затем выбери карточную игру или мини‑тест для запоминания.</p>
+          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл: сначала получишь короткий конспект, затем выберешь игру по этому же материалу.</p>
           <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
           <div class="material-tools"><input id="materialSearch" type="search" placeholder="Найти материал…" aria-label="Найти материал"><button class="text-btn" id="favoritesFilter" type="button">☆ Избранное</button></div>
-          <div class="privacy-note">🔒 Файл читается на устройстве. После выбора карточек или теста извлечённый текст отправится на сервер и в Groq; сам файл не отправляется. Используй только материалы, которыми можно делиться с AI.</div>
+          <div class="privacy-note">🔒 Сам файл не отправляется. Для создания конспекта и игр извлечённый текст отправляется на сервер и в Groq. Используй только материалы, которыми можно делиться с AI.</div>
           <div class="ai-material-action" id="aiMaterialAction" hidden>
-            <div><strong id="aiFileName">Задание по материалу</strong><small>Groq использует до 20&nbsp;000 символов текста. Выбери формат, число заданий и сложность.</small></div>
+            <div><strong id="aiFileName">Учебный набор по материалу</strong><small>Сначала появится краткий конспект, затем можно выбрать любую игру. Для подготовки используется до 20&nbsp;000 символов текста.</small></div>
             <div class="study-settings">
               <label for="studyLength">Сколько заданий<select id="studyLength"><option value="5">5 — коротко</option><option value="10" selected>10 — обычно</option><option value="15">15 — подробно</option></select></label>
               <label for="studyDifficulty">Сложность<select id="studyDifficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Обычная</option><option value="hard">Сложная</option></select></label>
             </div>
-            <div class="study-format-choices" id="studyFormatChoices">
-              <button class="add-button" type="button" data-study-format="flashcards">🗂️ Карточная игра</button>
-              <button class="add-button" type="button" data-study-format="quiz">📝 Мини‑тест</button>
-            </div>
+            <button class="add-button" id="createStudyPack" type="button">✨ Подготовить конспект и игры</button>
+            <section class="study-summary" id="studySummary" hidden aria-labelledby="studySummaryTitle"><h3 id="studySummaryTitle">Коротко о главном</h3><p id="studySummaryText"></p><ul id="studyKeyPoints"></ul><h3>Выбери игру по этому материалу</h3><div class="study-game-choices" id="studyGameChoices"></div></section>
             <button class="add-button" id="retryStudySet" type="button" hidden>Повторить создание задания</button>
           </div>
           <div class="material-list" id="materialList">
@@ -341,16 +337,16 @@
       {front:'Марс',back:'Красная планета'},
       {front:'Юпитер',back:'Самая большая планета'}
     ];
-    function startMemoryPairs(){
-      const deck=memoryPairs.flatMap((pair,index)=>[{pair:index,label:pair.front,side:'term'},{pair:index,label:pair.back,side:'clue'}]).sort(()=>Math.random()-.5);
-      activeTask={name:'Найди пару',deck,open:[],matched:new Set(),score:0,locked:false};
+    function startMemoryPairs(pairs=memoryPairs,name='Найди пару',groupId=''){
+      const deck=pairs.flatMap((pair,index)=>[{pair:index,label:pair.front,side:'term'},{pair:index,label:pair.back,side:'clue'}]).sort(()=>Math.random()-.5);
+      activeTask={name,deck,open:[],matched:new Set(),score:0,locked:false,pairCount:pairs.length,groupId};
       document.querySelector('#taskTitle').textContent=activeTask.name;document.querySelector('#taskOverlay').classList.add('open');renderMemoryPairs();
     }
     function renderMemoryPairs(){
-      const task=activeTask,body=document.querySelector('#taskBody');body.replaceChildren();document.querySelector('#taskProgress').textContent=`Найдено пар: ${task.matched.size} из ${memoryPairs.length}`;
+      const task=activeTask,body=document.querySelector('#taskBody');body.replaceChildren();document.querySelector('#taskProgress').textContent=`Найдено пар: ${task.matched.size} из ${task.pairCount}`;
       const intro=document.createElement('p');intro.className='task-instruction';intro.textContent='Нажми на две карточки: найди название и подходящую подсказку.';body.append(intro);
       const grid=document.createElement('div');grid.className='memory-grid';
-      task.deck.forEach((card,index)=>{const button=document.createElement('button');button.type='button';button.className='memory-card';button.textContent=task.matched.has(card.pair)||task.open.includes(index)?card.label:'❔';button.disabled=task.matched.has(card.pair)||task.locked;button.setAttribute('aria-label',button.textContent);if(task.matched.has(card.pair))button.classList.add('matched');button.addEventListener('click',()=>{if(task.locked||task.open.includes(index))return;task.open.push(index);if(task.open.length===2){task.locked=true;renderMemoryPairs();const [a,b]=task.open.map(i=>task.deck[i]);if(a.pair===b.pair&&a.side!==b.side){task.matched.add(a.pair);task.score++;task.open=[];task.locked=false;renderMemoryPairs();if(task.matched.size===memoryPairs.length)showMemoryResult();}else window.setTimeout(()=>{if(activeTask!==task)return;task.open=[];task.locked=false;renderMemoryPairs();},750);}else renderMemoryPairs();});grid.append(button);});body.append(grid);
+      task.deck.forEach((card,index)=>{const button=document.createElement('button');button.type='button';button.className='memory-card';button.textContent=task.matched.has(card.pair)||task.open.includes(index)?card.label:'❔';button.disabled=task.matched.has(card.pair)||task.locked;button.setAttribute('aria-label',button.textContent);if(task.matched.has(card.pair))button.classList.add('matched');button.addEventListener('click',()=>{if(task.locked||task.open.includes(index))return;task.open.push(index);if(task.open.length===2){task.locked=true;renderMemoryPairs();const [a,b]=task.open.map(i=>task.deck[i]);if(a.pair===b.pair&&a.side!==b.side){task.matched.add(a.pair);task.score++;task.open=[];task.locked=false;renderMemoryPairs();if(task.matched.size===task.pairCount)showMemoryResult();}else window.setTimeout(()=>{if(activeTask!==task)return;task.open=[];task.locked=false;renderMemoryPairs();},750);}else renderMemoryPairs();});grid.append(button);});body.append(grid);
     }
     function showMemoryResult(){const task=activeTask;updateProgress(task.score*10);const body=document.querySelector('#taskBody');body.replaceChildren();document.querySelector('#taskProgress').textContent='Все пары найдены';const title=document.createElement('h2');title.textContent='Отличная память!';const score=document.createElement('p');score.className='task-sentence';score.textContent=`Нашёл все ${task.score} пары · +${task.score*10} XP`;const close=document.createElement('button');close.className='add-button task-next';close.textContent='Готово';close.addEventListener('click',closeTaskModal);body.append(title,score,close);}
     function renderTypedQuestion(){
@@ -510,27 +506,34 @@
       const identifiedCards=cards.map((card,index)=>({...card,reviewId:`${groupId}:${index}`}));const open=()=>startFlashcardSet(`Карточная игра: ${name}`,identifiedCards);task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.target.closest('.delete-item'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
       document.querySelector('#practiceList').prepend(task);addDeleteButton(task,{groupId});return task;
     }
-    let currentStudyFormat='quiz';
-    async function generateAiStudySet(format=currentStudyFormat,materialCard=currentMaterialCard,groupId=currentMaterialGroupId){
-      if(!currentMaterialText){showToast('Сначала добавь учебный файл.');return;}
-      currentStudyFormat=format;const choices=document.querySelectorAll('[data-study-format]');choices.forEach(button=>button.disabled=true);
-      const retryButton=document.querySelector('#retryStudySet');retryButton.disabled=true;retryButton.hidden=true;
-      const formatLabel=format==='flashcards'?'до 10 карточек':'8–10 вопросов';document.querySelector('#generatedTaskNote').textContent=`Groq читает файл и готовит ${formatLabel} по «${currentMaterialName}»…`;
-      try{
-        const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json',...(supabaseSession?.access_token?{Authorization:`Bearer ${supabaseSession.access_token}`}:{})},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000),format,count:Number(document.querySelector('#studyLength').value),difficulty:document.querySelector('#studyDifficulty').value})});
-        const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось подготовить задание.');
-        if(format==='flashcards'){
-          const cards=data.flashcards;addAiFlashcardCard(currentMaterialName,cards,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Карточки готовы · ${cards.length}`;}
-          document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${cards.length} карточек.`;showPage('practice');startFlashcardSet(`Карточная игра: ${currentMaterialName}`,cards);
-        }else{
-          const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation,hint:item.hint}));
-          addAiQuizCard(currentMaterialName,questions,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Тест готов · ${questions.length} вопросов`;}
-          document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${questions.length} вопросов.`;showPage('practice');startTask(`Мини-тест: ${currentMaterialName}`,questions,'ai');
-        }
-      }catch(error){if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent='Не удалось создать';}document.querySelector('#generatedTaskNote').textContent=error.message||'Не удалось связаться с Groq. Вернись в «Материалы» и нажми «Повторить создание задания».';retryButton.textContent=`Повторить: ${format==='flashcards'?'карточки':'тест'}`;retryButton.hidden=false;showPage('materials');showToast(error.message||'Не удалось связаться с AI-сервером.');}
-      finally{choices.forEach(button=>button.disabled=false);retryButton.disabled=false;}
+    const studyGameModes=[['flashcards','🗂️ Карточки'],['quiz','📝 Мини-тест'],['quick','🚀 Быстрый раунд'],['memory','🧠 Найди пару'],['truefalse','✅ Верно или нет'],['typed','⌨️ Вспомни сам']];
+    let currentStudyPack=null;
+    function playStudyGame(pack,mode){
+      if(!pack)return;
+      if(mode==='flashcards'){const cards=pack.flashcards.map((card,index)=>({...card,reviewId:`${pack.groupId}:${index}`}));startFlashcardSet(`Карточки · ${pack.name}`,cards);}
+      else if(mode==='quiz')startTask(`Мини-тест · ${pack.name}`,pack.questions,'ai');
+      else if(mode==='quick')startQuickRound(pack.name,pack.questions,pack.groupId);
+      else if(mode==='memory')startMemoryPairs(pack.flashcards.slice(0,8),`Найди пару · ${pack.name}`,pack.groupId);
+      else if(mode==='truefalse'){const questions=pack.statements.map(item=>({instruction:'Прочитай утверждение и реши:',prompt:item.statement,answer:item.is_true?'Верно':'Неверно',choices:['Верно','Неверно'],explanation:item.explanation}));startTask(`Верно или нет · ${pack.name}`,questions,'ai');}
+      else if(mode==='typed'){const questions=pack.questions.map(item=>({prompt:item.question,answer:item.choices[item.correct_index],explanation:item.explanation}));startTask(`Вспомни сам · ${pack.name}`,questions,'typed');renderTypedQuestion();}
     }
-    document.querySelectorAll('[data-study-format]').forEach(button=>button.addEventListener('click',()=>generateAiStudySet(button.dataset.studyFormat)));
+    function renderStudyGameChoices(container,pack){container.replaceChildren();studyGameModes.forEach(([mode,label])=>{const button=document.createElement('button');button.type='button';button.className='study-game-choice';button.textContent=label;button.addEventListener('click',()=>playStudyGame(pack,mode));container.append(button);});}
+    function addAiStudyPackCard(pack){const card=document.createElement('article');card.className='practice-card generated-task study-pack-card';card.dataset.lessonGroup=pack.groupId;const icon=document.createElement('div');icon.className='doc-icon';icon.textContent='📚';const copy=document.createElement('div');copy.className='practice-copy';const title=document.createElement('strong');title.textContent=`Учебные игры · ${pack.name}`;const detail=document.createElement('small');detail.textContent=`${pack.questions.length} вопросов · ${pack.flashcards.length} карточек`;copy.append(title,detail);const choices=document.createElement('div');choices.className='study-game-choices pack-game-choices';renderStudyGameChoices(choices,pack);card.append(icon,copy,choices);document.querySelector('#practiceList').prepend(card);addDeleteButton(card,{groupId:pack.groupId});}
+    async function generateAiStudySet(materialCard=currentMaterialCard,groupId=currentMaterialGroupId){
+      if(!currentMaterialText){showToast('Сначала добавь учебный файл.');return;}
+      const createButton=document.querySelector('#createStudyPack'),retryButton=document.querySelector('#retryStudySet');createButton.disabled=true;createButton.textContent='Готовлю конспект и игры…';retryButton.disabled=true;retryButton.hidden=true;document.querySelector('#studySummary').hidden=true;document.querySelector('#generatedTaskNote').textContent=`Читаю материал «${currentMaterialName}» и выделяю главное…`;
+      try{
+        const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json',...(supabaseSession?.access_token?{Authorization:`Bearer ${supabaseSession.access_token}`}:{})},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000),count:Number(document.querySelector('#studyLength').value),difficulty:document.querySelector('#studyDifficulty').value})});
+        const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось подготовить конспект и игры.');
+        const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation,hint:item.hint}));
+        currentStudyPack={name:currentMaterialName,groupId,summary:data.summary,keyPoints:data.key_points,flashcards:data.flashcards,questions,statements:data.statements};
+        document.querySelector('#studySummaryText').textContent=currentStudyPack.summary;const points=document.querySelector('#studyKeyPoints');points.replaceChildren();currentStudyPack.keyPoints.forEach(text=>{const item=document.createElement('li');item.textContent=text;points.append(item);});renderStudyGameChoices(document.querySelector('#studyGameChoices'),currentStudyPack);document.querySelector('#studySummary').hidden=false;addAiStudyPackCard(currentStudyPack);
+        if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Конспект готов · 6 игр`;}
+        document.querySelector('#generatedTaskNote').textContent=`Для «${currentMaterialName}» готовы конспект и шесть игр. Выбери нужный режим в «Материалы» или ниже.`;showToast('Конспект готов — сначала прочитай главное, затем выбери игру.');
+      }catch(error){if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent='Не удалось создать';}document.querySelector('#generatedTaskNote').textContent=error.message||'Не удалось связаться с Groq. Попробуй ещё раз.';retryButton.hidden=false;showToast(error.message||'Не удалось связаться с AI-сервером.');}
+      finally{createButton.disabled=false;createButton.textContent='✨ Подготовить конспект и игры';retryButton.disabled=false;}
+    }
+    document.querySelector('#createStudyPack').addEventListener('click',()=>generateAiStudySet());
     document.querySelector('#retryStudySet').addEventListener('click',()=>generateAiStudySet());
     fileInput.addEventListener('change',async()=>{
       const file=fileInput.files?.[0];fileInput.value='';if(!file)return;
@@ -542,8 +545,8 @@
       try{
         let text;if(extension==='pdf')text=await readPdf(file);else if(extension==='docx')text=await readDocx(file);else text=await file.text();
         text=text.replace(/\u0000/g,' ').trim();if(!text)throw new Error('В файле не найден текст. Если это сканированный PDF, сначала потребуется распознавание текста (OCR).');
-        currentMaterialText=text;currentMaterialName=file.name;currentMaterialGroupId=`upload-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#retryStudySet').hidden=true;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
-        currentMaterialCard=addMaterialCard(file,text,currentMaterialGroupId);showPage('materials');showToast('Файл прочитан. Выбери карточки или тест.');
+        currentMaterialText=text;currentMaterialName=file.name;currentMaterialGroupId=`upload-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;currentStudyPack=null;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#retryStudySet').hidden=true;document.querySelector('#studySummary').hidden=true;document.querySelector('#studyGameChoices').replaceChildren();document.querySelector('#createStudyPack').disabled=false;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
+        currentMaterialCard=addMaterialCard(file,text,currentMaterialGroupId);showPage('materials');showToast('Файл прочитан. Подготовлю короткий конспект и игры.');
       }catch(error){showToast(error.message||'Не удалось прочитать этот файл. Проверь формат и попробуй другой документ.');}
     });
     function closeTaskModal(){if(activeTask?.mode==='quick'){activeTask.finished=true;clearInterval(activeTask.timerId);clearTimeout(activeTask.advanceTimer);}activeTask=null;document.querySelector('#taskOverlay').classList.remove('open');}
