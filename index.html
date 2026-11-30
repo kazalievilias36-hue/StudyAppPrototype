@@ -134,9 +134,9 @@
     @media(min-width:761px){.bottom-nav .nav-btn{min-height:45px}.hero{min-height:290px}.hero .mascot svg{width:165px;height:180px}}
     @media(prefers-reduced-motion:reduce){.hero:after{display:none}}
     .intro-card{width:min(460px,100%)}.intro-screen{background:radial-gradient(circle at 50% 28%,#fff 0,#f2edff 58%,#e6dcfb 100%)}
-    .intro-owl-button{transition:transform .2s ease,filter .2s ease}.intro-owl-button:hover{transform:translateY(-5px);filter:drop-shadow(0 12px 15px #4b32903b)}
+    .intro-owl-button{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;transition:transform .2s ease,filter .2s ease}.intro-owl-button .three-avatar{pointer-events:none}.intro-owl-button:hover{transform:translateY(-5px);filter:drop-shadow(0 12px 15px #4b32903b)}
     .intro-options{display:grid;gap:11px;width:min(370px,100%);margin:0 auto}.intro-options[hidden]{display:none}.intro-options p{margin:7px 0 4px;color:#4b386d;font-weight:750}.intro-google,.intro-guest{min-height:48px;border-radius:14px;font-weight:800}.intro-google{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(110deg,#6842ce,#8c5cdb);color:white;box-shadow:0 9px 20px #6842ce38}.intro-google span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#55408a;font-weight:900}.intro-guest{border:1px solid #ded3f2;background:#fff;color:#58399e}.intro-options small{color:#7a7089;line-height:1.5}.intro-auth-status{min-height:20px;color:#6b3f9b;font-size:13px}.intro-options button:disabled{opacity:.65;cursor:wait}
-    .intro-card.choosing .intro-owl-button{width:145px;height:150px;margin:0 auto -3px}
+    .intro-card.choosing .intro-owl-button{display:none}
     @media(max-width:760px){.intro-options{gap:9px}.intro-card.choosing .intro-owl-button{width:112px;height:115px;margin-bottom:-4px}.intro-options p{margin-top:3px}}
   </style>
 </head>
@@ -689,7 +689,8 @@
     document.querySelector('#chatForm').addEventListener('submit',event=>{event.preventDefault();const input=document.querySelector('#chatInput');const message=input.value;input.value='';sendMessage(message)});
     document.querySelectorAll('.suggestion').forEach(button=>button.addEventListener('click',()=>sendMessage(button.textContent)));
     function enterApp(){document.querySelector('#introScreen').classList.add('closed');}
-    document.querySelector('#enterFromOwl').addEventListener('click',()=>{const options=document.querySelector('#introOptions');options.hidden=false;document.querySelector('#introTitle').textContent='Здорово! Как будем сохранять твой прогресс?';document.querySelector('.intro-card').classList.add('choosing');document.querySelector('#continueAsGuest').focus();});
+    function showIntroChoices(event){event?.preventDefault();const options=document.querySelector('#introOptions');if(!options.hidden)return;options.hidden=false;document.querySelector('#introTitle').textContent='Выбери, как войти в приложение';document.querySelector('.intro-card').classList.add('choosing');document.querySelector('#continueAsGuest').focus();}
+    const enterFromOwl=document.querySelector('#enterFromOwl');enterFromOwl.addEventListener('click',showIntroChoices);enterFromOwl.addEventListener('pointerup',event=>{if(event.pointerType==='touch')showIntroChoices(event);});
     document.querySelector('#continueAsGuest').addEventListener('click',()=>{try{localStorage.setItem('jerbi-onboarding-done','guest');}catch{}enterApp();});
     function owlGreetings(){const name=String(studentData.nickname||'').trim();return name?[`Привет, ${name}! Я Джерби, твой мышонок-наставник. Начнём учиться?`,`Рад тебя видеть, ${name}! Что сегодня будем изучать?`,`${name}, какую тему исследуем сегодня?`,`Откроем книгу и узнаем что-нибудь новое, ${name}?`]:['Привет! Я Джерби. Загляни в профиль и скажи, как тебя называть!','Хм, какую тему исследуем сегодня?','Откроем книгу и узнаем что-нибудь новое?','Добавь имя в профиле, и я буду здороваться лично!'];}
     let greetingIndex=0;
