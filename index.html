@@ -134,7 +134,7 @@
     @media(min-width:761px){.bottom-nav .nav-btn{min-height:45px}.hero{min-height:290px}.hero .mascot svg{width:165px;height:180px}}
     @media(prefers-reduced-motion:reduce){.hero:after{display:none}}
     .intro-card{width:min(460px,100%);border:0;background:transparent}.intro-screen{background:radial-gradient(circle at 50% 28%,#fff 0,#f2edff 58%,#e6dcfb 100%)}
-    .intro-welcome-summary{display:block;list-style:none;cursor:pointer;touch-action:manipulation}.intro-welcome-summary::-webkit-details-marker{display:none}.intro-card[open]>.intro-welcome-summary{display:none}.intro-card:not([open])>.intro-options{display:none}
+    .intro-welcome-summary{display:block;list-style:none;cursor:pointer;touch-action:manipulation}.intro-welcome-summary::-webkit-details-marker{display:none}.intro-card:not([open])>.intro-options{display:none}
     .intro-owl-button{position:relative;z-index:2;pointer-events:none;transition:transform .2s ease,filter .2s ease}.intro-owl-button .three-avatar{pointer-events:none}
     .intro-options{display:grid;gap:11px;width:min(370px,100%);margin:0 auto}.intro-options p{margin:7px 0 4px;color:#4b386d;font-weight:750}.intro-google,.intro-guest{min-height:48px;border-radius:14px;font-weight:800}.intro-google{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(110deg,#6842ce,#8c5cdb);color:white;box-shadow:0 9px 20px #6842ce38}.intro-google span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#55408a;font-weight:900}.intro-guest{border:1px solid #ded3f2;background:#fff;color:#58399e}.intro-options small{color:#7a7089;line-height:1.5}.intro-auth-status{min-height:20px;color:#6b3f9b;font-size:13px}.intro-options button:disabled{opacity:.65;cursor:wait}
     @media(max-width:760px){.intro-options{gap:9px}.intro-options p{margin-top:3px}}
@@ -1000,7 +1000,7 @@
     }
 
     try {
-      createJerbi(document.querySelector('#introMouse3d'), document.querySelector('#enterFromOwl'));
+      createJerbi(document.querySelector('#introMouse3d'), document.querySelector('.intro-owl-button'));
       createJerbi(document.querySelector('#homeMouse3d .three-avatar'), document.querySelector('#homeMouse3d'));
       createJerbi(document.querySelector('#tutorMouse3d'), document.querySelector('.tutor-head .mascot-small'));
     } catch (error) {
