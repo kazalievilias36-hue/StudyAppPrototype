@@ -167,8 +167,8 @@
         </section>
         <section class="page" id="materials">
           <div class="section-head"><h2>Мои материалы</h2><button class="add-button" data-action="add">＋ Добавить файл</button></div>
-          <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл: сначала получишь короткий конспект, затем выберешь игру по этому же материалу.</p>
-          <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
+          <p class="subheading">Загрузи документ, презентацию, таблицу, текст или изображение: сначала получишь короткий конспект, затем выберешь игру по этому же материалу.</p>
+          <input id="fileInput" type="file" accept=".pdf,.docx,.pptx,.xlsx,.csv,.txt,.md,.html,.htm,.json,.rtf,.odt,.ods,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/markdown,text/csv,image/*" hidden>
           <div class="material-tools"><input id="materialSearch" type="search" placeholder="Найти материал…" aria-label="Найти материал"><button class="text-btn" id="favoritesFilter" type="button">☆ Избранное</button></div>
           <div class="privacy-note">🔒 Сам файл не отправляется. Для создания конспекта и игр извлечённый текст отправляется на сервер и в Groq. Используй только материалы, которыми можно делиться с AI.</div>
           <div class="ai-material-action" id="aiMaterialAction" hidden>
@@ -232,7 +232,6 @@
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js"></script>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
   </script>
@@ -395,23 +394,56 @@
       body.append(title,score,info,again,close);
     }
     const fileSizeLimit=15*1024*1024;
+    const MAX_PDF_PAGES=20;
+    async function readZipXml(file){
+      const {unzipSync}=await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
+      const files=unzipSync(new Uint8Array(await file.arrayBuffer()),{filter:entry=>entry.size<5*1024*1024});
+      const decoder=new TextDecoder();
+      return Object.fromEntries(Object.entries(files).filter(([name])=>/\.(xml|rels)$/i.test(name)).map(([name,data])=>[name,decoder.decode(data)]));
+    }
+    function xmlText(xml){const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))return '';return [...doc.getElementsByTagName('*')].filter(node=>node.localName==='t').map(node=>node.textContent||'').join(' ');}
+    async function readOfficeZip(file,extension){
+      const files=await readZipXml(file);
+      if(extension==='pptx'){
+        const slides=Object.keys(files).filter(name=>/^ppt\/slides\/slide\d+\.xml$/i.test(name)).sort((a,b)=>Number(a.match(/slide(\d+)/i)?.[1])-Number(b.match(/slide(\d+)/i)?.[1]));
+        return slides.map((name,index)=>`Слайд ${index+1}: ${xmlText(files[name])}`).join('\n');
+      }
+      if(extension==='docx'){
+        const main=files['word/document.xml'];if(main)return xmlText(main);
+      }
+      if(extension==='xlsx'||extension==='ods'){
+      if(extension==='ods')return [...new DOMParser().parseFromString(files['content.xml']||'','application/xml').getElementsByTagName('*')].filter(node=>['p','h'].includes(node.localName)).map(node=>node.textContent).join('\n');
+        const shared=files['xl/sharedStrings.xml']? [...new DOMParser().parseFromString(files['xl/sharedStrings.xml'],'application/xml').getElementsByTagName('*')].filter(n=>n.localName==='si').map(si=>[...si.getElementsByTagName('*')].filter(n=>n.localName==='t').map(n=>n.textContent||'').join(''))):[];
+        const sheets=Object.keys(files).filter(name=>/^xl\/worksheets\/sheet\d+\.xml$/i.test(name)).sort((a,b)=>Number(a.match(/sheet(\d+)/i)?.[1])-Number(b.match(/sheet(\d+)/i)?.[1]));
+        return sheets.map((name,index)=>{const doc=new DOMParser().parseFromString(files[name],'application/xml');const rows=[...doc.getElementsByTagName('*')].filter(n=>n.localName==='row');return `Лист ${index+1}:\n`+rows.map(row=>[...row.getElementsByTagName('*')].filter(n=>n.localName==='c').map(cell=>{const value=[...cell.getElementsByTagName('*')].find(n=>n.localName==='v')?.textContent||[...cell.getElementsByTagName('*')].filter(n=>n.localName==='t').map(n=>n.textContent).join('');return cell.getAttribute('t')==='s'?(shared[Number(value)]||''):value;}).join('\t')).join('\n');}).join('\n\n');
+      }
+      if(extension==='odt')return [...new DOMParser().parseFromString(files['content.xml']||'','application/xml').getElementsByTagName('*')].filter(node=>['p','h'].includes(node.localName)).map(node=>node.textContent).join('\n');
+      throw new Error('Не удалось прочитать содержимое архива. Проверь, что файл не повреждён.');
+    }
+    async function recognizeImage(image){
+      if(!window.__jerbiOcr){const module=await import('https://cdn.jsdelivr.net/npm/tesseract.js@6/dist/tesseract.esm.min.js');window.__jerbiOcr=await module.createWorker('rus+eng');}
+      const result=await window.__jerbiOcr.recognize(image);return result.data.text||'';
+    }
     async function readPdf(file){
       const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs');
       pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs';
       const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+      if(pdf.numPages>MAX_PDF_PAGES)throw new Error(`В PDF ${pdf.numPages} страниц. Для быстрой обработки загрузи файл до ${MAX_PDF_PAGES} страниц.`);
       const pages=[];
       for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
         const page=await pdf.getPage(pageNo);
         const content=await page.getTextContent();
-        pages.push(content.items.map(item=>item.str).join(' '));
+        let pageText=content.items.map(item=>item.str).join(' ').trim();
+        if(!pageText){const viewport=page.getViewport({scale:1.5});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;pageText=await recognizeImage(canvas);canvas.width=canvas.height=0;}
+        pages.push(pageText);
       }
       return pages.join('\n');
     }
     async function readDocx(file){
-      if(!window.mammoth)throw new Error('Не удалось загрузить средство чтения Word. Проверь подключение к интернету и попробуй ещё раз.');
-      const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-      return result.value;
+      const files=await readZipXml(file);return xmlText(files['word/document.xml']||'');
     }
+    async function readHtml(file){const doc=new DOMParser().parseFromString(await file.text(),'text/html');doc.querySelectorAll('script,style,noscript,svg').forEach(node=>node.remove());return doc.body?.innerText||doc.body?.textContent||'';}
+    function readRtf(value){return value.replace(/\\'[0-9a-f]{2}/gi,' ').replace(/\\u(-?\d+)\??/g,(_,code)=>String.fromCharCode(Number(code)<0?Number(code)+65536:Number(code))).replace(/\\[a-z]+-?\d* ?/gi,' ').replace(/[{}]/g,' ').replace(/\\\\/g,'\\').replace(/\\[{}]/g,' ').replace(/\s+/g,' ').trim();}
     function makeQuestions(text){
       const sentences=text.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>=35);
       const candidates=sentences.length?sentences:text.split(/[\n.!?]+/).map(s=>s.trim()).filter(s=>s.length>=20);
@@ -554,12 +586,20 @@
       const file=fileInput.files?.[0];fileInput.value='';if(!file)return;
       if(file.size>fileSizeLimit){showToast('Файл слишком большой для демо. Выбери файл меньше 15 МБ.');return;}
       const extension=file.name.split('.').pop().toLowerCase();
-      if(!['pdf','docx','txt','md'].includes(extension)){showToast('Пока поддерживаются PDF, DOCX, TXT и MD.');return;}
-      if(location.protocol==='file:'&&['pdf','docx'].includes(extension)){showToast('Для PDF и Word открой прототип по веб-ссылке. Сейчас можешь проверить пример TXT.');return;}
-      showToast('Читаю файл…');
+      const supported=['pdf','docx','pptx','xlsx','csv','txt','md','html','htm','json','rtf','odt','ods','png','jpg','jpeg','webp','bmp','tif','tiff'];
+      if(!supported.includes(extension)){showToast('Этот формат пока не читается. Сохрани файл как PDF, DOCX, PPTX, XLSX или изображение.');return;}
+      if(location.protocol==='file:'&&['pdf','docx','pptx','xlsx','odt','ods','png','jpg','jpeg','webp','bmp','tif','tiff'].includes(extension)){showToast('Для этого формата открой приложение по веб-ссылке, чтобы загрузить средство чтения.');return;}
+      showToast(['png','jpg','jpeg','webp','bmp','tif','tiff'].includes(extension)?'Распознаю текст на изображении…':'Читаю файл…');
       try{
-        let text;if(extension==='pdf')text=await readPdf(file);else if(extension==='docx')text=await readDocx(file);else text=await file.text();
-        text=text.replace(/\u0000/g,' ').trim();if(!text)throw new Error('В файле не найден текст. Если это сканированный PDF, сначала потребуется распознавание текста (OCR).');
+        let text;
+        if(extension==='pdf')text=await readPdf(file);
+        else if(['docx','pptx','xlsx','odt','ods'].includes(extension))text=extension==='docx'?await readDocx(file):await readOfficeZip(file,extension);
+        else if(['png','jpg','jpeg','webp','bmp','tif','tiff'].includes(extension))text=await recognizeImage(file);
+        else if(extension==='html'||extension==='htm')text=await readHtml(file);
+        else if(extension==='rtf')text=readRtf(await file.text());
+        else if(extension==='json'){const value=JSON.parse(await file.text());text=JSON.stringify(value,null,2);}
+        else text=await file.text();
+        text=text.replace(/\u0000/g,' ').trim();if(!text)throw new Error('Не удалось найти текст. Для фото выбери чёткое изображение с хорошо видимыми буквами.');
         currentMaterialText=text;currentMaterialName=file.name;currentMaterialGroupId=`upload-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;currentStudyPack=null;document.querySelector('#aiFileName').textContent=`Файл: ${file.name}`;document.querySelector('#aiMaterialAction').hidden=false;document.querySelector('#retryStudySet').hidden=true;document.querySelector('#studySummary').hidden=true;document.querySelector('#studyGameChoices').replaceChildren();document.querySelector('#studyVideoLinks').replaceChildren();document.querySelector('#createStudyPack').disabled=false;document.querySelector('#chatContext').hidden=false;document.querySelector('#useMaterialContext').checked=false;
         currentMaterialCard=addMaterialCard(file,text,currentMaterialGroupId);showPage('materials');showToast('Файл прочитан. Подготовлю короткий конспект и игры.');
       }catch(error){showToast(error.message||'Не удалось прочитать этот файл. Проверь формат и попробуй другой документ.');}
