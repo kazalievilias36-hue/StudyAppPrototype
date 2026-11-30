@@ -192,8 +192,13 @@
           <div class="practice-list" id="practiceList">
             <article class="practice-card" id="reviewCardsPractice" hidden tabindex="0" role="button"><div class="doc-icon">🔁</div><div class="practice-copy"><strong>Повторить сложные карточки</strong><small id="reviewCardsCount">0 карточек</small></div><span>→</span></article>
             <article class="practice-card" data-action="quiz" data-quiz="review" data-delete-id="practice-review" tabindex="0" role="button"><div class="doc-icon">🧠</div><div class="practice-copy"><strong>Повторение дня</strong><small>5 вопросов · около 3 минут · Солнечная система</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="welcome" data-delete-id="practice-welcome" tabindex="0" role="button"><div class="doc-icon">👋</div><div class="practice-copy"><strong>Знакомство с приложением</strong><small>Как добавлять материалы, играть и сохранять прогресс · 4 вопроса</small></div><span>→</span></article>
             <article class="practice-card" data-action="quiz" data-quiz="flashcards" data-delete-id="practice-flashcards" tabindex="0" role="button"><div class="doc-icon">🗂️</div><div class="practice-copy"><strong>Карточки памяти</strong><small>Открой ответ и отметь, вспомнил ли ты его</small></div><span>→</span></article>
             <article class="practice-card" data-action="quiz" data-quiz="mini" data-delete-id="practice-mini" tabindex="0" role="button"><div class="doc-icon">🎯</div><div class="practice-copy"><strong>Мини-тест</strong><small>3 вопроса · результат в конце</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="memory" data-delete-id="practice-memory" tabindex="0" role="button"><div class="doc-icon">🧠</div><div class="practice-copy"><strong>Найди пару</strong><small>Соедини планету с её подсказкой</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="truefalse" data-delete-id="practice-truefalse" tabindex="0" role="button"><div class="doc-icon">✅</div><div class="practice-copy"><strong>Верно или нет?</strong><small>Быстро проверь факты о космосе</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="quick" data-delete-id="practice-quick" tabindex="0" role="button"><div class="doc-icon">⏱️</div><div class="practice-copy"><strong>Быстрый раунд</strong><small>Отвечай за минуту и набирай серию</small></div><span>→</span></article>
+            <article class="practice-card" data-action="quiz" data-quiz="type" data-delete-id="practice-type" tabindex="0" role="button"><div class="doc-icon">⌨️</div><div class="practice-copy"><strong>Вспомни сам</strong><small>Введи ответ без подсказок и вариантов</small></div><span>→</span></article>
           </div>
         </section>
         <section class="page" id="profile">
@@ -286,6 +291,12 @@
         {instruction:'Выбери правильный ответ:',prompt:'Какая планета самая большая?',answer:'Юпитер',choices:['Юпитер','Меркурий','Земля']},
         {instruction:'Выбери правильный ответ:',prompt:'Что помогает Земле удерживать тепло и воздух вокруг себя?',answer:'Атмосфера',choices:['Атмосфера','Кольца','Орбита']}
       ],
+      welcome:[
+        {instruction:'Урок знакомства · выбери правильный ответ:',prompt:'Где добавить свой учебный файл, чтобы сделать по нему задания?',answer:'В разделе «Материалы»',choices:['В разделе «Материалы»','В профиле','На экране XP'],explanation:'Открой «Материалы» и выбери PDF, Word или текстовый файл.'},
+        {instruction:'Урок знакомства · выбери правильный ответ:',prompt:'Что можно создать из добавленного файла?',answer:'Карточную игру или мини-тест',choices:['Карточную игру или мини-тест','Только картинку','Только список покупок'],explanation:'Выбери формат, число заданий и сложность — приложение подготовит упражнения по тексту.'},
+        {instruction:'Урок знакомства · выбери правильный ответ:',prompt:'За что начисляется XP?',answer:'За правильные ответы в заданиях',choices:['За правильные ответы в заданиях','За вход в приложение','За загрузку аватара'],explanation:'XP помогает отслеживать учебный прогресс и повышать уровень.'},
+        {instruction:'Урок знакомства · выбери правильный ответ:',prompt:'Как перенести прогресс на телефон и компьютер?',answer:'Войти в один аккаунт на обоих устройствах',choices:['Войти в один аккаунт на обоих устройствах','Скачать один и тот же файл','Никак, прогресс всегда общий'],explanation:'Открой профиль и войди в один аккаунт на каждом устройстве.'}
+      ],
       mini:[
         {instruction:'Мини-тест · выбери один ответ:',prompt:'Какая планета известна Большим красным пятном?',answer:'Юпитер',choices:['Юпитер','Сатурн','Нептун']},
         {instruction:'Мини-тест · выбери один ответ:',prompt:'Какая планета третья от Солнца?',answer:'Земля',choices:['Земля','Марс','Меркурий']},
@@ -300,8 +311,47 @@
     ];
     function startPresetActivity(kind){
       if(kind==='flashcards'){startFlashcards();return;}
-      const name=kind==='mini'?'Мини-тест':'Повторение дня';
+      if(kind==='memory'){startMemoryPairs();return;}
+      if(kind==='truefalse'){startTask('Верно или нет?',truthQuestions,'preset');return;}
+      if(kind==='quick'){startQuickRound('Повторение дня',demoQuestions.review,'preset');return;}
+      if(kind==='type'){startTask('Вспомни сам',typedQuestions,'typed');renderTypedQuestion();return;}
+      const name=kind==='mini'?'Мини-тест':kind==='welcome'?'Знакомство с приложением':'Повторение дня';
       startTask(name,demoQuestions[kind]||demoQuestions.review,'preset');
+    }
+    const truthQuestions=[
+      {instruction:'Правда или ошибка?',prompt:'Земля — третья планета от Солнца.',answer:'Верно',choices:['Верно','Неверно'],explanation:'Перед Землёй идут Меркурий и Венера.'},
+      {instruction:'Правда или ошибка?',prompt:'Солнце — это планета.',answer:'Неверно',choices:['Верно','Неверно'],explanation:'Солнце — звезда в центре нашей системы.'},
+      {instruction:'Правда или ошибка?',prompt:'У Марса есть два спутника.',answer:'Верно',choices:['Верно','Неверно'],explanation:'Их называют Фобос и Деймос.'},
+      {instruction:'Правда или ошибка?',prompt:'Юпитер меньше Земли.',answer:'Неверно',choices:['Верно','Неверно'],explanation:'Юпитер — самая большая планета Солнечной системы.'}
+    ];
+    const typedQuestions=[
+      {prompt:'Какая звезда находится в центре Солнечной системы?',answer:'Солнце'},
+      {prompt:'Как называется наша планета?',answer:'Земля'},
+      {prompt:'Какая планета самая большая?',answer:'Юпитер'},
+      {prompt:'Как называется спутник Земли?',answer:'Луна'}
+    ];
+    const memoryPairs=[
+      {front:'Земля',back:'Планета, на которой мы живём'},
+      {front:'Солнце',back:'Звезда в центре системы'},
+      {front:'Марс',back:'Красная планета'},
+      {front:'Юпитер',back:'Самая большая планета'}
+    ];
+    function startMemoryPairs(){
+      const deck=memoryPairs.flatMap((pair,index)=>[{pair:index,label:pair.front,side:'term'},{pair:index,label:pair.back,side:'clue'}]).sort(()=>Math.random()-.5);
+      activeTask={name:'Найди пару',deck,open:[],matched:new Set(),score:0,locked:false};
+      document.querySelector('#taskTitle').textContent=activeTask.name;document.querySelector('#taskOverlay').classList.add('open');renderMemoryPairs();
+    }
+    function renderMemoryPairs(){
+      const task=activeTask,body=document.querySelector('#taskBody');body.replaceChildren();document.querySelector('#taskProgress').textContent=`Найдено пар: ${task.matched.size} из ${memoryPairs.length}`;
+      const intro=document.createElement('p');intro.className='task-instruction';intro.textContent='Нажми на две карточки: найди название и подходящую подсказку.';body.append(intro);
+      const grid=document.createElement('div');grid.className='memory-grid';
+      task.deck.forEach((card,index)=>{const button=document.createElement('button');button.type='button';button.className='memory-card';button.textContent=task.matched.has(card.pair)||task.open.includes(index)?card.label:'❔';button.disabled=task.matched.has(card.pair)||task.locked;button.setAttribute('aria-label',button.textContent);if(task.matched.has(card.pair))button.classList.add('matched');button.addEventListener('click',()=>{task.open.push(index);renderMemoryPairs();if(task.open.length===2){task.locked=true;const [a,b]=task.open.map(i=>task.deck[i]);if(a.pair===b.pair&&a.side!==b.side){task.matched.add(a.pair);task.score++;task.open=[];task.locked=false;renderMemoryPairs();if(task.matched.size===memoryPairs.length)showMemoryResult();}else window.setTimeout(()=>{if(activeTask!==task)return;task.open=[];task.locked=false;renderMemoryPairs();},750);}});grid.append(button);});body.append(grid);
+    }
+    function showMemoryResult(){const task=activeTask;updateProgress(task.score*10);const body=document.querySelector('#taskBody');body.replaceChildren();document.querySelector('#taskProgress').textContent='Все пары найдены';const title=document.createElement('h2');title.textContent='Отличная память!';const score=document.createElement('p');score.className='task-sentence';score.textContent=`Нашёл все ${task.score} пары · +${task.score*10} XP`;const close=document.createElement('button');close.className='add-button task-next';close.textContent='Готово';close.addEventListener('click',closeTaskModal);body.append(title,score,close);}
+    function renderTypedQuestion(){
+      const task=activeTask,question=task.questions[task.index],body=document.querySelector('#taskBody');body.replaceChildren();task.answered=false;document.querySelector('#taskProgress').textContent=`Вопрос ${task.index+1} из ${task.questions.length}`;
+      const prompt=document.createElement('p');prompt.className='task-sentence';prompt.textContent=question.prompt;const form=document.createElement('form');form.className='typed-answer-form';const input=document.createElement('input');input.type='text';input.autocomplete='off';input.placeholder='Напиши ответ…';input.setAttribute('aria-label','Твой ответ');const submit=document.createElement('button');submit.className='add-button';submit.textContent='Проверить';const feedback=document.createElement('div');feedback.className='task-feedback';form.append(input,submit);body.append(prompt,form,feedback);input.focus();
+      form.addEventListener('submit',event=>{event.preventDefault();if(task.answered)return;task.answered=true;const correct=input.value.trim().toLocaleLowerCase('ru')===question.answer.toLocaleLowerCase('ru');if(correct)task.score++;input.disabled=true;submit.disabled=true;feedback.textContent=correct?'Верно! Отлично вспомнил.':`Правильный ответ: ${question.answer}.`;feedback.className=`task-feedback ${correct?'good':'try-again'}`;const next=document.createElement('button');next.className='add-button task-next';next.textContent=task.index===task.questions.length-1?'Посмотреть результат':'Следующий вопрос';next.addEventListener('click',()=>{if(task.index<task.questions.length-1){task.index++;renderTypedQuestion();}else showTaskResult();});feedback.append(next);});
     }
     function startFlashcards(){
       startFlashcardSet('Карточки памяти',flashcards);
