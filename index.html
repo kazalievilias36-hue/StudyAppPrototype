@@ -67,6 +67,41 @@
     .study-format-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
     .study-format-choices button{min-height:52px;white-space:normal}
     @media(max-width:520px){.study-format-choices{grid-template-columns:1fr}}
+    .study-settings,.material-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .study-settings label,.account-card label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+    .study-settings select,.material-tools input,.account-card input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit}
+    .material-tools{grid-template-columns:minmax(0,1fr) auto;margin-bottom:13px}
+    .favorite-item{flex:0 0 38px;width:38px;height:38px;border:1px solid #efe3c6;border-radius:11px;background:#fffaf0;color:#b27a1f;font-size:20px}
+    .question-hint{margin:12px 0;padding:12px 14px;border-radius:13px;background:#fff4d9;color:#765b26}
+    .favorite-toggle{flex:0 0 38px;width:38px;height:38px;border:1px solid #efe3c6;border-radius:11px;background:#fffaf0;color:#b27a1f;font-size:20px}.favorite-toggle.selected{background:#fff0c9}
+    .task-body .text-btn{display:inline-block;margin:8px 0;padding:9px 12px;border-radius:11px;background:#fff4d9;color:#765b26}
+    .account-card{margin-top:16px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    .account-card h3{margin:0 0 5px}.account-card p,.account-status{color:var(--muted);font-size:13px}
+    .account-form{display:grid;gap:11px;margin-top:13px}.account-actions{display:flex;flex-wrap:wrap;gap:8px}.account-actions button{flex:1 1 130px}
+    .account-status{display:block;min-height:20px;margin-top:10px}
+    @media(max-width:520px){.study-settings{grid-template-columns:1fr}.material-tools{grid-template-columns:1fr}.account-actions{display:grid}}
+  </style>
+  <style>
+    :root{--ink:#342841;--muted:#776d88;--purple:#7659d8;--purple-dark:#5840b3;--pale:#f7f4ff;--line:#ece6f7;--mint:#e8f8ef;--yellow:#fff1cb;--shadow:0 14px 38px #4d397214}
+    body{background:radial-gradient(ellipse at 8% 4%,#fff 0,transparent 34%),radial-gradient(ellipse at 94% 15%,#f2eaff 0,transparent 30%),#f7f4ff}
+    .shell{max-width:1200px}.topbar{margin-bottom:20px}.brand-logo{filter:drop-shadow(0 6px 8px #624b871b)}
+    .hero{min-height:275px;padding:34px 42px;border:1px solid #ffffff50;border-radius:31px;background:linear-gradient(118deg,#6754d4 0%,#9472df 55%,#dc8caf 125%);box-shadow:0 22px 48px #7659d833}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:260px;height:260px;right:170px;top:-145px;background:#ffffff15}.hero:after{width:190px;height:190px;right:-48px;bottom:-110px;background:#ffd9ee24}
+    .hero-copy{position:relative;z-index:1;max-width:490px}.eyebrow{display:flex;align-items:center;gap:8px;letter-spacing:1.6px;font-size:11px}.eyebrow-spark{font-size:18px;color:#ffe889}.hero h1{font-size:clamp(29px,4.4vw,43px);max-width:520px}.hero p{max-width:390px;font-size:16px;line-height:1.6}
+    .hero-cta{margin-top:22px;border:0;border-radius:14px;padding:12px 17px;background:#fff;color:#5744b1;font-weight:800;box-shadow:0 8px 19px #3f2f7730;transition:transform .18s,box-shadow .18s}.hero-cta span{margin-left:12px}.hero-cta:hover{transform:translateY(-2px);box-shadow:0 12px 23px #3f2f7740}
+    .mascot-stage{position:relative;z-index:1;width:300px;height:240px;flex:0 0 300px;display:flex;align-items:flex-end;justify-content:center}.mascot-stage .mascot{width:220px;height:205px;flex:0 0 220px;position:relative;filter:drop-shadow(0 12px 12px #33225536)}.mascot-stage .mascot .three-avatar{inset:0}.mascot-stage .mascot i{display:none}
+    .mascot-speech{position:absolute;z-index:2;top:0;right:1px;max-width:235px;padding:11px 15px;border:1px solid #ffffffa8;border-radius:17px;background:#fff;color:#4b3d69;font-weight:750;font-size:14px;line-height:1.35;box-shadow:0 9px 23px #402b6720;animation:float-soft 3.4s ease-in-out infinite}.mascot-speech:after{content:"";position:absolute;bottom:-7px;left:27px;width:13px;height:13px;background:#fff;border-radius:2px;transform:rotate(45deg)}
+    @keyframes float-soft{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .stage-spark{position:absolute;color:#ffe993;text-shadow:0 2px 10px #fff5;font-size:29px;animation:sparkle 2.8s ease-in-out infinite}.stage-spark-one{left:18px;top:85px}.stage-spark-two{right:17px;bottom:54px;font-size:23px;animation-delay:.8s}@keyframes sparkle{0%,100%{opacity:.6;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(18deg)}}
+    .section-head{margin:28px 0 15px}.section-head h2{font-size:22px}.progress-card{padding:20px 22px;border:1px solid #ebe5f7;border-radius:22px;background:linear-gradient(115deg,#fff,#fbf8ff);box-shadow:0 10px 28px #44335c0c}.level-icon{border-radius:13px;background:linear-gradient(135deg,#fff1bb,#ffdb83);box-shadow:0 5px 12px #e6b84a38}.bar{height:12px;background:#eee9f8}.bar i{background:linear-gradient(90deg,#7860de,#bf83da,#f2aa91);transition:width .5s ease}
+    .grid{gap:15px}.feature{min-height:120px;padding:19px;border:1px solid #eee8f7;border-radius:21px;box-shadow:0 10px 27px #46345f0a}.feature:nth-child(1) .feature-icon{background:#eeeaff}.feature:nth-child(2) .feature-icon{background:#e7f7f1}.feature:nth-child(3) .feature-icon{background:#fff1dc}.feature-icon{width:49px;height:49px;border-radius:16px}.feature:hover{transform:translateY(-4px);box-shadow:0 17px 32px #46345f18}.hint{border:1px solid #ddefe2;border-radius:18px;background:linear-gradient(100deg,#edf9f0,#f7fbec)}
+    .material,.practice-card,.profile-card,.account-card{border-color:#eee8f6;border-radius:20px;box-shadow:0 9px 25px #46345f0b}.material:hover,.practice-card:hover{transform:translateY(-2px);box-shadow:0 15px 28px #46345f15}.doc-icon{border-radius:16px;background:#f0edff}.practice-card .doc-icon{background:#fff3d8}.add-button{background:linear-gradient(110deg,#7158d0,#9475df);box-shadow:0 7px 16px #7659d826}.add-button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+    .tutor-fab{background:linear-gradient(115deg,#342849,#594671);box-shadow:0 12px 30px #3527473e}.tutor-panel{border:1px solid #fff;border-radius:26px}.chat{background:linear-gradient(180deg,#fbf9ff,#f8f5ff)}.bubble{border-radius:18px 18px 18px 6px;background:#efebff}.bubble.user{border-radius:18px 18px 6px 18px;background:linear-gradient(120deg,#7659d8,#9274df)}
+    .voice-toggle{width:37px;height:37px;flex:0 0 37px;border:0;border-radius:12px;background:#f2effa;color:#64518b;font-size:17px}.voice-toggle.active{background:#e7f7ed;color:#357e55}.voice-toggle:focus-visible{outline:3px solid #b6a4f0;outline-offset:2px}.mascot-small.speaking{box-shadow:0 0 0 4px #d5f2df,0 0 20px #77c78c78}
+    .profile-mascot-note{margin-top:8px!important;color:#7256ca!important;font-size:13px;font-weight:700}
+    @media(max-width:760px){.hero{min-height:370px;padding:25px 23px 20px;align-items:flex-start}.hero-copy{max-width:100%}.hero h1{font-size:31px;max-width:390px}.hero p{font-size:14px;max-width:315px}.hero-cta{margin-top:15px}.mascot-stage{position:absolute;right:2px;bottom:0;width:215px;height:195px;flex-basis:215px}.mascot-stage .mascot{width:185px;height:170px;flex-basis:185px}.mascot-speech{top:2px;right:7px;max-width:188px;font-size:12px;padding:9px 12px}.stage-spark-one{left:5px;top:55px}.stage-spark-two{right:3px;bottom:43px}.grid{gap:10px}.feature{min-height:76px}.section-head{margin-top:23px}}
+    @media(max-width:390px){.hero{min-height:355px}.mascot-stage{width:180px;height:165px}.mascot-stage .mascot{width:158px;height:150px;flex-basis:158px}.mascot-speech{max-width:165px;right:2px;font-size:11px}}
+    @media(prefers-reduced-motion:reduce){.mascot-speech,.stage-spark{animation:none}.hero-cta,.feature{transition:none}}
   </style>
 </head>
 <body>
@@ -97,7 +132,7 @@
   <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
     <div class="intro-card">
       <div class="speech-bubble" id="introTitle">Привет! Я Джерби, твой мышонок-наставник. Начнём учиться?</div>
-      <button class="intro-owl-button" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы начать обучение"><img class="intro-owl" id="introCharacter" src="assets/jerbi-teacher.jpg" alt="Джерби — мышонок-наставник"></button>
+      <button class="intro-owl-button" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы начать обучение"><div class="three-avatar" id="introMouse3d" aria-hidden="true"></div></button>
     </div>
   </section>
   <div class="shell">
@@ -115,7 +150,7 @@
       </nav>
       <main class="content">
         <section class="page active" id="home">
-          <div class="hero"><div><div class="eyebrow">Jerbi · Learn · Explore · Grow</div><h1>Привет! Я Джерби.</h1><p>Продолжи занятие или добавь новый материал — я помогу разобраться.</p></div><div class="mascot" id="homeMouse3d" aria-label="Главный аватар Джерби"><img src="assets/jerbi-teacher.jpg" alt="Джерби в фиолетовой накидке"><i id="mascotAccessory">✨</i></div></div>
+          <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-spark">✦</span> ТВОЁ УЧЕБНОЕ ПРИКЛЮЧЕНИЕ</div><h1>Привет, исследователь!</h1><p>Джерби уже приготовил новое открытие. С чего начнём?</p><button class="hero-cta" type="button" data-page="practice">Начать занятие <span>→</span></button></div><div class="mascot-stage"><div class="mascot-speech" id="homeSpeechBubble">Хм, какую тему исследуем сегодня?</div><div class="mascot" id="homeMouse3d" aria-label="3D-аватар Джерби"><div class="three-avatar" aria-hidden="true"></div><i id="mascotAccessory">✨</i></div><span class="stage-spark stage-spark-one">✦</span><span class="stage-spark stage-spark-two">✧</span></div></div>
           <div class="section-head"><h2>Твой прогресс</h2><button class="text-btn" data-page="profile">Подробнее →</button></div>
           <div class="progress-card"><div class="progress-top"><div class="level"><span class="level-icon">⭐</span><span id="currentLevel">Уровень 1</span></div><span class="xp" id="xpLabel">0 / 300 XP</span></div><div class="bar"><i id="xpBar"></i></div></div>
           <div class="section-head"><h2>Моё обучение</h2></div>
@@ -130,9 +165,14 @@
           <div class="section-head"><h2>Мои материалы</h2><button class="add-button" data-action="add">＋ Добавить файл</button></div>
           <p class="subheading">Загрузи PDF, Word (.docx) или текстовый файл, затем выбери карточную игру или мини‑тест для запоминания.</p>
           <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
+          <div class="material-tools"><input id="materialSearch" type="search" placeholder="Найти материал…" aria-label="Найти материал"><button class="text-btn" id="favoritesFilter" type="button">☆ Избранное</button></div>
           <div class="privacy-note">🔒 Файл читается на устройстве. После выбора карточек или теста извлечённый текст отправится на сервер и в Groq; сам файл не отправляется. Используй только материалы, которыми можно делиться с AI.</div>
           <div class="ai-material-action" id="aiMaterialAction" hidden>
-            <div><strong id="aiFileName">Задание по материалу</strong><small>Groq использует до 20&nbsp;000 символов текста. Выбери формат: до 10 карточек или тест из 8–10 вопросов.</small></div>
+            <div><strong id="aiFileName">Задание по материалу</strong><small>Groq использует до 20&nbsp;000 символов текста. Выбери формат, число заданий и сложность.</small></div>
+            <div class="study-settings">
+              <label for="studyLength">Сколько заданий<select id="studyLength"><option value="5">5 — коротко</option><option value="10" selected>10 — обычно</option><option value="15">15 — подробно</option></select></label>
+              <label for="studyDifficulty">Сложность<select id="studyDifficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Обычная</option><option value="hard">Сложная</option></select></label>
+            </div>
             <div class="study-format-choices" id="studyFormatChoices">
               <button class="add-button" type="button" data-study-format="flashcards">🗂️ Карточная игра</button>
               <button class="add-button" type="button" data-study-format="quiz">📝 Мини‑тест</button>
@@ -149,6 +189,7 @@
           <div class="section-head"><h2>Практика</h2></div><p class="subheading">Короткие задания помогают проверить, что уже запомнилось.</p>
           <p id="generatedTaskNote" class="subheading">Загрузи свой файл в разделе «Материалы» — здесь появится задание по его тексту.</p>
           <div class="practice-list" id="practiceList">
+            <article class="practice-card" id="reviewCardsPractice" hidden tabindex="0" role="button"><div class="doc-icon">🔁</div><div class="practice-copy"><strong>Повторить сложные карточки</strong><small id="reviewCardsCount">0 карточек</small></div><span>→</span></article>
             <article class="practice-card" data-action="quiz" data-quiz="review" data-delete-id="practice-review" tabindex="0" role="button"><div class="doc-icon">🧠</div><div class="practice-copy"><strong>Повторение дня</strong><small>5 вопросов · около 3 минут · Солнечная система</small></div><span>→</span></article>
             <article class="practice-card" data-action="quiz" data-quiz="flashcards" data-delete-id="practice-flashcards" tabindex="0" role="button"><div class="doc-icon">🗂️</div><div class="practice-copy"><strong>Карточки памяти</strong><small>Открой ответ и отметь, вспомнил ли ты его</small></div><span>→</span></article>
             <article class="practice-card" data-action="quiz" data-quiz="mini" data-delete-id="practice-mini" tabindex="0" role="button"><div class="doc-icon">🎯</div><div class="practice-copy"><strong>Мини-тест</strong><small>3 вопроса · результат в конце</small></div><span>→</span></article>
@@ -156,13 +197,9 @@
         </section>
         <section class="page" id="profile">
           <div class="section-head"><h2>Мой профиль</h2></div><p class="subheading">Твои первые учебные достижения.</p>
-          <div class="profile-card"><div class="profile-avatar"><img src="assets/jerbi-book.jpg" alt="Джерби читает книгу"></div><div><h3>Ученик</h3><p>Начинаем большой путь маленькими шагами</p><button class="text-btn shop-link" data-page="shop">🎨 Гардероб Джерби →</button></div></div>
+          <div class="profile-card"><div class="profile-avatar"><img src="assets/jerbi-book.jpg" alt="Джерби читает книгу"></div><div><h3>Ученик</h3><p>Начинаем большой путь маленькими шагами</p><p class="profile-mascot-note">🐭 Джерби — твой 3D-наставник</p></div></div>
+          <section class="account-card" aria-labelledby="accountTitle"><h3 id="accountTitle">Сохранение между устройствами</h3><p>Войди в один аккаунт на телефоне и компьютере, чтобы синхронизировать XP, избранное и сложные карточки.</p><form class="account-form" id="accountForm"><label for="accountEmail">Электронная почта<input id="accountEmail" type="email" autocomplete="email" required></label><label for="accountPassword">Пароль<input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required></label><div class="account-actions"><button class="add-button" type="submit" id="accountSignIn">Войти</button><button class="text-btn" type="button" id="accountSignUp">Создать аккаунт</button><button class="text-btn" type="button" id="accountSignOut" hidden>Выйти</button></div></form><small class="account-status" id="accountStatus" role="status">Проверяю синхронизацию…</small></section>
           <div class="stat-row"><div class="stat"><strong id="profileLevel">1</strong><small>уровень</small></div><div class="stat"><strong id="profileXp">0 XP</strong><small>получено опыта</small></div><div class="stat"><strong>2</strong><small>материала</small></div><div class="stat"><strong>0 дней</strong><small>серия занятий</small></div></div>
-        </section>
-        <section class="page" id="shop">
-          <div class="section-head"><div><h2>Магазин образов</h2><p class="subheading shop-subtitle">Наряды Джерби открываются за уровни и достижения.</p></div><button class="text-btn" data-page="profile">← В профиль</button></div>
-          <div class="shop-preview"><div class="shop-avatar"><img class="shop-preview-owl" src="assets/jerbi-book.jpg" alt="Джерби"><span class="shop-preview-badge" id="equippedBadge">🧥</span></div><span><strong>Образ Джерби</strong><small id="equippedName">Синий кардиган</small></span></div>
-          <div class="shop-grid" id="shopItems"></div>
         </section>
       </main>
     </div>
@@ -179,7 +216,7 @@
   </div>
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="tutorTitle">
     <section class="tutor-panel">
-      <header class="tutor-head"><div class="mascot-small"><img src="assets/jerbi-book.jpg" alt=""><div class="three-avatar" id="tutorMouse3d" aria-hidden="true"></div></div><div><strong id="tutorTitle">Джерби</strong><small id="aiConnection">Проверяю сервер…</small></div><button class="close" id="closeTutor" aria-label="Закрыть">×</button></header>
+      <header class="tutor-head"><div class="mascot-small"><img src="assets/jerbi-book.jpg" alt=""><div class="three-avatar" id="tutorMouse3d" aria-hidden="true"></div></div><div><strong id="tutorTitle">Джерби</strong><small id="aiConnection">Проверяю сервер…</small></div><button class="voice-toggle active" id="voiceToggle" type="button" aria-label="Выключить голос Джерби" aria-pressed="true" title="Голос включён">🔊</button><button class="close" id="closeTutor" aria-label="Закрыть">×</button></header>
       <div class="chat-context" id="chatContext" hidden><label><input id="useMaterialContext" type="checkbox"> Добавить последний учебный файл к вопросу (его текст отправится в Groq)</label></div>
       <div class="chat" id="chat"><div class="bubble">Привет! Я Джерби, твой мышонок-наставник. Что будем изучать сегодня? 🙂</div><div class="bubble">Можешь спросить меня о теме или попросить объяснить её проще.</div></div>
       <div class="suggestions"><button class="suggestion">Объясни тему проще</button><button class="suggestion">Помоги составить план</button></div>
@@ -196,7 +233,7 @@
     const navButtons=[...document.querySelectorAll('[data-page]')];
     const toast=document.querySelector('#toast');let toastTimer;
     const chatHistory=[];let currentMaterialText='';let currentMaterialName='';let currentMaterialGroupId='';let currentMaterialCard=null;
-    function showPage(name){pages.forEach(page=>page.classList.toggle('active',page.id===name));navButtons.forEach(button=>button.classList.toggle('active',button.dataset.page===name));if(name==='shop')renderShop();window.scrollTo({top:0,behavior:'smooth'});}
+    function showPage(name){pages.forEach(page=>page.classList.toggle('active',page.id===name));navButtons.forEach(button=>button.classList.toggle('active',button.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});}
     function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
     const deletedLessonsKey='jerbi-deleted-lessons-v1';
     let deletedLessonIds=new Set();
@@ -211,48 +248,26 @@
         event.preventDefault();event.stopPropagation();
         const lessonName=card.querySelector('strong')?.textContent||'этот урок';
         if(!window.confirm(`Удалить «${lessonName}»?`))return;
-        if(deleteId){deletedLessonIds.add(deleteId);saveDeletedLessonIds();}
+        if(deleteId){deletedLessonIds.add(deleteId);saveDeletedLessonIds();saveStudentState();}
         if(groupId)removeLessonGroup(groupId);else card.remove();
         showToast('Урок удалён.');
       });
       card.append(deleteButton);
     }
     document.querySelectorAll('[data-delete-id]').forEach(card=>addDeleteButton(card,{deleteId:card.dataset.deleteId,groupId:card.dataset.deleteId}));
-    const demoProgress={level:1,xp:0,achievements:new Set()};
-    let equippedOutfitId='cardigan';
-    try{const savedOutfit=localStorage.getItem('jerbi-equipped-outfit');if(['cardigan','scholar','explorer','stargazer'].includes(savedOutfit))equippedOutfitId=savedOutfit;}catch{}
-    const outfits=[
-      {id:'cardigan',name:'Синий кардиган',badge:'🧥',requirement:'Стартовый образ',starter:true},
-      {id:'scholar',name:'Шапочка отличника',badge:'🎓',requirement:'Откроется на 2 уровне',level:2},
-      {id:'explorer',name:'Плащ исследователя',badge:'🧭',requirement:'Пройди мини-тест на 3 из 3',achievement:'perfectMini'},
-      {id:'stargazer',name:'Звёздный образ',badge:'🌟',requirement:'Откроется на 3 уровне',level:3}
-    ];
-    const initialOutfit=outfits.find(item=>item.id===equippedOutfitId)||outfits[0];
-    const initialAccessory=document.querySelector('#mascotAccessory');if(initialAccessory)initialAccessory.textContent=initialOutfit.badge;
-    function isOutfitUnlocked(outfit){return outfit.starter||demoProgress.level>=(outfit.level||Infinity)||Boolean(outfit.achievement&&demoProgress.achievements.has(outfit.achievement));}
-    function renderShop(){
-      const list=document.querySelector('#shopItems');if(!list)return;list.replaceChildren();
-      const current=outfits.find(item=>item.id===equippedOutfitId)||outfits[0];
-      const equippedName=document.querySelector('#equippedName');if(equippedName)equippedName.textContent=current.name;
-      const equippedBadge=document.querySelector('#equippedBadge');if(equippedBadge)equippedBadge.textContent=current.badge;
-      const mascotAccessory=document.querySelector('#mascotAccessory');if(mascotAccessory)mascotAccessory.textContent=current.badge;
-      outfits.forEach(outfit=>{
-        const unlocked=isOutfitUnlocked(outfit);const card=document.createElement('article');card.className='outfit-card';
-        const art=document.createElement('div');art.className='outfit-art';const owlImage=document.createElement('img');owlImage.src='assets/jerbi-teacher.jpg';owlImage.alt='Джерби в фиолетовой накидке';art.append(owlImage);
-        const badge=document.createElement('i');badge.textContent=outfit.badge;art.append(badge);
-        const name=document.createElement('strong');name.textContent=outfit.name;
-        const detail=document.createElement('small');detail.textContent=unlocked?(outfit.starter?'Твой первый образ':outfit.achievement?'Достижение открыто!':'Открыто за уровень'):outfit.requirement;
-        const action=document.createElement('button');
-        if(!unlocked){action.className='locked';action.textContent='Пока закрыто';action.addEventListener('click',()=>showToast(outfit.requirement));}
-        else if(equippedOutfitId===outfit.id){action.className='equipped';action.textContent='Надето';}
-        else{action.textContent='Надеть';action.addEventListener('click',()=>{equippedOutfitId=outfit.id;try{localStorage.setItem('jerbi-equipped-outfit',outfit.id);}catch{}renderShop();showToast(`На Джерби теперь надет образ «${outfit.name}».`);});}
-        card.append(art,name,detail,action);list.append(card);
-      });
-    }
+    const studentStateKey='jerbi-student-state-v1';
+    let studentData={level:1,xp:0,achievements:[],favorites:[],deletedLessonIds:[...deletedLessonIds],reviewCards:[],updatedAt:0};
+    try{const local=JSON.parse(localStorage.getItem(studentStateKey)||'null');if(local&&typeof local==='object')studentData={...studentData,...local};}catch{}
+    const demoProgress={level:Math.max(1,Number(studentData.level)||1),xp:Math.max(0,Number(studentData.xp)||0),achievements:new Set(Array.isArray(studentData.achievements)?studentData.achievements:[])};
+    const favoriteIds=new Set(Array.isArray(studentData.favorites)?studentData.favorites:[]);
+    let supabase=null,supabaseSession=null,saveTimer=null,onlyFavorites=false;
+    function collectStudentState(){const {equippedOutfitId:discardedOutfit,...saved}=studentData;return {...saved,level:demoProgress.level,xp:demoProgress.xp,achievements:[...demoProgress.achievements],favorites:[...favoriteIds],deletedLessonIds:[...deletedLessonIds],updatedAt:Number(studentData.updatedAt)||0};}
+    function applyStudentState(state){if(!state||typeof state!=='object')return;studentData={...studentData,...state};demoProgress.level=Math.max(1,Number(state.level)||1);demoProgress.xp=Math.max(0,Number(state.xp)||0);demoProgress.achievements=new Set(Array.isArray(state.achievements)?state.achievements:[]);favoriteIds.clear();(Array.isArray(state.favorites)?state.favorites:[]).forEach(id=>{if(typeof id==='string')favoriteIds.add(id);});deletedLessonIds=new Set(Array.isArray(state.deletedLessonIds)?state.deletedLessonIds.filter(id=>typeof id==='string'):[]);saveDeletedLessonIds();document.querySelectorAll('#materialList [data-delete-id]').forEach(card=>{if(deletedLessonIds.has(card.dataset.deleteId))card.remove();});if(Array.isArray(state.reviewCards))studentData.reviewCards=state.reviewCards;try{localStorage.setItem(supabaseSession?`${studentStateKey}:${supabaseSession.user.id}`:studentStateKey,JSON.stringify(collectStudentState()));}catch{}updateProgress(0);refreshFavoriteButtons();applyMaterialFilters();renderReviewCards();}
+    function saveStudentState(){studentData={...collectStudentState(),updatedAt:Date.now()};try{localStorage.setItem(supabaseSession?`${studentStateKey}:${supabaseSession.user.id}`:studentStateKey,JSON.stringify(studentData));}catch{}if(!supabase||!supabaseSession)return;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{try{const {error}=await supabase.from('student_state').upsert({user_id:supabaseSession.user.id,state:studentData,updated_at:new Date(studentData.updatedAt).toISOString()},{onConflict:'user_id'});if(error)throw error;document.querySelector('#accountStatus').textContent='Сохранено. Прогресс доступен на этом устройстве и телефоне.';}catch(error){document.querySelector('#accountStatus').textContent=`Не удалось синхронизировать: ${error.message}`;}},500);}
     function updateProgress(points){
       demoProgress.xp+=points;while(demoProgress.xp>=300){demoProgress.xp-=300;demoProgress.level++;showToast(`Новый уровень — ${demoProgress.level}!`);}
       document.querySelector('#currentLevel').textContent=`Уровень ${demoProgress.level}`;document.querySelector('#xpLabel').textContent=`${demoProgress.xp} / 300 XP`;document.querySelector('#xpBar').style.width=`${Math.round(demoProgress.xp/3)}%`;
-      document.querySelector('#profileLevel').textContent=demoProgress.level;document.querySelector('#profileXp').textContent=`${demoProgress.xp} XP`;renderShop();
+      document.querySelector('#profileLevel').textContent=demoProgress.level;document.querySelector('#profileXp').textContent=`${demoProgress.xp} XP`;if(points)saveStudentState();
     }
     navButtons.forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
     const fileInput=document.querySelector('#fileInput');
@@ -308,7 +323,9 @@
         knew.addEventListener('click',()=>rateFlashcard(true));repeat.addEventListener('click',()=>rateFlashcard(false));ratings.append(knew,repeat);body.append(back,ratings);
       });
     }
-    function rateFlashcard(knew){if(knew)activeTask.known++;activeTask.index++;if(activeTask.index<activeTask.cards.length)renderFlashcard();else showFlashcardResult();}
+    function rateFlashcard(knew){const card=activeTask.cards[activeTask.index];const id=card.reviewId||`${activeTask.name}:${card.front}`;let queue=Array.isArray(studentData.reviewCards)?studentData.reviewCards:[];if(knew)queue=queue.filter(item=>item.id!==id);else if(!queue.some(item=>item.id===id))queue.push({id,front:card.front,back:card.back});studentData.reviewCards=queue;if(knew)activeTask.known++;saveStudentState();renderReviewCards();activeTask.index++;if(activeTask.index<activeTask.cards.length)renderFlashcard();else showFlashcardResult();}
+    function renderReviewCards(){const item=document.querySelector('#reviewCardsPractice');const queue=Array.isArray(studentData.reviewCards)?studentData.reviewCards:[];item.hidden=!queue.length;document.querySelector('#reviewCardsCount').textContent=`${queue.length} ${queue.length===1?'карточка':queue.length<5?'карточки':'карточек'}`;item.onclick=()=>{if(queue.length)startFlashcardSet('Повторение сложных карточек',queue.map(card=>({...card,reviewId:card.id})));};}
+    renderReviewCards();
     function showFlashcardResult(){
       const body=document.querySelector('#taskBody');body.replaceChildren();const title=document.createElement('h2');title.textContent='Карточки закончились!';
       const score=document.createElement('p');score.className='task-sentence';score.textContent=`«Вспомнил» отмечено: ${activeTask.known} из ${activeTask.cards.length}`;
@@ -356,9 +373,15 @@
       const copy=document.createElement('div');copy.className='material-copy';
       const title=document.createElement('strong');title.textContent=file.name;
       const detail=document.createElement('small');detail.textContent=`Прочитан в браузере · ${text.trim().split(/\s+/).filter(Boolean).length} слов`;
-      copy.append(title,detail);const tag=document.createElement('span');tag.className='tag';tag.textContent='Выбери формат';card.append(icon,copy,tag);card.dataset.lessonGroup=groupId;document.querySelector('#materialList').prepend(card);addDeleteButton(card,{groupId});
+      copy.append(title,detail);const tag=document.createElement('span');tag.className='tag';tag.textContent='Выбери формат';card.append(icon,copy,tag);card.dataset.lessonGroup=groupId;document.querySelector('#materialList').prepend(card);addDeleteButton(card,{groupId});refreshFavoriteButtons();applyMaterialFilters();
       return card;
     }
+    function favoriteIdFor(card){return card.dataset.deleteId||card.dataset.lessonGroup||'';}
+    function addFavoriteButton(card){if(card.querySelector('.favorite-toggle'))return;const id=favoriteIdFor(card);if(!id)return;const button=document.createElement('button');button.type='button';button.className='favorite-toggle';button.setAttribute('aria-label','Добавить в избранное');button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();if(favoriteIds.has(id))favoriteIds.delete(id);else favoriteIds.add(id);saveStudentState();refreshFavoriteButtons();applyMaterialFilters();});card.append(button);}
+    function refreshFavoriteButtons(){document.querySelectorAll('#materialList .material').forEach(card=>{addFavoriteButton(card);const button=card.querySelector('.favorite-toggle');if(!button)return;const selected=favoriteIds.has(favoriteIdFor(card));button.textContent=selected?'★':'☆';button.classList.toggle('selected',selected);button.setAttribute('aria-label',selected?'Убрать из избранного':'Добавить в избранное');});}
+    function applyMaterialFilters(){const query=document.querySelector('#materialSearch').value.trim().toLocaleLowerCase('ru');document.querySelectorAll('#materialList .material').forEach(card=>{const matches=card.textContent.toLocaleLowerCase('ru').includes(query);card.hidden=!(matches&&(!onlyFavorites||favoriteIds.has(favoriteIdFor(card))));});}
+    document.querySelector('#materialSearch').addEventListener('input',applyMaterialFilters);
+    document.querySelector('#favoritesFilter').addEventListener('click',event=>{onlyFavorites=!onlyFavorites;event.currentTarget.classList.toggle('active',onlyFavorites);event.currentTarget.textContent=onlyFavorites?'★ Все материалы':'☆ Избранное';applyMaterialFilters();});
     function startTask(name,questions,source='file'){
       if(!questions.length){showToast('Не удалось найти в файле достаточно текста для задания. Проверь, что PDF не состоит только из сканов.');return;}
       activeTask={name,questions,index:0,score:0,answered:false,source};document.querySelector('#taskTitle').textContent=name;document.querySelector('#taskOverlay').classList.add('open');renderQuestion();
@@ -374,6 +397,7 @@
       options.forEach(option=>{const button=document.createElement('button');button.className='task-choice';button.textContent=option;button.addEventListener('click',()=>answerQuestion(button,option===question.answer));choices.append(button);});
       const feedback=document.createElement('div');feedback.className='task-feedback';feedback.id='taskFeedback';
       body.append(instruction,sentence,choices,feedback);
+      if(question.hint){const hintButton=document.createElement('button');hintButton.type='button';hintButton.className='text-btn';hintButton.textContent='💡 Подсказка';hintButton.addEventListener('click',()=>{hintButton.textContent=`💡 ${question.hint}`;hintButton.disabled=true;});body.insertBefore(hintButton,choices);}
     }
     function answerQuestion(button,isCorrect){
       if(activeTask.answered)return;activeTask.answered=true;if(isCorrect)activeTask.score++;
@@ -388,12 +412,12 @@
     function showTaskResult(){
       if(activeTask.source!=='flashcards'){
         updateProgress(activeTask.score*10);
-        if(activeTask.name==='Мини-тест'&&activeTask.score===activeTask.questions.length){demoProgress.achievements.add('perfectMini');showToast('Достижение получено: «Первый идеальный тест»! Новый образ ждёт в магазине.');renderShop();}
+        if(activeTask.name==='Мини-тест'&&activeTask.score===activeTask.questions.length){demoProgress.achievements.add('perfectMini');showToast('Достижение получено: «Первый идеальный тест»!');}
       }
       const body=document.querySelector('#taskBody');body.replaceChildren();const title=document.createElement('h2');title.textContent='Задание завершено!';const score=document.createElement('p');score.className='task-sentence';score.textContent=`Правильных ответов: ${activeTask.score} из ${activeTask.questions.length}`;const info=document.createElement('p');
       if(activeTask.source==='ai')info.textContent=`Вопросы составлены Groq по файлу. За правильные ответы получено ${activeTask.score*10} XP; проверь, что формулировки подходят.`;
       else if(activeTask.source==='file')info.textContent=`Набор создан автоматически из файла. За правильные ответы получено ${activeTask.score*10} XP; формулировки стоит проверить.`;
-      else if(activeTask.name==='Мини-тест'&&activeTask.score===activeTask.questions.length)info.textContent='Достижение «Первый идеальный тест» открыто! Новый образ Джерби уже доступен в магазине.';
+      else if(activeTask.name==='Мини-тест'&&activeTask.score===activeTask.questions.length)info.textContent='Достижение «Первый идеальный тест» открыто! Отличная работа!';
       else info.textContent='За правильные ответы начислено 10 XP за каждый. Пройди мини-тест на 3 из 3, чтобы открыть новый образ Джерби.';
       const close=document.createElement('button');close.className='add-button task-next';close.textContent='Готово';close.addEventListener('click',()=>document.querySelector('#taskOverlay').classList.remove('open'));body.append(title,score,info,close);
     }
@@ -411,7 +435,7 @@
       const icon=document.createElement('div');icon.className='doc-icon';icon.textContent='🗂️';
       const copy=document.createElement('div');copy.className='practice-copy';const title=document.createElement('strong');title.textContent=`Карточная игра: ${name}`;const detail=document.createElement('small');detail.textContent=`${cards.length} карточек · составлено Groq по файлу`;copy.append(title,detail);
       const arrow=document.createElement('span');arrow.textContent='→';task.append(icon,copy,arrow);
-      const open=()=>startFlashcardSet(`Карточная игра: ${name}`,cards);task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.target.closest('.delete-item'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+      const identifiedCards=cards.map((card,index)=>({...card,reviewId:`${groupId}:${index}`}));const open=()=>startFlashcardSet(`Карточная игра: ${name}`,identifiedCards);task.addEventListener('click',open);task.addEventListener('keydown',event=>{if(event.target.closest('.delete-item'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
       document.querySelector('#practiceList').prepend(task);addDeleteButton(task,{groupId});return task;
     }
     let currentStudyFormat='quiz';
@@ -421,13 +445,13 @@
       const retryButton=document.querySelector('#retryStudySet');retryButton.disabled=true;retryButton.hidden=true;
       const formatLabel=format==='flashcards'?'до 10 карточек':'8–10 вопросов';document.querySelector('#generatedTaskNote').textContent=`Groq читает файл и готовит ${formatLabel} по «${currentMaterialName}»…`;
       try{
-        const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000),format})});
+        const response=await fetch('/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json',...(supabaseSession?.access_token?{Authorization:`Bearer ${supabaseSession.access_token}`}:{})},body:JSON.stringify({file_name:currentMaterialName,text:currentMaterialText.slice(0,20000),format,count:Number(document.querySelector('#studyLength').value),difficulty:document.querySelector('#studyDifficulty').value})});
         const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось подготовить задание.');
         if(format==='flashcards'){
           const cards=data.flashcards;addAiFlashcardCard(currentMaterialName,cards,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Карточки готовы · ${cards.length}`;}
           document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${cards.length} карточек.`;showPage('practice');startFlashcardSet(`Карточная игра: ${currentMaterialName}`,cards);
         }else{
-          const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation}));
+          const questions=data.questions.map(item=>({instruction:'Выбери правильный ответ:',prompt:item.question,choices:item.choices,answer:item.choices[item.correct_index],explanation:item.explanation,hint:item.hint}));
           addAiQuizCard(currentMaterialName,questions,groupId);if(materialCard){const tag=materialCard.querySelector('.tag');if(tag)tag.textContent=`Тест готов · ${questions.length} вопросов`;}
           document.querySelector('#generatedTaskNote').textContent=`По файлу «${currentMaterialName}» Groq подготовил ${questions.length} вопросов.`;showPage('practice');startTask(`Мини-тест: ${currentMaterialName}`,questions,'ai');
         }
@@ -458,11 +482,26 @@
     document.querySelector('#closeTutor').addEventListener('click',()=>overlay.classList.remove('open'));
     overlay.addEventListener('click',event=>{if(event.target===overlay)overlay.classList.remove('open')});
     document.addEventListener('keydown',event=>{if(event.key==='Escape')overlay.classList.remove('open')});
+    let jerbiVoiceEnabled=true;
+    try{jerbiVoiceEnabled=localStorage.getItem('jerbi-voice-enabled')!=='false';}catch{}
+    let activeSpeech=null;
+    function setJerbiSpeaking(active){window.jerbiIsSpeaking=Boolean(active);document.querySelectorAll('#homeMouse3d,.tutor-head .mascot-small').forEach(item=>item.classList.toggle('speaking',Boolean(active)));}
+    function updateVoiceButton(){const button=document.querySelector('#voiceToggle');button.classList.toggle('active',jerbiVoiceEnabled);button.textContent=jerbiVoiceEnabled?'🔊':'🔇';button.setAttribute('aria-pressed',String(jerbiVoiceEnabled));button.setAttribute('aria-label',jerbiVoiceEnabled?'Выключить голос Джерби':'Включить голос Джерби');button.title=jerbiVoiceEnabled?'Голос включён':'Голос выключен';}
+    document.querySelector('#voiceToggle').addEventListener('click',()=>{jerbiVoiceEnabled=!jerbiVoiceEnabled;try{localStorage.setItem('jerbi-voice-enabled',String(jerbiVoiceEnabled));}catch{}if(!jerbiVoiceEnabled&&window.speechSynthesis)window.speechSynthesis.cancel();setJerbiSpeaking(false);updateVoiceButton();});
+    function speakJerbi(text){const clean=text.replace(/https?:\/\/\S+/g,'').replace(/[#*_`]/g,' ').trim().slice(0,1200);const homeBubble=document.querySelector('#homeSpeechBubble');if(homeBubble)homeBubble.textContent=clean.length>118?`${clean.slice(0,115)}…`:clean;if(!jerbiVoiceEnabled||!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(clean);utterance.lang='ru-RU';utterance.rate=0.96;utterance.pitch=1.04;const russianVoice=window.speechSynthesis.getVoices().find(voice=>voice.lang.toLowerCase().startsWith('ru'));if(russianVoice)utterance.voice=russianVoice;utterance.onstart=()=>setJerbiSpeaking(true);utterance.onboundary=()=>{window.jerbiSpeechPulseUntil=performance.now()+140;};utterance.onend=()=>setJerbiSpeaking(false);utterance.onerror=()=>setJerbiSpeaking(false);activeSpeech=utterance;window.speechSynthesis.speak(utterance);}
+    updateVoiceButton();
     async function updateAiStatus(){
       const status=document.querySelector('#aiConnection');if(location.protocol==='file:'){status.textContent='Открой start-local.bat, чтобы подключиться';return;}
       try{const response=await fetch('/api/health');const data=await response.json();status.textContent=data.configured?`Groq подключён · ${data.model}`:'Сервер готов · добавь ключ Groq';}
       catch{status.textContent='Сервер не запущен';}
     }
+    function accountMessage(message){document.querySelector('#accountStatus').textContent=message;}
+    function showAccountSession(session){supabaseSession=session;const signedIn=Boolean(session);document.querySelector('#accountEmail').disabled=signedIn;document.querySelector('#accountPassword').hidden=signedIn;document.querySelector('#accountSignIn').hidden=signedIn;document.querySelector('#accountSignUp').hidden=signedIn;document.querySelector('#accountSignOut').hidden=!signedIn;if(signedIn){accountMessage(`Вошли как ${session.user.email}. Загружаю прогресс…`);syncStudentState();}else accountMessage('Войди на телефоне и компьютере в один аккаунт для синхронизации.');}
+    async function syncStudentState(){if(!supabase||!supabaseSession)return;try{const userId=supabaseSession.user.id;const userKey=`${studentStateKey}:${userId}`;const {data,error}=await supabase.from('student_state').select('state,updated_at').eq('user_id',userId).maybeSingle();if(error)throw error;let localState=null;try{localState=JSON.parse(localStorage.getItem(userKey)||'null');}catch{}if(!localState){let firstOwner=null;try{firstOwner=localStorage.getItem(`${studentStateKey}:first-owner`);}catch{}if(!firstOwner){try{localState=JSON.parse(localStorage.getItem(studentStateKey)||'null');localStorage.setItem(`${studentStateKey}:first-owner`,userId);}catch{}}if(!localState){localState={level:1,xp:0,achievements:[],favorites:[],deletedLessonIds:[],reviewCards:[],updatedAt:0};applyStudentState(localState);}}if(localState)applyStudentState(localState);const local=collectStudentState();if(data?.state){const cloudTime=Date.parse(data.updated_at)||Number(data.state.updatedAt)||0;if(cloudTime>(Number(local.updatedAt)||0))applyStudentState(data.state);else if(cloudTime<(Number(local.updatedAt)||0))saveStudentState();}else saveStudentState();accountMessage(`Вошли как ${supabaseSession.user.email}. Прогресс синхронизирован.`);}catch(error){accountMessage(`Не удалось загрузить прогресс: ${error.message}`);}}
+    async function initAccount(){try{const configResponse=await fetch('/api/config');const config=await configResponse.json();if(!config.authConfigured){accountMessage('Синхронизация ещё не подключена. Нужно настроить хранилище на сервере.');return;}const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');supabase=createClient(config.supabaseUrl,config.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data:{session}}=await supabase.auth.getSession();showAccountSession(session);supabase.auth.onAuthStateChange((_event,nextSession)=>{window.setTimeout(()=>showAccountSession(nextSession),0);});window.setInterval(()=>{if(document.visibilityState==='visible'&&supabaseSession)syncStudentState();},45000);}catch(error){accountMessage(`Не удалось подключить вход: ${error.message}`);}}
+    document.querySelector('#accountForm').addEventListener('submit',async event=>{event.preventDefault();if(!supabase){accountMessage('Синхронизация ещё не настроена на сервере.');return;}const email=document.querySelector('#accountEmail').value.trim();const password=document.querySelector('#accountPassword').value;try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;accountMessage('Вход выполнен. Загружаю прогресс…');}catch(error){accountMessage(error.message==='Invalid login credentials'?'Не подошли почта или пароль. Создай аккаунт или проверь данные.':error.message);}});
+    document.querySelector('#accountSignUp').addEventListener('click',async()=>{if(!supabase){accountMessage('Синхронизация ещё не настроена на сервере.');return;}const email=document.querySelector('#accountEmail').value.trim();const password=document.querySelector('#accountPassword').value;if(!email||password.length<8){accountMessage('Введи почту и пароль длиной не меньше 8 символов.');return;}try{const {data,error}=await supabase.auth.signUp({email,password});if(error)throw error;if(data.session)showAccountSession(data.session);else accountMessage('Аккаунт создан. Проверь почту и подтверди адрес, затем войди.');}catch(error){accountMessage(error.message);}});
+    document.querySelector('#accountSignOut').addEventListener('click',async()=>{if(supabase)await supabase.auth.signOut();});
     async function sendMessage(text){
       const clean=text.trim();if(!clean)return;
       const chat=document.querySelector('#chat');const userBubble=document.createElement('div');userBubble.className='bubble user';userBubble.textContent=clean;chat.append(userBubble);
@@ -470,9 +509,9 @@
       const input=document.querySelector('#chatInput');const sendButton=document.querySelector('#chatForm button');input.disabled=true;sendButton.disabled=true;
       const includeMaterial=document.querySelector('#useMaterialContext').checked&&currentMaterialText;
       try{
-        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:clean,history:chatHistory.slice(-10),material_text:includeMaterial?currentMaterialText:''})});
+        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',...(supabaseSession?.access_token?{Authorization:`Bearer ${supabaseSession.access_token}`}:{})},body:JSON.stringify({message:clean,history:chatHistory.slice(-10),material_text:includeMaterial?currentMaterialText:''})});
         const data=await response.json();if(!response.ok)throw new Error(data.error||'Наставник не смог ответить.');
-        pending.textContent=data.text;chatHistory.push({role:'user',content:clean},{role:'assistant',content:data.text});
+        pending.textContent=data.text;speakJerbi(data.text);chatHistory.push({role:'user',content:clean},{role:'assistant',content:data.text});
       }catch(error){pending.textContent=error.message||'Не удалось связаться с сервером. Запусти backend/start-local.bat и открой адрес сервера.';}
       finally{input.disabled=false;sendButton.disabled=false;input.focus();chat.scrollTop=chat.scrollHeight;}
     }
@@ -481,16 +520,16 @@
     function enterApp(){document.querySelector('#introScreen').classList.add('closed');}
     document.querySelector('#enterFromOwl').addEventListener('click',enterApp);
     const owlGreetings=[
-      {text:'Привет! Я Джерби, твой мышонок-наставник. Начнём учиться?',image:'assets/jerbi-teacher.jpg'},
-      {text:'Рад тебя видеть! Что сегодня будем изучать?',image:'assets/jerbi-happy.jpg'},
-      {text:'Хм, какую тему исследуем сегодня?',image:'assets/jerbi-thinking.jpg'},
-      {text:'Откроем книгу и узнаем что-нибудь новое?',image:'assets/jerbi-reading.jpg'}
+      'Привет! Я Джерби, твой мышонок-наставник. Начнём учиться?',
+      'Рад тебя видеть! Что сегодня будем изучать?',
+      'Хм, какую тему исследуем сегодня?',
+      'Откроем книгу и узнаем что-нибудь новое?'
     ];
     let greetingIndex=0;
-    window.setInterval(()=>{const intro=document.querySelector('#introScreen');const bubble=document.querySelector('#introTitle');const character=document.querySelector('#introCharacter');if(!intro.classList.contains('closed')){bubble.style.opacity='0';bubble.style.transform='translateY(3px)';character.style.opacity='0.45';window.setTimeout(()=>{greetingIndex=(greetingIndex+1)%owlGreetings.length;bubble.textContent=owlGreetings[greetingIndex].text;character.src=owlGreetings[greetingIndex].image;bubble.style.opacity='1';bubble.style.transform='translateY(0)';character.style.opacity='1';},260);}},6500);
+    window.setInterval(()=>{const intro=document.querySelector('#introScreen');const bubble=document.querySelector('#introTitle');if(!intro.classList.contains('closed')){bubble.style.opacity='0';bubble.style.transform='translateY(3px)';window.setTimeout(()=>{greetingIndex=(greetingIndex+1)%owlGreetings.length;bubble.textContent=owlGreetings[greetingIndex];bubble.style.opacity='1';bubble.style.transform='translateY(0)';},260);}},6500);
     updateAiStatus();
+    initAccount();
     updateProgress(0);
-    renderShop();
   </script>
   <script type="module">
     import * as THREE from 'three';
@@ -520,6 +559,8 @@
       const fur = new THREE.MeshStandardMaterial({ color: 0xf2c6a7, roughness: 0.78 });
       const cream = new THREE.MeshStandardMaterial({ color: 0xffe8d2, roughness: 0.82 });
       const innerEar = new THREE.MeshStandardMaterial({ color: 0xe99b91, roughness: 0.8 });
+      const mouthMat = new THREE.MeshStandardMaterial({ color: 0x59313d, roughness: 0.48 });
+      const tongueMat = new THREE.MeshStandardMaterial({ color: 0xe98591, roughness: 0.56 });
       const darkFur = new THREE.MeshStandardMaterial({ color: 0x563b4f, roughness: 0.72 });
       const capeMat = new THREE.MeshStandardMaterial({ color: 0x49334d, roughness: 0.68, side: THREE.DoubleSide });
       const gold = new THREE.MeshStandardMaterial({ color: 0xf4bd62, metalness: 0.28, roughness: 0.42 });
@@ -646,7 +687,16 @@
         new THREE.Vector3(-0.08, -0.29, 0.58), new THREE.Vector3(0, -0.33, 0.6),
         new THREE.Vector3(0.08, -0.29, 0.58)
       ]);
-      head.add(new THREE.Mesh(new THREE.TubeGeometry(smile, 12, 0.012, 6, false), eyeDark));
+      const smileLine = new THREE.Mesh(new THREE.TubeGeometry(smile, 12, 0.012, 6, false), eyeDark);
+      head.add(smileLine);
+      const mouth = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mouthMat);
+      mouth.position.set(0, -0.292, 0.596);
+      mouth.scale.set(0.075, 0.003, 0.022);
+      head.add(mouth);
+      const tongue = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), tongueMat);
+      tongue.position.set(0, -0.322, 0.613);
+      tongue.scale.set(0.035, 0.002, 0.008);
+      head.add(tongue);
 
       for (const side of [-1, 1]) {
         const footToe = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 10), fur);
@@ -678,15 +728,25 @@
       let ready = false;
       function animate() {
         requestAnimationFrame(animate);
+        const introClosed = container.closest('#introScreen')?.classList.contains('closed');
+        const inactivePage = container.closest('.page') && !container.closest('.page').classList.contains('active');
+        const closedOverlay = container.closest('.overlay') && !container.closest('.overlay').classList.contains('open');
+        if (document.hidden || introClosed || inactivePage || closedOverlay || !container.clientWidth || !container.clientHeight) return;
         const time = clock.getElapsedTime();
         root.position.y = reduceMotion ? 0 : Math.sin(time * 1.7) * 0.035;
         root.rotation.z = reduceMotion ? 0 : Math.sin(time * 0.75) * 0.018;
         head.rotation.y += ((reduceMotion ? 0 : desiredLookX + Math.sin(time * 0.55) * 0.025) - head.rotation.y) * 0.035;
-        head.rotation.x += ((reduceMotion ? 0 : desiredLookY) - head.rotation.x) * 0.035;
+        const isSpeaking = !reduceMotion && Boolean(window.jerbiIsSpeaking);
+        const wordPulse = isSpeaking && performance.now() < (window.jerbiSpeechPulseUntil || 0);
+        const mouthBeat = isSpeaking ? 0.014 + Math.abs(Math.sin(time * 8.5)) * 0.052 + (wordPulse ? 0.045 : 0) : 0.003;
+        mouth.scale.y += (mouthBeat - mouth.scale.y) * 0.3;
+        tongue.scale.y += ((isSpeaking ? mouthBeat * 0.45 : 0.002) - tongue.scale.y) * 0.25;
+        smileLine.visible = !isSpeaking;
+        head.rotation.x += (((reduceMotion ? 0 : desiredLookY) + (isSpeaking ? Math.sin(time * 7) * 0.025 : 0)) - head.rotation.x) * 0.06;
         earGroups[0].rotation.z = -0.22 + (reduceMotion ? 0 : Math.sin(time * 1.3) * 0.025);
         earGroups[1].rotation.z = 0.22 + (reduceMotion ? 0 : Math.sin(time * 1.3 + 0.5) * 0.025);
         tailGroup.rotation.z = reduceMotion ? 0 : Math.sin(time * 2) * 0.09;
-        arms[1].rotation.z = reduceMotion ? 0 : 0.08 + Math.sin(time * 1.5) * 0.045;
+        arms[1].rotation.z = reduceMotion ? 0 : isSpeaking ? 0.12 + Math.sin(time * 7) * 0.13 : 0.08 + Math.sin(time * 1.5) * 0.045;
         if (!reduceMotion && time >= blinkAt && blinkStart < 0) blinkStart = time;
         if (blinkStart >= 0) {
           const amount = Math.min(1, (time - blinkStart) / 0.12);
@@ -708,9 +768,11 @@
     }
 
     try {
+      createJerbi(document.querySelector('#introMouse3d'), document.querySelector('#enterFromOwl'));
+      createJerbi(document.querySelector('#homeMouse3d .three-avatar'), document.querySelector('#homeMouse3d'));
       createJerbi(document.querySelector('#tutorMouse3d'), document.querySelector('.tutor-head .mascot-small'));
     } catch (error) {
-      console.warn('3D mascot unavailable; showing the illustration instead.');
+      console.warn('3D mascot unavailable.');
     }
   </script>
 </body>
