@@ -454,7 +454,7 @@
       }
       if(extension==='xlsx'||extension==='ods'){
       if(extension==='ods')return [...new DOMParser().parseFromString(files['content.xml']||'','application/xml').getElementsByTagName('*')].filter(node=>['p','h'].includes(node.localName)).map(node=>node.textContent).join('\n');
-        const shared=files['xl/sharedStrings.xml']? [...new DOMParser().parseFromString(files['xl/sharedStrings.xml'],'application/xml').getElementsByTagName('*')].filter(n=>n.localName==='si').map(si=>[...si.getElementsByTagName('*')].filter(n=>n.localName==='t').map(n=>n.textContent||'').join(''))):[];
+        const shared=files['xl/sharedStrings.xml']? [...new DOMParser().parseFromString(files['xl/sharedStrings.xml'],'application/xml').getElementsByTagName('*')].filter(n=>n.localName==='si').map(si=>[...si.getElementsByTagName('*')].filter(n=>n.localName==='t').map(n=>n.textContent||'').join('')):[];
         const sheets=Object.keys(files).filter(name=>/^xl\/worksheets\/sheet\d+\.xml$/i.test(name)).sort((a,b)=>Number(a.match(/sheet(\d+)/i)?.[1])-Number(b.match(/sheet(\d+)/i)?.[1]));
         return sheets.map((name,index)=>{const doc=new DOMParser().parseFromString(files[name],'application/xml');const rows=[...doc.getElementsByTagName('*')].filter(n=>n.localName==='row');return `Лист ${index+1}:\n`+rows.map(row=>[...row.getElementsByTagName('*')].filter(n=>n.localName==='c').map(cell=>{const value=[...cell.getElementsByTagName('*')].find(n=>n.localName==='v')?.textContent||[...cell.getElementsByTagName('*')].filter(n=>n.localName==='t').map(n=>n.textContent).join('');return cell.getAttribute('t')==='s'?(shared[Number(value)]||''):value;}).join('\t')).join('\n');}).join('\n\n');
       }
