@@ -133,11 +133,11 @@
     @media(max-width:760px){.shell{padding:12px 14px 110px}.topbar{margin-bottom:17px;padding:10px 12px;border-radius:17px}.brand-logo{width:116px;height:38px}.profile{width:39px;height:39px}.hero{min-height:390px;padding:24px 22px 20px;border-radius:23px}.hero h1{font-size:31px}.hero:after{width:240px;height:240px;right:-110px;top:-110px}.progress-card{padding:17px}.section-head h2{font-size:20px}.bottom-nav{bottom:calc(9px + env(safe-area-inset-bottom));width:calc(100% - 20px);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-radius:18px}.bottom-nav .nav-btn{flex-direction:column;gap:2px;padding:7px 3px;font-size:10px}.bottom-nav .nav-btn span:first-child{font-size:18px}.tutor-fab{right:15px;bottom:84px}.toast{bottom:83px}.practice-card{padding:13px}.material{padding:13px}.grid{grid-template-columns:1fr}.feature{min-height:74px}}
     @media(min-width:761px){.bottom-nav .nav-btn{min-height:45px}.hero{min-height:290px}.hero .mascot svg{width:165px;height:180px}}
     @media(prefers-reduced-motion:reduce){.hero:after{display:none}}
-    .intro-card{width:min(460px,100%)}.intro-screen{background:radial-gradient(circle at 50% 28%,#fff 0,#f2edff 58%,#e6dcfb 100%)}
-    .intro-owl-button{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;transition:transform .2s ease,filter .2s ease}.intro-owl-button .three-avatar{pointer-events:none}.intro-owl-button:hover{transform:translateY(-5px);filter:drop-shadow(0 12px 15px #4b32903b)}
-    .intro-options{display:grid;gap:11px;width:min(370px,100%);margin:0 auto}.intro-options[hidden]{display:none}.intro-options p{margin:7px 0 4px;color:#4b386d;font-weight:750}.intro-google,.intro-guest{min-height:48px;border-radius:14px;font-weight:800}.intro-google{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(110deg,#6842ce,#8c5cdb);color:white;box-shadow:0 9px 20px #6842ce38}.intro-google span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#55408a;font-weight:900}.intro-guest{border:1px solid #ded3f2;background:#fff;color:#58399e}.intro-options small{color:#7a7089;line-height:1.5}.intro-auth-status{min-height:20px;color:#6b3f9b;font-size:13px}.intro-options button:disabled{opacity:.65;cursor:wait}
-    .intro-card.choosing .intro-owl-button{display:none}
-    @media(max-width:760px){.intro-options{gap:9px}.intro-card.choosing .intro-owl-button{width:112px;height:115px;margin-bottom:-4px}.intro-options p{margin-top:3px}}
+    .intro-card{width:min(460px,100%);border:0;background:transparent}.intro-screen{background:radial-gradient(circle at 50% 28%,#fff 0,#f2edff 58%,#e6dcfb 100%)}
+    .intro-welcome-summary{display:block;list-style:none;cursor:pointer;touch-action:manipulation}.intro-welcome-summary::-webkit-details-marker{display:none}.intro-card[open]>.intro-welcome-summary{display:none}.intro-card:not([open])>.intro-options{display:none}
+    .intro-owl-button{position:relative;z-index:2;pointer-events:none;transition:transform .2s ease,filter .2s ease}.intro-owl-button .three-avatar{pointer-events:none}
+    .intro-options{display:grid;gap:11px;width:min(370px,100%);margin:0 auto}.intro-options p{margin:7px 0 4px;color:#4b386d;font-weight:750}.intro-google,.intro-guest{min-height:48px;border-radius:14px;font-weight:800}.intro-google{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(110deg,#6842ce,#8c5cdb);color:white;box-shadow:0 9px 20px #6842ce38}.intro-google span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#55408a;font-weight:900}.intro-guest{border:1px solid #ded3f2;background:#fff;color:#58399e}.intro-options small{color:#7a7089;line-height:1.5}.intro-auth-status{min-height:20px;color:#6b3f9b;font-size:13px}.intro-options button:disabled{opacity:.65;cursor:wait}
+    @media(max-width:760px){.intro-options{gap:9px}.intro-options p{margin-top:3px}}
   </style>
 </head>
 <body>
@@ -166,17 +166,19 @@
     </symbol>
   </svg>
   <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
-    <div class="intro-card">
-      <div class="speech-bubble" id="introTitle">Привет! Я Джерби, твой мышонок-наставник. Начнём учиться?</div>
-      <button class="intro-owl-button" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы начать обучение"><div class="three-avatar" id="introMouse3d" aria-hidden="true"></div></button>
-      <div class="intro-options" id="introOptions" hidden>
+    <details class="intro-card" id="introCard">
+      <summary class="intro-welcome-summary" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы продолжить">
+        <div class="speech-bubble" id="introTitle">Привет! Я Джерби. Нажми на меня, и начнём учиться!</div>
+        <div class="intro-owl-button" aria-hidden="true"><div class="three-avatar" id="introMouse3d"></div></div>
+      </summary>
+      <div class="intro-options" id="introOptions">
         <p>Как хочешь сохранять свой прогресс?</p>
         <button class="intro-google" id="introGoogleLogin" type="button"><span aria-hidden="true">G</span> Войти через Google</button>
         <button class="intro-guest" id="continueAsGuest" type="button">Продолжить как гость</button>
         <small>Гостевой прогресс сохраняется на этом устройстве. Аккаунт можно подключить позже в профиле.</small>
         <div class="intro-auth-status" id="introAuthStatus" role="status" aria-live="polite"></div>
       </div>
-    </div>
+    </details>
   </section>
   <div class="shell">
     <header class="topbar">
@@ -689,8 +691,8 @@
     document.querySelector('#chatForm').addEventListener('submit',event=>{event.preventDefault();const input=document.querySelector('#chatInput');const message=input.value;input.value='';sendMessage(message)});
     document.querySelectorAll('.suggestion').forEach(button=>button.addEventListener('click',()=>sendMessage(button.textContent)));
     function enterApp(){document.querySelector('#introScreen').classList.add('closed');}
-    function showIntroChoices(event){event?.preventDefault();const options=document.querySelector('#introOptions');if(!options.hidden)return;options.hidden=false;document.querySelector('#introTitle').textContent='Выбери, как войти в приложение';document.querySelector('.intro-card').classList.add('choosing');document.querySelector('#continueAsGuest').focus();}
-    const enterFromOwl=document.querySelector('#enterFromOwl');enterFromOwl.addEventListener('click',showIntroChoices);enterFromOwl.addEventListener('pointerup',event=>{if(event.pointerType==='touch')showIntroChoices(event);});
+    function showIntroChoices(){if(document.querySelector('#introCard').open)return;document.querySelector('#introTitle').textContent='Отлично! Выбери, как войти в приложение.';}
+    const enterFromOwl=document.querySelector('#enterFromOwl');enterFromOwl.addEventListener('click',showIntroChoices);
     document.querySelector('#continueAsGuest').addEventListener('click',()=>{try{localStorage.setItem('jerbi-onboarding-done','guest');}catch{}enterApp();});
     function owlGreetings(){const name=String(studentData.nickname||'').trim();return name?[`Привет, ${name}! Я Джерби, твой мышонок-наставник. Начнём учиться?`,`Рад тебя видеть, ${name}! Что сегодня будем изучать?`,`${name}, какую тему исследуем сегодня?`,`Откроем книгу и узнаем что-нибудь новое, ${name}?`]:['Привет! Я Джерби. Загляни в профиль и скажи, как тебя называть!','Хм, какую тему исследуем сегодня?','Откроем книгу и узнаем что-нибудь новое?','Добавь имя в профиле, и я буду здороваться лично!'];}
     let greetingIndex=0;
@@ -699,7 +701,7 @@
     function showNextMotivation(){motivationIndex=(motivationIndex+1)%motivationPhrases.length;document.querySelector('#motivationText').textContent=motivationPhrases[motivationIndex];}
     document.querySelector('#nextMotivation').addEventListener('click',showNextMotivation);
     window.setInterval(showNextMotivation,10000);
-    window.setInterval(()=>{const intro=document.querySelector('#introScreen');const bubble=document.querySelector('#introTitle');if(!intro.classList.contains('closed')&&document.querySelector('#introOptions').hidden){bubble.style.opacity='0';bubble.style.transform='translateY(3px)';window.setTimeout(()=>{const greetings=owlGreetings();greetingIndex=(greetingIndex+1)%greetings.length;bubble.textContent=greetings[greetingIndex];bubble.style.opacity='1';bubble.style.transform='translateY(0)';},260);}},6500);
+    window.setInterval(()=>{const intro=document.querySelector('#introScreen');const bubble=document.querySelector('#introTitle');if(!intro.classList.contains('closed')&&!document.querySelector('#introCard').open){bubble.style.opacity='0';bubble.style.transform='translateY(3px)';window.setTimeout(()=>{const greetings=owlGreetings();greetingIndex=(greetingIndex+1)%greetings.length;bubble.textContent=greetings[greetingIndex];bubble.style.opacity='1';bubble.style.transform='translateY(0)';},260);}},6500);
     try{if(localStorage.getItem('jerbi-onboarding-done')==='guest')enterApp();}catch{}
     updateAiStatus();
     initAccount();
