@@ -15,7 +15,7 @@ const TEXT_LIMIT = 20_000;
 const rateLimits = new Map();
 const SITE_PASSWORD = process.env.SITE_PASSWORD || '';
 const supabaseUrl = () => (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const supabaseAnonKey = () => process.env.SUPABASE_ANON_KEY || '';
+const supabaseAnonKey = () => process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || '';
 const supabaseConfigured = () => Boolean(supabaseUrl() && supabaseAnonKey());
 
 async function loadLocalEnv() {
@@ -373,6 +373,6 @@ const server = http.createServer((request, response) => {
 server.listen(PORT, HOST, () => {
   console.log(`Jerbi запущено: http://${HOST}:${PORT}`);
   console.log(`AI-подключение: ${process.env.GROQ_API_KEY ? 'ключ Groq настроен' : 'добавь GROQ_API_KEY в backend/.env'}`);
-  console.log(`Синхронизация: ${supabaseConfigured() ? 'Supabase настроен' : 'добавь SUPABASE_URL и SUPABASE_ANON_KEY'}`);
+  console.log(`Синхронизация: ${supabaseConfigured() ? 'Supabase настроен' : 'добавь SUPABASE_URL и SUPABASE_ANON_KEY (или SUPABASE_PUBLISHABLE_KEY)'}`);
   console.log('Сервер доступен только на этом компьютере. Нажми Ctrl+C для остановки.');
 });
