@@ -136,7 +136,7 @@
     .intro-card{width:min(460px,100%);border:0;background:transparent}.intro-screen{background:radial-gradient(circle at 50% 28%,#fff 0,#f2edff 58%,#e6dcfb 100%)}
     .intro-welcome-summary{display:block;list-style:none;cursor:pointer;touch-action:manipulation}.intro-welcome-summary::-webkit-details-marker{display:none}.intro-card[open]>.intro-welcome-summary{display:none}.intro-card:not([open])>.intro-options{display:none}
     .intro-owl-button{position:relative;z-index:2;pointer-events:none;transition:transform .2s ease,filter .2s ease}.intro-owl-button .three-avatar{pointer-events:none}
-    .intro-options{display:grid;gap:11px;width:min(370px,100%);margin:0 auto}.intro-options p{margin:7px 0 4px;color:#4b386d;font-weight:750}.intro-google,.intro-guest{min-height:48px;border-radius:14px;font-weight:800}.intro-google{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(110deg,#6842ce,#8c5cdb);color:white;box-shadow:0 9px 20px #6842ce38}.intro-google span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#55408a;font-weight:900}.intro-guest{border:1px solid #ded3f2;background:#fff;color:#58399e}.intro-options small{color:#7a7089;line-height:1.5}.intro-auth-status{min-height:20px;color:#6b3f9b;font-size:13px}.intro-options button:disabled{opacity:.65;cursor:wait}
+    .intro-options{position:relative;z-index:5;display:grid;gap:11px;width:min(370px,100%);margin:0 auto;pointer-events:auto}.intro-options p{margin:7px 0 4px;color:#4b386d;font-weight:750}.intro-google,.intro-guest{position:relative;z-index:6;min-height:48px;border-radius:14px;font-weight:800;pointer-events:auto}.intro-google{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(110deg,#6842ce,#8c5cdb);color:white;box-shadow:0 9px 20px #6842ce38}.intro-google span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#55408a;font-weight:900}.intro-guest{border:1px solid #ded3f2;background:#fff;color:#58399e}.intro-options small{color:#7a7089;line-height:1.5}.intro-auth-status{min-height:20px;color:#6b3f9b;font-size:13px}.intro-options button:disabled{opacity:.65;cursor:wait}
     @media(max-width:760px){.intro-options{gap:9px}.intro-options p{margin-top:3px}}
   </style>
 </head>
@@ -673,7 +673,6 @@
     async function initAccount(){try{const configResponse=await fetch('/api/config');const config=await configResponse.json();if(!config.authConfigured){accountMessage('Синхронизация ещё не подключена. Нужно настроить хранилище на сервере.');return;}const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');supabase=createClient(config.supabaseUrl,config.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data:{session}}=await supabase.auth.getSession();showAccountSession(session);supabase.auth.onAuthStateChange((_event,nextSession)=>{window.setTimeout(()=>showAccountSession(nextSession),0);});window.setInterval(()=>{if(document.visibilityState==='visible'&&supabaseSession)syncStudentState();},45000);}catch(error){accountMessage(`Не удалось подключить вход: ${error.message}`);}}
     async function beginGoogleLogin(button,statusNode){if(!supabase){const message='Вход через Google пока не настроен на сервере. Можно продолжить как гость и подключить аккаунт позже.';statusNode.textContent=message;if(statusNode.id==='accountStatus')accountMessage(message);return;}button.disabled=true;statusNode.textContent='Открываю безопасный вход Google…';try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin,queryParams:{prompt:'select_account'}}});if(error)throw error;}catch(error){button.disabled=false;statusNode.textContent=`Не удалось начать вход: ${error.message}`;}}
     document.querySelector('#googleLogin').addEventListener('click',event=>beginGoogleLogin(event.currentTarget,document.querySelector('#accountStatus')));
-    document.querySelector('#introGoogleLogin').addEventListener('click',event=>beginGoogleLogin(event.currentTarget,document.querySelector('#introAuthStatus')));
     document.querySelector('#accountSignOut').addEventListener('click',async()=>{if(supabase)await supabase.auth.signOut();});
     async function sendMessage(text){
       const clean=text.trim();if(!clean)return;
@@ -693,7 +692,6 @@
     function enterApp(){const intro=document.querySelector('#introScreen');document.querySelector('#introCard').open=false;intro.setAttribute('aria-hidden','true');intro.classList.add('closed');}
     function showIntroChoices(){if(document.querySelector('#introCard').open)return;document.querySelector('#introTitle').textContent='Отлично! Выбери, как войти в приложение.';}
     const enterFromOwl=document.querySelector('#enterFromOwl');enterFromOwl.addEventListener('click',showIntroChoices);
-    document.querySelector('#continueAsGuest').addEventListener('click',()=>{try{localStorage.setItem('jerbi-onboarding-done','guest');}catch{}enterApp();});
     function owlGreetings(){const name=String(studentData.nickname||'').trim();return name?[`Привет, ${name}! Я Джерби, твой мышонок-наставник. Начнём учиться?`,`Рад тебя видеть, ${name}! Что сегодня будем изучать?`,`${name}, какую тему исследуем сегодня?`,`Откроем книгу и узнаем что-нибудь новое, ${name}?`]:['Привет! Я Джерби. Загляни в профиль и скажи, как тебя называть!','Хм, какую тему исследуем сегодня?','Откроем книгу и узнаем что-нибудь новое?','Добавь имя в профиле, и я буду здороваться лично!'];}
     let greetingIndex=0;
     const motivationPhrases=['Каждый маленький шаг приближает тебя к большой цели.','Ошибки помогают находить новые способы решения.','Ты уже продвинулся дальше, чем вчера.','Пять минут учёбы — тоже отличное начало.','Любопытство помогает открывать удивительные вещи.','Отдых тоже часть хорошей учёбы.'];
@@ -707,6 +705,31 @@
     initAccount();
     updateProgress(0);
     applyStudentIdentity();
+  </script>
+  <script>
+    (()=>{
+      const guest=document.querySelector('#continueAsGuest');
+      const google=document.querySelector('#introGoogleLogin');
+      const status=document.querySelector('#introAuthStatus');
+      guest?.addEventListener('click',event=>{
+        event.preventDefault();
+        try{localStorage.setItem('jerbi-onboarding-done','guest');}catch{}
+        const intro=document.querySelector('#introScreen');
+        document.querySelector('#introCard').open=false;
+        intro.setAttribute('aria-hidden','true');
+        intro.classList.add('closed');
+      });
+      google?.addEventListener('click',async event=>{
+        event.preventDefault();
+        google.disabled=true;
+        status.textContent='Подключаю вход Google…';
+        try{
+          if(typeof beginGoogleLogin!=='function')throw new Error('Не удалось загрузить модуль входа. Обнови страницу и попробуй снова.');
+          await beginGoogleLogin(google,status);
+        }catch(error){status.textContent=error.message||'Вход Google не настроен. Пока можно продолжить как гость.';}
+        finally{google.disabled=false;}
+      });
+    })();
   </script>
   <script type="module">
     import * as THREE from 'three';
