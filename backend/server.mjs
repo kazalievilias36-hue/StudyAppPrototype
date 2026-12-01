@@ -286,6 +286,73 @@ function solveRectangleProblem(problem) {
   };
 }
 
+function solveLinearEquation(problem) {
+  const match = String(problem).match(/(?:уравнение\s*:\s*)?(-?\d*)\s*x\s*(?:([+-])\s*(\d+(?:[.,]\d+)?))?\s*=\s*(-?\d+(?:[.,]\d+)?)/iu);
+  if (!match) return null;
+  const coefficient = match[1] === '' || match[1] === '+' ? 1 : match[1] === '-' ? -1 : Number(match[1]);
+  const constant = match[3] ? Number(match[3].replace(',', '.')) * (match[2] === '-' ? -1 : 1) : 0;
+  const rightSide = Number(match[4].replace(',', '.'));
+  if (!Number.isFinite(coefficient) || coefficient === 0 || !Number.isFinite(constant) || !Number.isFinite(rightSide)) return null;
+  const value = (rightSide - constant) / coefficient;
+  const rounded = Math.round(value * 1e10) / 1e10;
+  return { value: rounded, explanation: `Решение: ${coefficient}x ${constant < 0 ? '−' : '+'} ${Math.abs(constant)} = ${rightSide}; ${coefficient}x = ${rightSide - constant}; x = ${String(rounded).replace('.', ',')}.` };
+}
+
+function solveArithmeticProblem(problem) {
+  const source = String(problem);
+  const percent = source.match(/(-?\d+(?:[.,]\d+)?)\s*%\s*(?:от|of)\s*(-?\d+(?:[.,]\d+)?)/iu);
+  if (percent) {
+    const value = Number(percent[1].replace(',', '.')) * Number(percent[2].replace(',', '.')) / 100;
+    return Number.isFinite(value) ? { value, explanation: `${percent[1]}% от ${percent[2]} = ${String(value).replace('.', ',')}.` } : null;
+  }
+
+  const expressionMatch = source.match(/(?:^|[^\p{L}\d])((?:\d+(?:[.,]\d+)?|\.\d+)\s*(?:[+\-×÷*/()]\s*)+\d+(?:[.,]\d+)?(?:\s*[+\-×÷*/()]\s*\d+(?:[.,]\d+)?)*)/u);
+  if (!expressionMatch) return null;
+  const expression = expressionMatch[1].replace(/[×]/gu, '*').replace(/[÷]/gu, '/').replace(/,/gu, '.').replace(/\s+/gu, '');
+  const tokens = expression.match(/\d+(?:\.\d+)?|[()+\-*/]/gu) || [];
+  if (tokens.join('') !== expression) return null;
+  let position = 0;
+  const parseFactor = () => {
+    if (tokens[position] === '+') { position++; return parseFactor(); }
+    if (tokens[position] === '-') { position++; return -parseFactor(); }
+    if (tokens[position] === '(') {
+      position++;
+      const value = parseExpression();
+      if (tokens[position++] !== ')') throw new Error('parenthesis');
+      return value;
+    }
+    const token = tokens[position++];
+    if (!/^\d+(?:\.\d+)?$/u.test(token || '')) throw new Error('number');
+    return Number(token);
+  };
+  const parseTerm = () => {
+    let value = parseFactor();
+    while (tokens[position] === '*' || tokens[position] === '/') {
+      const operator = tokens[position++];
+      const right = parseFactor();
+      value = operator === '*' ? value * right : value / right;
+    }
+    return value;
+  };
+  const parseExpression = () => {
+    let value = parseTerm();
+    while (tokens[position] === '+' || tokens[position] === '-') {
+      const operator = tokens[position++];
+      const right = parseTerm();
+      value = operator === '+' ? value + right : value - right;
+    }
+    return value;
+  };
+  try {
+    const value = parseExpression();
+    if (position !== tokens.length || !Number.isFinite(value)) return null;
+    const rounded = Math.round(value * 1e10) / 1e10;
+    return { value: rounded, explanation: `${expression.replace(/\*/gu, ' × ').replace(/\//gu, ' ÷ ')} = ${String(rounded).replace('.', ',')}.` };
+  } catch {
+    return null;
+  }
+}
+
 function finalMathResult(explanation) {
   const match = String(explanation).trim().match(/(?:=\s*|(?:ответ|результат)\s*[:—-]\s*)(-?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?)(?:\s*(?:[а-яёa-z]+|²|³|\^2|\^3))*[.!?]*$/iu);
   return match ? parseMathValue(match[1]) : null;
@@ -296,11 +363,23 @@ function isMathQuestion(question) {
     /\d\s*(?:\+|-|×|÷|\*|\/|=)/u.test(question);
 }
 
+function hasUnverifiedCalculation(problem) {
+  return /\d\s*(?:×|÷|\*|\/|=|√|\^)\s*\d|\d+\s+[+-]\s+\d|(?:вычисл|решите|найдите|найти|сколько|периметр|площадь|процент|уравнен|упростите)\D{0,50}\d/iu.test(problem);
+}
+
 function reconcileMathQuestion(question) {
   if (!isMathQuestion(question.question)) return question;
   const geometrySolution = solveRectangleProblem(question.question);
-  const expected = geometrySolution?.value ?? finalMathResult(question.explanation);
-  if (expected === null) return question;
+  const equationSolution = solveLinearEquation(question.question);
+  const arithmeticSolution = solveArithmeticProblem(question.question);
+  const verifiedSolution = geometrySolution ?? equationSolution ?? arithmeticSolution;
+  const expected = verifiedSolution?.value ?? finalMathResult(question.explanation);
+  if (expected === null) {
+    if (hasUnverifiedCalculation(question.question)) {
+      throw Object.assign(new Error('Не удалось автоматически перепроверить вычисление. Попробуй создать задание ещё раз.'), { status: 502 });
+    }
+    return question;
+  }
 
   const matches = question.choices
     .map((choice, index) => ({ value: parseMathValue(choice), index }))
@@ -309,13 +388,18 @@ function reconcileMathQuestion(question) {
     throw Object.assign(new Error('Не удалось однозначно проверить ответ в математическом задании. Попробуй создать задание ещё раз.'), { status: 502 });
   }
   question.correct_index = matches[0].index;
-  if (geometrySolution) question.explanation = geometrySolution.explanation;
+  if (verifiedSolution) question.explanation = verifiedSolution.explanation;
   return question;
 }
 
 function validateMathWork(item) {
-  const solution = solveRectangleProblem(item.problem);
-  if (!solution) return item;
+  const solution = solveRectangleProblem(item.problem) ?? solveLinearEquation(item.problem) ?? solveArithmeticProblem(item.problem);
+  if (!solution) {
+    if (hasUnverifiedCalculation(item.problem)) {
+      throw Object.assign(new Error('Не удалось автоматически перепроверить вычисление. Попробуй создать задание ещё раз.'), { status: 502 });
+    }
+    return item;
+  }
   item.answer = solution.answer;
   item.solution_steps = [solution.explanation];
   return item;
