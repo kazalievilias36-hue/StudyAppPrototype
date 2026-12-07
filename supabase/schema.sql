@@ -21,8 +21,14 @@ create table if not exists public.student_profiles (
   xp integer not null default 0 check (xp between 0 and 299),
   coins integer not null default 0 check (coins >= 0),
   streak integer not null default 0 check (streak >= 0),
+  lessons_completed integer not null default 0 check (lessons_completed >= 0),
+  rating_points integer not null default 0 check (rating_points >= 0),
+  accuracy integer not null default 0 check (accuracy between 0 and 100),
   updated_at timestamptz not null default now()
 );
+alter table public.student_profiles add column if not exists lessons_completed integer not null default 0 check (lessons_completed >= 0);
+alter table public.student_profiles add column if not exists rating_points integer not null default 0 check (rating_points >= 0);
+alter table public.student_profiles add column if not exists accuracy integer not null default 0 check (accuracy between 0 and 100);
 alter table public.student_profiles enable row level security;
 drop policy if exists "Signed-in students can view public leaderboard" on public.student_profiles;
 create policy "Signed-in students can view public leaderboard" on public.student_profiles for select to authenticated using (true);
@@ -35,6 +41,6 @@ grant select, insert, update on public.student_profiles to authenticated;
 create or replace view public.student_leaderboard
 with (security_invoker = true) as
 select user_id, nickname, level, xp, coins, streak,
-       ((level - 1) * 300 + xp) as score
+       rating_points as score, lessons_completed, accuracy
 from public.student_profiles;
 grant select on public.student_leaderboard to authenticated;
