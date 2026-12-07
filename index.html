@@ -213,6 +213,7 @@
             <button class="feature" data-page="materials"><span class="feature-icon">📖</span><span><strong>Мои материалы</strong><small>Конспекты и документы</small></span><span class="arrow">›</span></button>
             <button class="feature" data-page="practice"><span class="feature-icon">🧩</span><span><strong>Практика</strong><small>Тесты и карточки</small></span><span class="arrow">›</span></button>
             <button class="feature" data-action="add"><span class="feature-icon">➕</span><span><strong>Добавить материал</strong><small>Файл или заметка</small></span><span class="arrow">›</span></button>
+            <button class="feature" data-page="ranking"><span class="feature-icon">🏆</span><span><strong>Рейтинг учеников</strong><small>Сравни учебные результаты</small></span><span class="arrow">›</span></button>
           </div>
           <div class="hint"><span>💡</span><span><b>Совет наставника:</b> повторение понемногу помогает запоминать надолго.</span></div>
         </section>
@@ -220,6 +221,11 @@
           <div class="path-hero"><div><span class="path-eyebrow">ТВОЙ УЧЕБНЫЙ МАРШРУТ</span><h1>Дорожка занятий</h1><p>Проходи уроки шаг за шагом и отмечай свой путь.</p></div><div class="path-stats"><span id="journeyStreak">🔥 0 дней</span><span id="pathCoins">🪙 0</span><span id="pathXp">⭐ 0 XP</span></div></div>
           <div class="path-shortcuts"><button type="button" class="text-btn" data-page="practice">✦ Практика</button><button type="button" class="text-btn" data-page="materials">▤ Материалы</button></div>
           <section class="account-card journey-card"><div class="section-head"><div><h2>Твои уроки</h2><p class="subheading">Каждый шаг — завершённый урок. Продолжай с того места, где остановился.</p></div></div><div id="journeyTrack" class="journey-track"></div></section>
+        </section>
+        <section class="page" id="ranking">
+          <div class="section-head"><h2>Рейтинг учеников</h2><button type="button" class="text-btn" id="refreshLeaderboard">Обновить</button></div>
+          <p class="subheading">Общий рейтинг участников: баллы за уроки и точность ответов.</p>
+          <section class="account-card"><p>За пройденный урок даётся 50 баллов и до 50 дополнительных баллов за точность.</p><ol id="leaderboard" class="leaderboard"><li>Войди в аккаунт после подключения сервера, чтобы увидеть рейтинг.</li></ol></section>
         </section>
         <section class="page" id="materials">
           <div class="section-head"><h2>Мои материалы</h2><button class="add-button" data-action="add">＋ Добавить файл</button></div>
@@ -264,7 +270,6 @@
           <div class="profile-card"><div class="profile-avatar"><img src="assets/jerbi-book.jpg" alt="Джерби читает книгу"></div><div><h3 id="profileGreeting">Твой учебный профиль</h3><p>Скажи Джерби, как к тебе обращаться.</p><p class="profile-mascot-note">🐭 Джерби — твой 3D-наставник</p></div></div>
           <section class="account-card student-profile-card" aria-labelledby="studentProfileTitle"><h3 id="studentProfileTitle">Давай познакомимся!</h3><p>Укажи имя или короткое прозвище. Джерби будет здороваться и обращаться к тебе по имени.</p><form id="studentProfileForm" class="student-profile-form"><label for="studentName">Как тебя называть?<input id="studentName" type="text" maxlength="24" autocomplete="nickname" placeholder="Например, Саша" required></label><button class="add-button" type="submit">Сохранить имя</button></form><small id="studentProfileStatus" class="account-status" role="status"></small></section>
           <section class="account-card" aria-labelledby="accountTitle"><h3 id="accountTitle">Сохранение между устройствами</h3><p>Войди через Google на телефоне и компьютере, чтобы синхронизировать XP, избранное и сложные карточки.</p><button class="google-login" type="button" id="googleLogin"><span aria-hidden="true">G</span> Войти через Google</button><button class="text-btn" type="button" id="accountSignOut" hidden>Выйти</button><small class="account-status" id="accountStatus" role="status">Проверяю синхронизацию…</small></section>
-          <section class="account-card"><div class="section-head"><h3>Рейтинг учеников</h3><button type="button" class="text-btn" id="refreshLeaderboard">Обновить</button></div><p>За пройденный урок даётся 50 баллов и до 50 баллов за точность ответов.</p><ol id="leaderboard" class="leaderboard"><li>Войди в аккаунт после подключения сервера, чтобы увидеть рейтинг.</li></ol></section>
           <section class="account-card"><div class="section-head"><h3>Образы Джерби</h3><strong id="profileCoins">🪙 0</strong></div><p>Зарабатывай монеты за уроки и квесты, открывай новые образы.</p><div id="skinShop" class="skin-shop"></div></section>
           <section class="account-card"><h3>Достижения</h3><div id="achievementList" class="room-members"></div></section>
           <div class="stat-row"><div class="stat"><strong id="profileLevel">1</strong><small>уровень</small></div><div class="stat"><strong id="profileXp">0 XP</strong><small>получено опыта</small></div><div class="stat"><strong id="profileLessons">0</strong><small>пройдено уроков</small></div><div class="stat"><strong id="profileStreak">0 дней</strong><small>серия занятий</small></div></div>
@@ -357,8 +362,8 @@
     function ratingStats(){if(!studentData.ratingInitialized){const oldTasks=(studentData.studyDays||[]).flatMap(day=>day.tasks||[]);studentData.ratingLessons=oldTasks.length;studentData.ratingCorrect=oldTasks.reduce((sum,item)=>sum+(Number(item.score)||0),0);studentData.ratingQuestions=oldTasks.reduce((sum,item)=>sum+(Number(item.total)||0),0);studentData.ratingPoints=oldTasks.reduce((sum,item)=>sum+50+Math.round(50*(Number(item.score)||0)/Math.max(1,Number(item.total)||1)),0);studentData.ratingInitialized=true;}return{lessons:Number(studentData.ratingLessons)||0,points:Number(studentData.ratingPoints)||0,correct:Number(studentData.ratingCorrect)||0,questions:Number(studentData.ratingQuestions)||0};}
     function recordLessonCompletion(name,score,total){const stats=ratingStats();const day=dayRecord();const key=String(name||'Урок').replace(/^Комната\s+[^·]+\s*·\s*/u,'').replace(/^(?:Карточки|Тест из файла|Мини-тест|Быстрый раунд|Найди пару|Верно или нет|Вспомни сам|Реши сам)\s*·\s*/u,'').slice(0,100);const safeTotal=Math.max(1,Number(total)||1);const safeScore=Math.max(0,Math.min(safeTotal,Number(score)||0));const existing=day.tasks.find(item=>item.name===key);if(existing){if(safeScore>existing.score){const oldScore=Number(existing.score)||0,oldTotal=Math.max(1,Number(existing.total)||safeTotal);const oldPoints=existing.ratingPoints??(50+Math.round(50*oldScore/oldTotal));const newPoints=50+Math.round(50*safeScore/safeTotal);stats.points+=newPoints-oldPoints;stats.correct+=safeScore-oldScore;stats.questions+=safeTotal-oldTotal;existing.score=safeScore;existing.total=safeTotal;existing.ratingPoints=newPoints;}}else{const ratingPoints=50+Math.round(50*safeScore/safeTotal);day.tasks.push({name:key,score:safeScore,total:safeTotal,ratingPoints,completedAt:Date.now()});stats.lessons++;stats.points+=ratingPoints;stats.correct+=safeScore;stats.questions+=safeTotal;studentData.coins=(Number(studentData.coins)||0)+5;}studentData.ratingLessons=stats.lessons;studentData.ratingPoints=stats.points;studentData.ratingCorrect=stats.correct;studentData.ratingQuestions=stats.questions;
       const correct=day.tasks.reduce((sum,item)=>sum+(item.score||0),0);const claims=studentData.questClaims||{};const todayClaims=claims[day.date]||[];const rewards=[['lesson',day.tasks.length>=1,10],['answers',correct>=5,15]];studentData.questClaims={...claims,[day.date]:todayClaims};let earned=0;for(const [id,ready,reward] of rewards){if(ready&&!todayClaims.includes(id)){todayClaims.push(id);studentData.coins=(Number(studentData.coins)||0)+reward;earned+=reward;}}if(earned)showToast(`Квест выполнен! +${earned} монет`);const totalLessons=(studentData.studyDays||[]).reduce((sum,item)=>sum+(item.tasks?.length||0),0);const streak=streakDays();const possible=[['firstLesson',totalLessons>=1],['streak3',streak>=3],['tenLessons',totalLessons>=10]];let newlyUnlocked=0;for(const [id,ready] of possible)if(ready&&unlockAchievement(id))newlyUnlocked++;if(newlyUnlocked)showToast(`Новое достижение! +${newlyUnlocked*20} монет`);renderLearningFeatures();saveStudentState();}
-    function renderSkins(){const shop=document.querySelector('#skinShop');if(!shop)return;shop.replaceChildren();const owned=new Set(Array.isArray(studentData.skins)?studentData.skins:['classic']);owned.add('classic');studentData.skins=[...owned];for(const skin of skinCatalog){const card=document.createElement('div');card.className='skin-item';const emoji=document.createElement('span');emoji.className='skin-emoji';emoji.textContent=skin.emoji;const name=document.createElement('strong');name.textContent=skin.name;const button=document.createElement('button');const equipped=studentData.equippedSkin===skin.id;button.textContent=equipped?'Выбран':owned.has(skin.id)?'Надеть':`🪙 ${skin.price}`;button.disabled=equipped;button.addEventListener('click',()=>{if(owned.has(skin.id)){studentData.equippedSkin=skin.id;}else if((Number(studentData.coins)||0)>=skin.price){studentData.coins-=skin.price;owned.add(skin.id);studentData.skins=[...owned];studentData.equippedSkin=skin.id;}else{showToast('Пока не хватает монет. Выполняй квесты и уроки!');return;}saveStudentState();renderSkins();renderLearningFeatures();showToast(`Образ «${skin.name}» выбран!`);});card.append(emoji,name,button);shop.append(card);}const accessory=document.querySelector('#mascotAccessory');if(accessory)accessory.textContent=skinCatalog.find(item=>item.id===studentData.equippedSkin)?.emoji||'✨';}
-    async function renderLeaderboard(){const list=document.querySelector('#leaderboard');if(!list)return;list.replaceChildren();if(!supabase||!supabaseSession){list.textContent='Для общего рейтинга войди в аккаунт после настройки сервера.';return;}const waiting=document.createElement('li');waiting.textContent='Загружаю рейтинг…';list.append(waiting);try{const {data,error}=await supabase.from('student_leaderboard').select('nickname,level,score,lessons_completed,accuracy').order('score',{ascending:false}).limit(10);if(error)throw error;list.replaceChildren();if(!data?.length){list.textContent='Пока нет участников рейтинга.';return;}data.forEach((row,index)=>{const item=document.createElement('li');item.textContent=`${index+1}. ${row.nickname||'Ученик'} · ${row.lessons_completed||0} уроков · ${row.accuracy||0}% верно`;const score=document.createElement('span');score.textContent=`${row.score||0} баллов`;item.append(score);list.append(item);});}catch{list.textContent='Не удалось загрузить рейтинг. Выполни обновлённую SQL-настройку из папки supabase и попробуй снова.';}}
+    function renderSkins(){const shop=document.querySelector('#skinShop');if(!shop)return;shop.replaceChildren();const owned=new Set(Array.isArray(studentData.skins)?studentData.skins:['classic']);owned.add('classic');studentData.skins=[...owned];for(const skin of skinCatalog){const card=document.createElement('div');card.className='skin-item';const emoji=document.createElement('span');emoji.className='skin-emoji';emoji.textContent=skin.emoji;const name=document.createElement('strong');name.textContent=skin.name;const button=document.createElement('button');const equipped=studentData.equippedSkin===skin.id;button.textContent=equipped?'Выбран':owned.has(skin.id)?'Надеть':`🪙 ${skin.price}`;button.disabled=equipped;button.addEventListener('click',()=>{if(owned.has(skin.id)){studentData.equippedSkin=skin.id;}else if((Number(studentData.coins)||0)>=skin.price){studentData.coins-=skin.price;owned.add(skin.id);studentData.skins=[...owned];studentData.equippedSkin=skin.id;}else{showToast('Пока не хватает монет. Выполняй квесты и уроки!');return;}saveStudentState();renderSkins();renderLearningFeatures();showToast(`Образ «${skin.name}» выбран!`);});card.append(emoji,name,button);shop.append(card);}const accessory=document.querySelector('#mascotAccessory');if(accessory)accessory.textContent=skinCatalog.find(item=>item.id===studentData.equippedSkin)?.emoji||'✨';window.jerbiEquippedSkin=studentData.equippedSkin;if(typeof window.applyJerbiSkin==='function')window.applyJerbiSkin(studentData.equippedSkin);}
+    async function renderLeaderboard(){const list=document.querySelector('#leaderboard');if(!list)return;list.replaceChildren();if(!supabase||!supabaseSession){list.textContent='Для общего рейтинга войди в аккаунт после настройки сервера.';return;}const waiting=document.createElement('li');waiting.textContent='Загружаю рейтинг…';list.append(waiting);try{const {data,error}=await supabase.from('student_leaderboard').select('nickname,level,score,lessons_completed,accuracy').order('score',{ascending:false}).limit(10);if(error)throw error;list.replaceChildren();if(!data?.length){list.textContent='Пока нет участников рейтинга.';return;}data.forEach(row=>{const item=document.createElement('li');item.textContent=`${row.nickname||'Ученик'} · ${row.lessons_completed||0} уроков · ${row.accuracy||0}% верно`;const score=document.createElement('span');score.textContent=`${row.score||0} баллов`;item.append(score);list.append(item);});}catch{list.textContent='Не удалось загрузить рейтинг. Выполни обновлённую SQL-настройку из папки supabase и попробуй снова.';}}
     renderLearningFeatures();renderSkins();document.querySelector('#refreshLeaderboard').addEventListener('click',renderLeaderboard);
     navButtons.forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
     const fileInput=document.querySelector('#fileInput');
@@ -720,7 +725,7 @@
     }
     function accountMessage(message){document.querySelector('#accountStatus').textContent=message;}
     function showAccountSession(session){supabaseSession=session;const signedIn=Boolean(session);document.querySelector('#googleLogin').hidden=signedIn;document.querySelector('#introGoogleLogin').hidden=signedIn;document.querySelector('#accountSignOut').hidden=!signedIn;if(signedIn){try{localStorage.setItem('jerbi-onboarding-done','google');}catch{}accountMessage(`Вошли как ${session.user.email||'Google аккаунт'}. Загружаю прогресс…`);roomStatus('Создай комнату или введи код, чтобы подключиться к общему уроку.');syncStudentState();renderLeaderboard();enterApp();}else{if(studyRoomChannel)leaveStudyRoom();accountMessage('Войди через Google на телефоне и компьютере в один аккаунт для синхронизации.');renderLeaderboard();}}
-    async function syncStudentState(){if(!supabase||!supabaseSession)return;try{const userId=supabaseSession.user.id;const userKey=`${studentStateKey}:${userId}`;const {data,error}=await supabase.from('student_state').select('state,updated_at').eq('user_id',userId).maybeSingle();if(error)throw error;let localState=null;try{localState=JSON.parse(localStorage.getItem(userKey)||'null');}catch{}if(!localState){let firstOwner=null;try{firstOwner=localStorage.getItem(`${studentStateKey}:first-owner`);}catch{}if(!firstOwner){try{localState=JSON.parse(localStorage.getItem(studentStateKey)||'null');localStorage.setItem(`${studentStateKey}:first-owner`,userId);}catch{}}if(!localState){localState={level:1,xp:0,achievements:[],favorites:[],deletedLessonIds:[],reviewCards:[],updatedAt:0};applyStudentState(localState);}}if(localState)applyStudentState(localState);const local=collectStudentState();if(data?.state){const cloudTime=Date.parse(data.updated_at)||Number(data.state.updatedAt)||0;if(cloudTime>(Number(local.updatedAt)||0))applyStudentState(data.state);else if(cloudTime<(Number(local.updatedAt)||0))saveStudentState();}else saveStudentState();renderLeaderboard();accountMessage(`Вошли как ${supabaseSession.user.email}. Прогресс синхронизирован.`);}catch(error){accountMessage(`Не удалось загрузить прогресс: ${error.message}`);}}
+    async function syncStudentState(){if(!supabase||!supabaseSession)return;try{const userId=supabaseSession.user.id;const userKey=`${studentStateKey}:${userId}`;const {data,error}=await supabase.from('student_state').select('state,updated_at').eq('user_id',userId).maybeSingle();if(error)throw error;let localState=null;try{localState=JSON.parse(localStorage.getItem(userKey)||'null');}catch{}if(!localState){let firstOwner=null;try{firstOwner=localStorage.getItem(`${studentStateKey}:first-owner`);}catch{}if(!firstOwner){try{localState=JSON.parse(localStorage.getItem(studentStateKey)||'null');localStorage.setItem(`${studentStateKey}:first-owner`,userId);}catch{}}if(!localState){localState={level:1,xp:0,achievements:[],favorites:[],deletedLessonIds:[],reviewCards:[],updatedAt:0};applyStudentState(localState);}}if(localState)applyStudentState(localState);const local=collectStudentState();if(data?.state){const cloudTime=Date.parse(data.updated_at)||Number(data.state.updatedAt)||0;if(cloudTime>(Number(local.updatedAt)||0))applyStudentState(data.state);else if(cloudTime<(Number(local.updatedAt)||0))saveStudentState();}else saveStudentState();const stats=ratingStats();const profile={user_id:userId,nickname:String(studentData.nickname||'Ученик').slice(0,24),level:demoProgress.level,xp:demoProgress.xp,coins:Number(studentData.coins)||0,streak:streakDays(),lessons_completed:stats.lessons,rating_points:stats.points,accuracy:stats.questions?Math.round(stats.correct/stats.questions*100):0,updated_at:new Date().toISOString()};const {error:profileError}=await supabase.from('student_profiles').upsert(profile,{onConflict:'user_id'});if(profileError)throw profileError;renderLeaderboard();accountMessage(`Вошли как ${supabaseSession.user.email}. Прогресс синхронизирован.`);}catch(error){accountMessage(`Не удалось загрузить прогресс: ${error.message}`);}}
     async function initAccount(){try{const configResponse=await fetch('/api/config');const config=await configResponse.json();if(!config.authConfigured){accountMessage('Синхронизация ещё не подключена. Нужно настроить хранилище на сервере.');return;}const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');supabase=createClient(config.supabaseUrl,config.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data:{session}}=await supabase.auth.getSession();showAccountSession(session);supabase.auth.onAuthStateChange((_event,nextSession)=>{window.setTimeout(()=>showAccountSession(nextSession),0);});window.setInterval(()=>{if(document.visibilityState==='visible'&&supabaseSession)syncStudentState();},45000);}catch(error){accountMessage(`Не удалось подключить вход: ${error.message}`);}}
     function roomStatus(message){document.querySelector('#roomStatus').textContent=message;}
     function renderRoomMembers(){if(!studyRoomChannel)return;const members=document.querySelector('#roomMembers');members.replaceChildren();Object.values(studyRoomChannel.presenceState()).flat().forEach((member,index)=>{const badge=document.createElement('span');badge.className='room-member';badge.textContent=`${index===0?'👑':'🙂'} ${member.name||'Ученик'}`;members.append(badge);});}
@@ -962,6 +967,59 @@
       });
       head.add(hairTuft);
 
+      const wizardHat = new THREE.Group();
+      const wizardPurple = new THREE.MeshStandardMaterial({ color: 0x5432a5, roughness: 0.68 });
+      const wizardGold = new THREE.MeshStandardMaterial({ color: 0xffcb5b, metalness: 0.15, roughness: 0.42 });
+      const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.055, 32), wizardPurple);
+      hatBrim.position.y = 0.57;
+      wizardHat.add(hatBrim);
+      const hatPoint = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.27, 0.38, 32), wizardPurple);
+      hatPoint.position.y = 0.76;
+      wizardHat.add(hatPoint);
+      const hatBand = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.025, 8, 32), wizardGold);
+      hatBand.rotation.x = Math.PI / 2;
+      hatBand.position.set(0, 0.64, 0.02);
+      wizardHat.add(hatBand);
+      const starShape = new THREE.Shape();
+      for (let point = 0; point < 10; point++) {
+        const radius = point % 2 === 0 ? 0.07 : 0.032;
+        const angle = Math.PI / 2 + point * Math.PI / 5;
+        const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
+        if (point === 0) starShape.moveTo(x, y); else starShape.lineTo(x, y);
+      }
+      starShape.closePath();
+      const hatStar = new THREE.Mesh(new THREE.ShapeGeometry(starShape), wizardGold);
+      hatStar.position.set(0.015, 0.76, 0.195);
+      wizardHat.add(hatStar);
+      head.add(wizardHat);
+
+      const championCrown = new THREE.Group();
+      const crownBase = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.31, 0.09, 24), wizardGold);
+      crownBase.position.y = 0.57;
+      championCrown.add(crownBase);
+      [-0.2, 0, 0.2].forEach((x, index) => {
+        const point = new THREE.Mesh(new THREE.ConeGeometry(0.075, index === 1 ? 0.25 : 0.19, 4), wizardGold);
+        point.position.set(x, 0.72 + (index === 1 ? 0.03 : 0), 0.02);
+        championCrown.add(point);
+      });
+      head.add(championCrown);
+
+      const astronautHelmet = new THREE.Group();
+      const glass = new THREE.MeshStandardMaterial({ color: 0x93dfff, transparent: true, opacity: 0.2, roughness: 0.2, metalness: 0.12, depthWrite: false, side: THREE.DoubleSide });
+      const glassShell = new THREE.Mesh(new THREE.SphereGeometry(0.74, 32, 24), glass);
+      glassShell.position.set(0, 0.01, 0.01);
+      glassShell.scale.set(1, 0.91, 0.9);
+      glassShell.renderOrder = 2;
+      astronautHelmet.add(glassShell);
+      const visorRim = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.024, 8, 36), new THREE.MeshStandardMaterial({ color: 0x65b9e9, metalness: 0.28, roughness: 0.34 }));
+      visorRim.rotation.x = Math.PI / 2;
+      visorRim.position.y = -0.17;
+      astronautHelmet.add(visorRim);
+      head.add(astronautHelmet);
+      window.jerbiModels ||= [];
+      window.jerbiModels.push({ capeMat, wizardHat, championCrown, astronautHelmet });
+      if (typeof window.applyJerbiSkin === 'function') window.applyJerbiSkin(window.jerbiEquippedSkin || 'classic');
+
       const blinkEyes = [];
       for (const side of [-1, 1]) {
         const eye = new THREE.Group();
@@ -1086,6 +1144,17 @@
       animate();
     }
 
+    window.jerbiModels = window.jerbiModels || [];
+    window.applyJerbiSkin = skin => {
+      const colors = { classic: 0x402b45, wizard: 0x5432a5, astronaut: 0x267b9c, champion: 0x804b34 };
+      window.jerbiEquippedSkin = skin;
+      (window.jerbiModels || []).forEach(model => {
+        model.wizardHat.visible = skin === 'wizard';
+        model.championCrown.visible = skin === 'champion';
+        model.astronautHelmet.visible = skin === 'astronaut';
+        model.capeMat.color.setHex(colors[skin] || colors.classic);
+      });
+    };
     try {
       createJerbi(document.querySelector('#introMouse3d'), document.querySelector('.intro-owl-button'));
       createJerbi(document.querySelector('#homeMouse3d .three-avatar'), document.querySelector('#homeMouse3d'));
