@@ -47,15 +47,17 @@
     .hero{background:linear-gradient(115deg,#523a50,#896c86);box-shadow:0 14px 30px #523a502b}
     .brand-logo{display:block;width:170px;max-height:64px;object-fit:contain;object-position:left center}
     .intro-owl{position:absolute;inset:0;width:100%;height:100%;background:transparent;border-radius:0;object-fit:contain}
-    .three-avatar{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
-    .three-avatar canvas{display:block;width:100%;height:100%}
-    .intro-owl-button.three-loaded .intro-owl,.mascot.three-loaded>img,.mascot-small.three-loaded>img{opacity:0}
-    .intro-owl-button.three-loaded .three-avatar,.mascot.three-loaded>.three-avatar,.mascot-small.three-loaded>.three-avatar{opacity:1}
+    .jerbi-2d{display:block;object-fit:contain;border-radius:0!important;filter:drop-shadow(0 9px 10px #30203735);transition:opacity .2s ease,transform .25s ease}
+    .jerbi-2d.change{opacity:.35;transform:translateY(-3px) scale(.98)}
     .hero .mascot{width:180px;height:190px;flex:0 0 180px;position:relative}
     .hero .mascot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-    .hero .mascot>.three-avatar{inset:0}
     .tutor-head .mascot-small{position:relative;overflow:hidden}
-    .intro-owl-button .three-avatar{inset:0}
+    .intro-owl-button .jerbi-2d{width:100%;height:100%;animation:owl-bob 3.2s ease-in-out infinite}
+    .hero .mascot>.jerbi-2d{position:absolute;inset:0;width:100%;height:100%;animation:owl-bob 3.6s ease-in-out infinite}
+    .mascot-small .jerbi-2d{width:42px;height:42px}
+    .profile-avatar .jerbi-2d{width:58px;height:64px}
+    .tutor-fab .jerbi-2d{width:34px;height:34px;border-radius:50%}
+    .mascot-accessory{position:absolute;right:1px;top:0;bottom:auto;font-style:normal;font-size:22px;filter:drop-shadow(0 1px 2px #fff)}
     @media(max-width:760px){.brand-logo{width:145px;max-height:55px}.hero .mascot{width:132px;height:150px;flex-basis:132px}}
   </style>
   <style>
@@ -91,7 +93,7 @@
     .hero-copy{position:relative;z-index:1;max-width:490px}.eyebrow{display:flex;align-items:center;gap:8px;letter-spacing:1.6px;font-size:11px}.eyebrow-spark{font-size:18px;color:#ffe889}.hero h1{font-size:clamp(29px,4.4vw,43px);max-width:520px}.hero p{max-width:390px;font-size:16px;line-height:1.6}
     .motivation-card{display:flex;align-items:center;gap:10px;max-width:360px;margin-top:14px;padding:10px 12px;border:1px solid #ffffff58;border-radius:16px;background:#ffffff1c;color:#fff;backdrop-filter:blur(8px)}.motivation-icon{font-size:23px}.motivation-card>div{flex:1;min-width:0}.motivation-card strong{font-size:12px;letter-spacing:.2px}.motivation-card p{margin:2px 0 0;font-size:13px;line-height:1.35}.motivation-card button{flex:0 0 31px;width:31px;height:31px;border:1px solid #ffffff52;border-radius:50%;background:#ffffff1c;color:#fff;font-size:20px}.motivation-card button:hover{background:#ffffff38}
     .hero-cta{margin-top:22px;border:0;border-radius:14px;padding:12px 17px;background:#fff;color:#5744b1;font-weight:800;box-shadow:0 8px 19px #3f2f7730;transition:transform .18s,box-shadow .18s}.hero-cta span{margin-left:12px}.hero-cta:hover{transform:translateY(-2px);box-shadow:0 12px 23px #3f2f7740}
-    .mascot-stage{position:relative;z-index:1;width:300px;height:240px;flex:0 0 300px;display:flex;align-items:flex-end;justify-content:center}.mascot-stage .mascot{width:220px;height:205px;flex:0 0 220px;position:relative;filter:drop-shadow(0 12px 12px #33225536)}.mascot-stage .mascot .three-avatar{inset:0}.mascot-stage .mascot i{display:none}
+    .mascot-stage{position:relative;z-index:1;width:300px;height:240px;flex:0 0 300px;display:flex;align-items:flex-end;justify-content:center}.mascot-stage .mascot{width:220px;height:205px;flex:0 0 220px;position:relative;filter:drop-shadow(0 12px 12px #33225536)}
     .mascot-speech{position:absolute;z-index:2;top:0;right:1px;max-width:235px;padding:11px 15px;border:1px solid #ffffffa8;border-radius:17px;background:#fff;color:#4b3d69;font-weight:750;font-size:14px;line-height:1.35;box-shadow:0 9px 23px #402b6720;animation:float-soft 3.4s ease-in-out infinite}.mascot-speech:after{content:"";position:absolute;bottom:-7px;left:27px;width:13px;height:13px;background:#fff;border-radius:2px;transform:rotate(45deg)}
     @keyframes float-soft{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
     .stage-spark{position:absolute;color:#ffe993;text-shadow:0 2px 10px #fff5;font-size:29px;animation:sparkle 2.8s ease-in-out infinite}.stage-spark-one{left:18px;top:85px}.stage-spark-two{right:17px;bottom:54px;font-size:23px;animation-delay:.8s}@keyframes sparkle{0%,100%{opacity:.6;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(18deg)}}
@@ -178,7 +180,7 @@
     <details class="intro-card" id="introCard">
       <summary class="intro-welcome-summary" id="enterFromOwl" aria-label="Нажми на Джерби, чтобы продолжить">
         <div class="speech-bubble" id="introTitle">Привет! Я Джерби. Нажми на меня, и начнём учиться!</div>
-        <div class="intro-owl-button" aria-hidden="true"><div class="three-avatar" id="introMouse3d"></div></div>
+        <div class="intro-owl-button" aria-hidden="true"><img class="jerbi-2d" data-jerbi="intro" src="assets/jerbi-2d-hello.png" alt="Джерби приветствует"></div>
       </summary>
       <div class="intro-options" id="introOptions">
         <p>Как хочешь сохранять свой прогресс?</p>
@@ -205,7 +207,7 @@
       </nav>
       <main class="content">
         <section class="page active" id="home">
-          <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-spark">✦</span> ТВОЁ УЧЕБНОЕ ПРИКЛЮЧЕНИЕ</div><h1>Привет, исследователь!</h1><p>Джерби уже приготовил новое открытие. С чего начнём?</p><button class="hero-cta" type="button" data-page="practice">Начать занятие <span>→</span></button><aside class="motivation-card" aria-live="polite"><span class="motivation-icon">✨</span><div><strong>Поддержка от Джерби</strong><p id="motivationText">Каждый маленький шаг приближает тебя к большой цели.</p></div><button type="button" id="nextMotivation" aria-label="Следующая мотивационная фраза">↻</button></aside></div><div class="mascot-stage"><div class="mascot-speech" id="homeSpeechBubble">Хм, какую тему исследуем сегодня?</div><div class="mascot" id="homeMouse3d" aria-label="3D-аватар Джерби"><div class="three-avatar" aria-hidden="true"></div><i id="mascotAccessory">✨</i></div><span class="stage-spark stage-spark-one">✦</span><span class="stage-spark stage-spark-two">✧</span></div></div>
+          <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-spark">✦</span> ТВОЁ УЧЕБНОЕ ПРИКЛЮЧЕНИЕ</div><h1>Привет, исследователь!</h1><p>Джерби уже приготовил новое открытие. С чего начнём?</p><button class="hero-cta" type="button" data-page="practice">Начать занятие <span>→</span></button><aside class="motivation-card" aria-live="polite"><span class="motivation-icon">✨</span><div><strong>Поддержка от Джерби</strong><p id="motivationText">Каждый маленький шаг приближает тебя к большой цели.</p></div><button type="button" id="nextMotivation" aria-label="Следующая мотивационная фраза">↻</button></aside></div><div class="mascot-stage"><div class="mascot-speech" id="homeSpeechBubble">Хм, какую тему исследуем сегодня?</div><div class="mascot" id="homeJerbi" aria-label="Джерби, 2D-наставник"><img class="jerbi-2d" data-jerbi="home" src="assets/jerbi-2d-thinking.png" alt="Джерби размышляет"><i class="mascot-accessory" id="mascotAccessory">✨</i></div><span class="stage-spark stage-spark-one">✦</span><span class="stage-spark stage-spark-two">✧</span></div></div>
           <div class="section-head"><h2>Твой прогресс</h2><button class="text-btn" data-page="profile">Подробнее →</button></div>
           <div class="progress-card"><div class="progress-top"><div class="level"><span class="level-icon">⭐</span><span id="currentLevel">Уровень 1</span></div><span class="xp" id="xpLabel">0 / 300 XP</span></div><div class="bar"><i id="xpBar"></i></div></div>
           <button class="feature path-shortcut" data-page="path"><span class="feature-icon">🛤️</span><span><strong>Моя дорожка</strong><small>Продолжи уроки по порядку</small></span><span class="arrow">›</span></button>
@@ -270,7 +272,7 @@
         </section>
         <section class="page" id="profile">
           <div class="section-head"><h2>Мой профиль</h2></div><p class="subheading">Твои первые учебные достижения.</p>
-          <div class="profile-card"><div class="profile-avatar"><img src="assets/jerbi-book.jpg" alt="Джерби читает книгу"></div><div><h3 id="profileGreeting">Твой учебный профиль</h3><p>Скажи Джерби, как к тебе обращаться.</p><p class="profile-mascot-note">🐭 Джерби — твой 3D-наставник</p></div></div>
+          <div class="profile-card"><div class="profile-avatar"><img class="jerbi-2d" data-jerbi="profile" src="assets/jerbi-2d-reading.png" alt="Джерби читает книгу"></div><div><h3 id="profileGreeting">Твой учебный профиль</h3><p>Скажи Джерби, как к тебе обращаться.</p><p class="profile-mascot-note">🐭 Джерби — твой 2D-наставник</p></div></div>
           <section class="account-card student-profile-card" aria-labelledby="studentProfileTitle"><h3 id="studentProfileTitle">Давай познакомимся!</h3><p>Укажи имя или короткое прозвище. Джерби будет здороваться и обращаться к тебе по имени.</p><form id="studentProfileForm" class="student-profile-form"><label for="studentName">Как тебя называть?<input id="studentName" type="text" maxlength="24" autocomplete="nickname" placeholder="Например, Саша" required></label><button class="add-button" type="submit">Сохранить имя</button></form><small id="studentProfileStatus" class="account-status" role="status"></small></section>
           <section class="account-card" aria-labelledby="accountTitle"><h3 id="accountTitle">Сохранение между устройствами</h3><p>Войди через Google на телефоне и компьютере, чтобы синхронизировать XP, избранное и сложные карточки.</p><button class="google-login" type="button" id="googleLogin"><span aria-hidden="true">G</span> Войти через Google</button><button class="text-btn" type="button" id="accountSignOut" hidden>Выйти</button><small class="account-status" id="accountStatus" role="status">Проверяю синхронизацию…</small></section>
           <section class="account-card"><div class="section-head"><h3>Образы Джерби</h3><strong id="profileCoins">🪙 0</strong></div><p>Зарабатывай монеты за уроки и квесты, открывай новые образы.</p><div id="skinShop" class="skin-shop"></div></section>
@@ -283,7 +285,7 @@
   <nav class="bottom-nav" aria-label="Навигация по разделам">
     <button class="nav-btn active" data-page="home"><span>⌂</span>Главная</button><button class="nav-btn" data-page="path"><span>➜</span>Дорожка</button><button class="nav-btn" data-page="profile"><span>◎</span>Профиль</button>
   </nav>
-  <button class="tutor-fab" id="openTutor"><img src="assets/jerbi-book.jpg" alt=""> Джерби</button>
+  <button class="tutor-fab" id="openTutor"><img class="jerbi-2d" data-jerbi="fab" src="assets/jerbi-2d-hello.png" alt=""> Джерби</button>
   <div class="overlay" id="taskOverlay" role="dialog" aria-modal="true" aria-labelledby="taskTitle">
     <section class="tutor-panel task-panel">
       <header class="tutor-head"><div class="mascot-small">📝</div><div><strong id="taskTitle">Задание по файлу</strong><small id="taskProgress">Вопрос 1</small></div><button class="close" id="closeTask" aria-label="Закрыть">×</button></header>
@@ -292,7 +294,7 @@
   </div>
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="tutorTitle">
     <section class="tutor-panel">
-      <header class="tutor-head"><div class="mascot-small"><img src="assets/jerbi-book.jpg" alt=""><div class="three-avatar" id="tutorMouse3d" aria-hidden="true"></div></div><div><strong id="tutorTitle">Джерби</strong><small id="aiConnection">Проверяю сервер…</small></div><button class="voice-toggle active" id="voiceToggle" type="button" aria-label="Выключить голос Джерби" aria-pressed="true" title="Голос включён">🔊</button><button class="close" id="closeTutor" aria-label="Закрыть">×</button></header>
+      <header class="tutor-head"><div class="mascot-small"><img class="jerbi-2d" data-jerbi="tutor" src="assets/jerbi-2d-reading.png" alt="Джерби читает"></div><div><strong id="tutorTitle">Джерби</strong><small id="aiConnection">Проверяю сервер…</small></div><button class="voice-toggle active" id="voiceToggle" type="button" aria-label="Выключить голос Джерби" aria-pressed="true" title="Голос включён">🔊</button><button class="close" id="closeTutor" aria-label="Закрыть">×</button></header>
       <div class="chat-context" id="chatContext" hidden><label><input id="useMaterialContext" type="checkbox"> Добавить последний учебный файл к вопросу (его текст отправится в Groq)</label></div>
       <div class="chat" id="chat"><div class="bubble">Привет! Я Джерби, твой мышонок-наставник. Что будем изучать сегодня? 🙂</div><div class="bubble">Можешь спросить меня о теме или попросить объяснить её проще.</div></div>
       <div class="suggestions"><button class="suggestion">Объясни тему проще</button><button class="suggestion">Помоги составить план</button></div>
@@ -306,9 +308,7 @@
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
-  </script>
+
   <script>
     const pages=[...document.querySelectorAll('.page')];
     const navButtons=[...document.querySelectorAll('[data-page]')];
@@ -735,7 +735,7 @@
     let jerbiVoiceEnabled=true;
     try{jerbiVoiceEnabled=localStorage.getItem('jerbi-voice-enabled')!=='false';}catch{}
     let activeSpeech=null;
-    function setJerbiSpeaking(active){window.jerbiIsSpeaking=Boolean(active);document.querySelectorAll('#homeMouse3d,.tutor-head .mascot-small').forEach(item=>item.classList.toggle('speaking',Boolean(active)));}
+    function setJerbiSpeaking(active){window.jerbiIsSpeaking=Boolean(active);document.querySelectorAll('#homeJerbi,.tutor-head .mascot-small').forEach(item=>item.classList.toggle('speaking',Boolean(active)));if(typeof window.setJerbiMood==='function')window.setJerbiMood(active?'explaining':'reading');}
     function updateVoiceButton(){const button=document.querySelector('#voiceToggle');button.classList.toggle('active',jerbiVoiceEnabled);button.textContent=jerbiVoiceEnabled?'🔊':'🔇';button.setAttribute('aria-pressed',String(jerbiVoiceEnabled));button.setAttribute('aria-label',jerbiVoiceEnabled?'Выключить голос Джерби':'Включить голос Джерби');button.title=jerbiVoiceEnabled?'Голос включён':'Голос выключен';}
     document.querySelector('#voiceToggle').addEventListener('click',()=>{jerbiVoiceEnabled=!jerbiVoiceEnabled;try{localStorage.setItem('jerbi-voice-enabled',String(jerbiVoiceEnabled));}catch{}if(!jerbiVoiceEnabled&&window.speechSynthesis)window.speechSynthesis.cancel();setJerbiSpeaking(false);updateVoiceButton();});
     function speakJerbi(text){const clean=text.replace(/https?:\/\/\S+/g,'').replace(/[#*_`]/g,' ').trim().slice(0,1200);const homeBubble=document.querySelector('#homeSpeechBubble');if(homeBubble)homeBubble.textContent=clean.length>118?`${clean.slice(0,115)}…`:clean;if(!jerbiVoiceEnabled||!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(clean);utterance.lang='ru-RU';utterance.rate=1.03;utterance.pitch=1.32;const russianVoice=window.speechSynthesis.getVoices().find(voice=>voice.lang.toLowerCase().startsWith('ru'));if(russianVoice)utterance.voice=russianVoice;utterance.onstart=()=>setJerbiSpeaking(true);utterance.onboundary=()=>{window.jerbiSpeechPulseUntil=performance.now()+140;};utterance.onend=()=>setJerbiSpeaking(false);utterance.onerror=()=>setJerbiSpeaking(false);activeSpeech=utterance;window.speechSynthesis.speak(utterance);}
@@ -822,368 +822,61 @@
       });
     })();
   </script>
-  <script type="module">
-    import * as THREE from 'three';
-
-    function createJerbi(container, loadedElement) {
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-      camera.position.set(0, 1.18, 4.45);
-      camera.lookAt(0, 1.15, 0);
-
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-      renderer.setClearColor(0x000000, 0);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-      container.appendChild(renderer.domElement);
-
-      scene.add(new THREE.HemisphereLight(0xfff1e8, 0x604b64, 2.1));
-      const keyLight = new THREE.DirectionalLight(0xffe0bf, 3.0);
-      keyLight.position.set(-3, 5, 5);
-      scene.add(keyLight);
-      const fillLight = new THREE.DirectionalLight(0xc8b5ff, 1.1);
-      fillLight.position.set(3, 2, -2);
-      scene.add(fillLight);
-
-      const fur = new THREE.MeshStandardMaterial({ color: 0xd99f72, roughness: 0.82 });
-      const cream = new THREE.MeshStandardMaterial({ color: 0xffedda, roughness: 0.84 });
-      const innerEar = new THREE.MeshStandardMaterial({ color: 0xe99b9e, roughness: 0.78 });
-      const earRim = new THREE.MeshStandardMaterial({ color: 0x583b42, roughness: 0.82 });
-      const mouthMat = new THREE.MeshStandardMaterial({ color: 0x59313d, roughness: 0.48 });
-      const tongueMat = new THREE.MeshStandardMaterial({ color: 0xe98591, roughness: 0.56 });
-      const darkFur = new THREE.MeshStandardMaterial({ color: 0x49313d, roughness: 0.7 });
-      const capeMat = new THREE.MeshStandardMaterial({ color: 0x402b45, roughness: 0.7, side: THREE.DoubleSide });
-      const gold = new THREE.MeshStandardMaterial({ color: 0xd89b4f, metalness: 0.2, roughness: 0.48 });
-      const eyeWhite = new THREE.MeshStandardMaterial({ color: 0xfffaf2, roughness: 0.2 });
-      const eyeDark = new THREE.MeshStandardMaterial({ color: 0x211820, roughness: 0.12 });
-
-      const root = new THREE.Group();
-      scene.add(root);
-      const body = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), fur);
-      body.position.y = 0.78;
-      body.scale.set(0.43, 0.61, 0.36);
-      root.add(body);
-
-      const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), cream);
-      belly.position.set(0, 0.76, 0.275);
-      belly.scale.set(0.31, 0.48, 0.12);
-      root.add(belly);
-
-      const tailGroup = new THREE.Group();
-      tailGroup.position.set(-0.05, 0.43, -0.34);
-      const tailCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0.15, 0.15, 0), new THREE.Vector3(-0.34, -0.12, 0),
-        new THREE.Vector3(-0.86, -0.06, 0.02), new THREE.Vector3(-1.06, 0.22, 0.03),
-        new THREE.Vector3(-0.91, 0.52, 0.04), new THREE.Vector3(-0.56, 0.57, 0.04),
-        new THREE.Vector3(-0.39, 0.34, 0.04)
-      ]);
-      tailGroup.add(new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 48, 0.068, 12, false), fur));
-      const tailTip = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), darkFur);
-      tailTip.position.set(-0.4, 0.34, 0.04);
-      tailTip.scale.set(0.12, 0.09, 0.08);
-      tailGroup.add(tailTip);
-      root.add(tailGroup);
-
-      for (const side of [-1, 1]) {
-        const cloakShape = new THREE.Shape();
-        cloakShape.moveTo(side * 0.12, 1.35);
-        cloakShape.lineTo(side * 0.39, 1.24);
-        cloakShape.lineTo(side * 0.49, 0.59);
-        cloakShape.lineTo(side * 0.23, 0.72);
-        cloakShape.lineTo(side * 0.06, 1.04);
-        cloakShape.closePath();
-        const cloakPanel = new THREE.Mesh(new THREE.ShapeGeometry(cloakShape, 16), capeMat);
-        cloakPanel.position.z = 0.34;
-        root.add(cloakPanel);
-        const trim = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(side * 0.39, 1.24, 0.355), new THREE.Vector3(side * 0.43, 0.94, 0.365),
-          new THREE.Vector3(side * 0.49, 0.59, 0.355), new THREE.Vector3(side * 0.23, 0.72, 0.36)
-        ]);
-        root.add(new THREE.Mesh(new THREE.TubeGeometry(trim, 20, 0.012, 7, false), gold));
+  <script>
+    (() => {
+      const poseFiles = {
+        hello: 'hello', celebrate: 'celebrate', thinking: 'thinking', reading: 'reading',
+        explaining: 'explaining', happy: 'happy', confused: 'confused', sleeping: 'sleeping',
+        running: 'running', surprised: 'surprised', love: 'love', cheer: 'cheer',
+        focused: 'focused', cheerful: 'cheerful',
+      };
+      const poseFor = name => poseFiles[name] || poseFiles.hello;
+      function setPose(element, pose) {
+        if (!element) return;
+        const file = poseFor(pose);
+        const next = `assets/jerbi-2d-${file}.png`;
+        if (element.getAttribute('src') === next) return;
+        element.classList.add('change');
+        window.setTimeout(() => {
+          element.src = next;
+          element.alt = `Джерби: ${file === 'hello' ? 'приветствует' : file === 'reading' ? 'читает' : file === 'thinking' ? 'думает' : 'поддерживает'}`;
+          element.classList.remove('change');
+        }, 140);
       }
-      // Small embroidered flourish like the gold mark on Jerbi's reference cape.
-      const capeMark = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0.31, 0.91, 0.365), new THREE.Vector3(0.37, 0.95, 0.37),
-        new THREE.Vector3(0.31, 0.99, 0.372), new THREE.Vector3(0.27, 0.94, 0.37),
-        new THREE.Vector3(0.34, 0.9, 0.37)
-      ]);
-      root.add(new THREE.Mesh(new THREE.TubeGeometry(capeMark, 24, 0.014, 7, false), gold));
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.075, 12, 32), capeMat);
-      collar.rotation.x = Math.PI / 2;
-      collar.position.set(0, 1.31, 0.2);
-      root.add(collar);
-      const clasp = new THREE.Mesh(new THREE.SphereGeometry(0.095, 20, 16), gold);
-      clasp.position.set(0, 1.26, 0.43);
-      clasp.scale.set(1, 1, 0.58);
-      root.add(clasp);
-      const claspGlow = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffdf91, roughness: 0.3 }));
-      claspGlow.position.set(-0.022, 1.285, 0.49);
-      root.add(claspGlow);
+      window.setJerbiMood = mood => {
+        document.querySelectorAll('[data-jerbi="home"],[data-jerbi="tutor"],[data-jerbi="fab"]').forEach(image => setPose(image, mood));
+      };
+      window.applyJerbiSkin = skin => {
+        window.jerbiEquippedSkin = skin;
+        const accessories = { classic: '✨', wizard: '🧙‍♂️', astronaut: '🚀', crown: '👑', champion: '👑' };
+        const badge = document.querySelector('#mascotAccessory');
+        if (badge) badge.textContent = accessories[skin] || accessories.classic;
+      };
+      window.applyJerbiSkin(window.jerbiEquippedSkin || 'classic');
 
-      const arms = [];
-      for (const side of [-1, 1]) {
-        const arm = new THREE.Group();
-        arm.position.set(side * 0.39, 1.03, 0.23);
-        const sleeve = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), capeMat);
-        sleeve.position.set(side * 0.035, -0.12, 0);
-        sleeve.scale.set(0.18, 0.29, 0.16);
-        arm.add(sleeve);
-        const paw = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), cream);
-        paw.position.set(side * 0.08, -0.35, 0.04);
-        paw.scale.set(0.13, 0.13, 0.12);
-        arm.add(paw);
-        root.add(arm);
-        arms.push(arm);
-      }
-
-      for (const side of [-1, 1]) {
-        const foot = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), cream);
-        foot.position.set(side * 0.2, 0.14, 0.12);
-        foot.scale.set(0.19, 0.12, 0.25);
-        root.add(foot);
-      }
-
-      const head = new THREE.Group();
-      head.position.set(0, 1.58, 0);
-      root.add(head);
-      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 36), fur);
-      headMesh.scale.set(0.64, 0.59, 0.52);
-      head.add(headMesh);
-
-      const earGroups = [];
-      for (const side of [-1, 1]) {
-        const ear = new THREE.Group();
-        ear.position.set(side * 0.49, 0.34, -0.06);
-        ear.rotation.z = side < 0 ? -0.38 : 0.28;
-        const outerWidth = side < 0 ? 0.46 : 0.36;
-        const outerHeight = side < 0 ? 0.53 : 0.62;
-        const rim = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), earRim);
-        rim.scale.set(outerWidth + 0.025, outerHeight + 0.025, 0.17);
-        ear.add(rim);
-        const outer = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), fur);
-        outer.position.z = 0.025;
-        outer.scale.set(outerWidth, outerHeight, 0.16);
-        ear.add(outer);
-        const inner = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), innerEar);
-        inner.position.set(0, -0.015, 0.13);
-        inner.scale.set(outerWidth * 0.68, outerHeight * 0.76, 0.055);
-        ear.add(inner);
-        head.add(ear);
-        earGroups.push(ear);
-      }
-      const hairTuft = new THREE.Group();
-      hairTuft.position.set(0.02, 0.53, 0.28);
-      const tuftShapes = [
-        { x: -0.09, y: 0.02, z: 0, rx: 0.03, rz: -0.56, width: 0.13, height: 0.22 },
-        { x: 0.02, y: 0.08, z: 0.015, rx: 0, rz: 0.08, width: 0.14, height: 0.27 },
-        { x: 0.11, y: 0.02, z: -0.01, rx: 0, rz: 0.54, width: 0.12, height: 0.2 }
+      const sequences = [
+        { selector: '[data-jerbi="home"]', poses: ['thinking', 'reading', 'happy', 'cheer', 'explaining'] },
+        { selector: '[data-jerbi="intro"]', poses: ['hello', 'happy', 'thinking', 'celebrate'] },
+        { selector: '[data-jerbi="tutor"]', poses: ['reading', 'thinking', 'explaining', 'focused', 'cheerful'] },
+        { selector: '[data-jerbi="fab"]', poses: ['hello', 'happy', 'cheerful'] },
+        { selector: '[data-jerbi="profile"]', poses: ['reading', 'thinking', 'hello', 'reading'] },
       ];
-      tuftShapes.forEach(shape => {
-        const tuft = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), darkFur);
-        tuft.position.set(shape.x, shape.y, shape.z);
-        tuft.rotation.z = shape.rz;
-        tuft.scale.set(shape.width, shape.height, 0.11);
-        hairTuft.add(tuft);
+      sequences.forEach(({ selector, poses }, index) => {
+        let current = index;
+        window.setInterval(() => {
+          const image = document.querySelector(selector);
+          if (!image) return;
+          current = (current + 1) % poses.length;
+          setPose(image, poses[current]);
+        }, 3600 + index * 390);
       });
-      head.add(hairTuft);
-
-      const wizardHat = new THREE.Group();
-      const wizardPurple = new THREE.MeshStandardMaterial({ color: 0x5432a5, roughness: 0.68 });
-      const wizardGold = new THREE.MeshStandardMaterial({ color: 0xffcb5b, metalness: 0.15, roughness: 0.42 });
-      const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.055, 32), wizardPurple);
-      hatBrim.position.y = 0.57;
-      wizardHat.add(hatBrim);
-      const hatPoint = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.27, 0.38, 32), wizardPurple);
-      hatPoint.position.y = 0.76;
-      wizardHat.add(hatPoint);
-      const hatBand = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.025, 8, 32), wizardGold);
-      hatBand.rotation.x = Math.PI / 2;
-      hatBand.position.set(0, 0.64, 0.02);
-      wizardHat.add(hatBand);
-      const starShape = new THREE.Shape();
-      for (let point = 0; point < 10; point++) {
-        const radius = point % 2 === 0 ? 0.07 : 0.032;
-        const angle = Math.PI / 2 + point * Math.PI / 5;
-        const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
-        if (point === 0) starShape.moveTo(x, y); else starShape.lineTo(x, y);
-      }
-      starShape.closePath();
-      const hatStar = new THREE.Mesh(new THREE.ShapeGeometry(starShape), wizardGold);
-      hatStar.position.set(0.015, 0.76, 0.195);
-      wizardHat.add(hatStar);
-      head.add(wizardHat);
-
-      const championCrown = new THREE.Group();
-      const crownBase = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.31, 0.09, 24), wizardGold);
-      crownBase.position.y = 0.57;
-      championCrown.add(crownBase);
-      [-0.2, 0, 0.2].forEach((x, index) => {
-        const point = new THREE.Mesh(new THREE.ConeGeometry(0.075, index === 1 ? 0.25 : 0.19, 4), wizardGold);
-        point.position.set(x, 0.72 + (index === 1 ? 0.03 : 0), 0.02);
-        championCrown.add(point);
+      document.querySelectorAll('[data-action="quiz"],#createStudyPack,#openPhotoTask').forEach(button => {
+        button.addEventListener('click', () => window.setJerbiMood('thinking'));
       });
-      head.add(championCrown);
-
-      const astronautHelmet = new THREE.Group();
-      const glass = new THREE.MeshStandardMaterial({ color: 0x93dfff, transparent: true, opacity: 0.2, roughness: 0.2, metalness: 0.12, depthWrite: false, side: THREE.DoubleSide });
-      const glassShell = new THREE.Mesh(new THREE.SphereGeometry(0.74, 32, 24), glass);
-      glassShell.position.set(0, 0.01, 0.01);
-      glassShell.scale.set(1, 0.91, 0.9);
-      glassShell.renderOrder = 2;
-      astronautHelmet.add(glassShell);
-      const visorRim = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.024, 8, 36), new THREE.MeshStandardMaterial({ color: 0x65b9e9, metalness: 0.28, roughness: 0.34 }));
-      visorRim.rotation.x = Math.PI / 2;
-      visorRim.position.y = -0.17;
-      astronautHelmet.add(visorRim);
-      head.add(astronautHelmet);
-      window.jerbiModels ||= [];
-      window.jerbiModels.push({ capeMat, wizardHat, championCrown, astronautHelmet });
-      if (typeof window.applyJerbiSkin === 'function') window.applyJerbiSkin(window.jerbiEquippedSkin || 'classic');
-
-      const blinkEyes = [];
-      for (const side of [-1, 1]) {
-        const eye = new THREE.Group();
-        eye.position.set(side * 0.235, 0.015, 0.455);
-        const white = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 20), eyeWhite);
-        white.scale.set(0.18, 0.215, 0.083);
-        eye.add(white);
-        const iris = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 20), darkFur);
-        iris.position.set(side * -0.006, -0.006, 0.065);
-        iris.scale.set(0.142, 0.17, 0.061);
-        eye.add(iris);
-        const pupil = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), eyeDark);
-        pupil.position.set(side * -0.008, -0.008, 0.108);
-        pupil.scale.set(0.105, 0.136, 0.04);
-        eye.add(pupil);
-        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 12), eyeWhite);
-        glint.position.set(-0.045, 0.055, 0.145);
-        eye.add(glint);
-        const glintSmall = new THREE.Mesh(new THREE.SphereGeometry(0.015, 12, 10), eyeWhite);
-        glintSmall.position.set(0.048, -0.046, 0.145);
-        eye.add(glintSmall);
-        head.add(eye);
-        blinkEyes.push(eye);
-        const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.13, 4, 8), darkFur);
-        brow.position.set(side * 0.24, 0.255, 0.445);
-        brow.rotation.z = side * 0.45;
-        head.add(brow);
-      }
-
-      for (const side of [-1, 1]) {
-        const cheek = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), cream);
-        cheek.position.set(side * 0.115, -0.205, 0.49);
-        cheek.scale.set(0.17, 0.11, 0.12);
-        head.add(cheek);
-      }
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), darkFur);
-      nose.position.set(0, -0.15, 0.605);
-      nose.scale.set(0.055, 0.04, 0.045);
-      head.add(nose);
-      const smile = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.08, -0.29, 0.58), new THREE.Vector3(0, -0.33, 0.6),
-        new THREE.Vector3(0.08, -0.29, 0.58)
-      ]);
-      const smileLine = new THREE.Mesh(new THREE.TubeGeometry(smile, 12, 0.012, 6, false), eyeDark);
-      head.add(smileLine);
-      const mouth = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mouthMat);
-      mouth.position.set(0, -0.292, 0.596);
-      mouth.scale.set(0.075, 0.003, 0.022);
-      head.add(mouth);
-      const tongue = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), tongueMat);
-      tongue.position.set(0, -0.322, 0.613);
-      tongue.scale.set(0.035, 0.002, 0.008);
-      head.add(tongue);
-
-      for (const side of [-1, 1]) {
-        const footToe = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 10), fur);
-        footToe.position.set(side * 0.2 + 0.08, 0.17, 0.34);
-        root.add(footToe);
-      }
-
-      let desiredLookX = 0;
-      let desiredLookY = 0;
-      container.addEventListener('pointermove', event => {
-        const rect = container.getBoundingClientRect();
-        desiredLookX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.36;
-        desiredLookY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.16;
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) window.jerbiIsSpeaking = false;
       });
-      container.addEventListener('pointerleave', () => { desiredLookX = 0; desiredLookY = 0; });
-
-      const resize = new ResizeObserver(() => {
-        const width = Math.max(1, container.clientWidth);
-        const height = Math.max(1, container.clientHeight);
-        renderer.setSize(width, height, false);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-      });
-      resize.observe(container);
-      const clock = new THREE.Clock();
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let blinkAt = 2.2 + Math.random() * 2.2;
-      let blinkStart = -1;
-      let ready = false;
-      function animate() {
-        requestAnimationFrame(animate);
-        const introClosed = container.closest('#introScreen')?.classList.contains('closed');
-        const inactivePage = container.closest('.page') && !container.closest('.page').classList.contains('active');
-        const closedOverlay = container.closest('.overlay') && !container.closest('.overlay').classList.contains('open');
-        if (document.hidden || introClosed || inactivePage || closedOverlay || !container.clientWidth || !container.clientHeight) return;
-        const time = clock.getElapsedTime();
-        root.position.y = reduceMotion ? 0 : Math.sin(time * 1.7) * 0.035;
-        root.rotation.z = reduceMotion ? 0 : Math.sin(time * 0.75) * 0.018;
-        head.rotation.y += ((reduceMotion ? 0 : desiredLookX + Math.sin(time * 0.55) * 0.025) - head.rotation.y) * 0.035;
-        const isSpeaking = !reduceMotion && Boolean(window.jerbiIsSpeaking);
-        const wordPulse = isSpeaking && performance.now() < (window.jerbiSpeechPulseUntil || 0);
-        const mouthBeat = isSpeaking ? 0.014 + Math.abs(Math.sin(time * 8.5)) * 0.052 + (wordPulse ? 0.045 : 0) : 0.003;
-        mouth.scale.y += (mouthBeat - mouth.scale.y) * 0.3;
-        tongue.scale.y += ((isSpeaking ? mouthBeat * 0.45 : 0.002) - tongue.scale.y) * 0.25;
-        smileLine.visible = !isSpeaking;
-        head.rotation.x += (((reduceMotion ? 0 : desiredLookY) + (isSpeaking ? Math.sin(time * 7) * 0.025 : 0)) - head.rotation.x) * 0.06;
-        earGroups[0].rotation.z = -0.38 + (reduceMotion ? 0 : Math.sin(time * 1.3) * 0.025);
-        earGroups[1].rotation.z = 0.28 + (reduceMotion ? 0 : Math.sin(time * 1.3 + 0.5) * 0.025);
-        tailGroup.rotation.z = reduceMotion ? 0 : Math.sin(time * 2) * 0.09;
-        arms[0].rotation.z = reduceMotion ? 0 : (isSpeaking ? -0.08 : -0.025) + Math.sin(time * (isSpeaking ? 6.5 : 1.2)) * (isSpeaking ? 0.11 : 0.035);
-        arms[1].rotation.z = reduceMotion ? 0 : isSpeaking ? 0.12 + Math.sin(time * 7) * 0.13 : 0.08 + Math.sin(time * 1.5) * 0.045;
-        if (!reduceMotion && time >= blinkAt && blinkStart < 0) blinkStart = time;
-        if (blinkStart >= 0) {
-          const amount = Math.min(1, (time - blinkStart) / 0.12);
-          const blinkScale = amount < 0.5 ? 1 - amount * 1.84 : 0.08 + (amount - 0.5) * 1.84;
-          blinkEyes.forEach(eye => { eye.scale.y = Math.max(0.08, blinkScale); });
-          if (amount >= 1) {
-            blinkEyes.forEach(eye => { eye.scale.y = 1; });
-            blinkStart = -1;
-            blinkAt = time + 2.4 + Math.random() * 2.8;
-          }
-        }
-        renderer.render(scene, camera);
-        if (!ready && container.clientWidth > 0 && container.clientHeight > 0) {
-          ready = true;
-          loadedElement.classList.add('three-loaded');
-        }
-      }
-      animate();
-    }
-
-    window.jerbiModels = window.jerbiModels || [];
-    window.applyJerbiSkin = skin => {
-      const colors = { classic: 0x402b45, wizard: 0x5432a5, astronaut: 0x267b9c, champion: 0x804b34 };
-      window.jerbiEquippedSkin = skin;
-      (window.jerbiModels || []).forEach(model => {
-        model.wizardHat.visible = skin === 'wizard';
-        model.championCrown.visible = skin === 'champion';
-        model.astronautHelmet.visible = skin === 'astronaut';
-        model.capeMat.color.setHex(colors[skin] || colors.classic);
-      });
-    };
-    try {
-      createJerbi(document.querySelector('#introMouse3d'), document.querySelector('.intro-owl-button'));
-      createJerbi(document.querySelector('#homeMouse3d .three-avatar'), document.querySelector('#homeMouse3d'));
-      createJerbi(document.querySelector('#tutorMouse3d'), document.querySelector('.tutor-head .mascot-small'));
-    } catch (error) {
-      console.warn('3D mascot unavailable.');
-    }
+    })();
   </script>
 </body>
 </html>

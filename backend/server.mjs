@@ -662,6 +662,8 @@ async function handle(request, response) {
   if (request.method === 'GET' && url.pathname === '/example-material.txt') return sendFile(response, path.join(SITE_DIR, 'example-material.txt'));
   if (request.method === 'GET' && url.pathname === '/assets/owl-teacher.png') return sendFile(response, path.join(SITE_DIR, 'assets', 'owl-teacher.png'));
   if (request.method === 'GET' && url.pathname === '/assets/owl-face.png') return sendFile(response, path.join(SITE_DIR, 'assets', 'owl-face.png'));
+  const jerbi2dAsset = /^\/assets\/(jerbi-2d-(?:hello|celebrate|thinking|reading|explaining|happy|angry|confused|sleeping|running|surprised|love|cheer|focused|cheerful)\.png)$/.exec(url.pathname);
+  if (request.method === 'GET' && jerbi2dAsset) return sendFile(response, path.join(SITE_DIR, 'assets', jerbi2dAsset[1]));
   const jerbiAsset = /^\/assets\/(jerbi-(?:logo|teacher|book|happy|thinking|reading|surprised|sleeping)\.jpg)$/.exec(url.pathname);
   if (request.method === 'GET' && jerbiAsset) return sendFile(response, path.join(SITE_DIR, 'assets', jerbiAsset[1]));
   response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
